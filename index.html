@@ -1161,6 +1161,7 @@ function card(j, o = {}) {
   if (j.prombutne) chips.push(`<span class="chip vac">${prombIcon(j.prombutne)} ${esc(trPromb(j.prombutne))}${j.lidz ? tr(' līdz ', ' до ') + esc(shortDate(j.lidz)) : isStanding(j) ? tr(' · līdz atslēgšanai', ' · до отмены') : ''}</span>`);
   else if (j.lidz) chips.push(`<span class="chip vac"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg> ${tr('Līdz', 'До')} ${esc(shortDate(j.lidz))}</span>`);
   const obj = (S.meta.objects || []).find(o => o.adrese.toLowerCase() === String(j.adrese).toLowerCase());
+  if (!obj && !UV) chips.push(`<span class="chip grp" title="Nav Mājas lietā — vēsture netiek saglabāta">Vienreizējs objekts</span>`);
   if (obj && obj.grupa && obj.grupa !== 'SH objekti') chips.push(`<span class="chip grp">${esc(obj.grupa)}</span>`);
   if (obj && obj.piekluve) chips.push(`<span class="chip key" data-key><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg> <span class="ktxt">${keyHtml(obj.piekluve)}</span></span>`);
   if (o.showBrig) brigs(j).forEach(b => chips.push(`<span class="chip crew">${IC.crew.replace('<svg', '<svg width="13" height="13"')} ${esc(b)}${S.crews[b]?.length ? ' · ' + esc(S.crews[b].join(', ')) : ''}</span>`));
@@ -1171,7 +1172,7 @@ function card(j, o = {}) {
   if (o.review && j.statuss === 'izpildīts' && !j.parbaude) tools.push(`<button class="chip-link ok" data-act="accept"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 7A2 2 0 0 1 17.5 21H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3l4-8a3 3 0 0 1 4 3.9Z"/></svg> Pieņemt</button><button class="chip-link bad" data-act="return"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg> Atgriezt</button>`);
   if (o.review && j.parbaude === 'pieņemts') tools.push(`<button class="chip-link soft" data-act="unaccept">Atcelt pieņemšanu</button>`);
   if (o.tools && isStanding(j) && (S.user.role === 'admin' || j.vaditajs === S.user.name)) tools.push(`<button class="chip-link bad" data-act="stop"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg> Beigt</button>`);
-  if (o.tools) tools.push(`<button class="chip-link soft" data-act="repeat"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg> Atkārtot</button><button class="chip-link soft" data-act="hist"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg> Vēsture</button>`);
+  if (o.tools) tools.push(`<button class="chip-link soft" data-act="repeat"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg> Atkārtot</button>${obj ? `<button class="chip-link soft" data-act="hist"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg> Vēsture</button>` : ''}`);
   return `<article class="card task${cls}" data-id="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}">
     <div class="task-top"><div>
       <h3 class="addr">${esc(j.adrese)}</h3>
@@ -1634,25 +1635,30 @@ function comboShow(inp) {
   let list = myObjects().filter(o => { if (!toks.length) return true; const a = norm(o.adrese); return toks.every(t => a.includes(t)); });
   list = list.slice(0, 500);   // viss saraksts — ritina
   const grp = S.user.role === 'admin' ? (S.meta.groups || []).filter(g => g.adreses.length && (!q || norm(g.name).includes(norm(q)) || norm('grupa').includes(norm(q)))) : [];
-  if (!list.length && !grp.length) { box.innerHTML = `<div class="combo-sec" style="text-transform:none;letter-spacing:0;font-size:13px;padding:12px">Tādas adreses objektu sarakstā nav. Pamēģiniet citādi (piem. tikai ielas nosaukumu) — jaunu objektu pievieno admins Mājas lietā.</div>`; box.hidden = false; return; }
+  const raw = inp.value.trim(), newOpt = S.user.role === 'admin' && raw.length >= 4 && !objOf(raw) && !/^grupa:/i.test(raw)
+    ? `<div class="combo-sec">Nav objektu sarakstā</div><button type="button" class="combo-opt" data-a="${esc(raw)}" data-new="1"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span><b>Jauns objekts:</b> ${esc(raw)}</span><small>bez vēstures</small></button>` : '';
+  if (!list.length && !grp.length) { box.innerHTML = newOpt || `<div class="combo-sec" style="text-transform:none;letter-spacing:0;font-size:13px;padding:12px">Tādas adreses objektu sarakstā nav. Pamēģiniet citādi (piem. tikai ielas nosaukumu) — vienreizēju objektu var pievienot admins.</div>`; box.hidden = false; return; }
   const hl = (s) => { if (!q) return esc(s); const i = s.toLowerCase().indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length)); };
   const mine = isMgr ? list.filter(o => o.vaditajs === me).length : 0;
-  box.innerHTML = (grp.length ? '<div class="combo-sec">Visai grupai</div>' + grp.map(g => `<button type="button" class="combo-opt grp" data-a="Grupa: ${esc(g.name)}">🏘<span><b>${esc(g.name)}</b></span><small>${g.adreses.length} objekti</small></button>`).join('') + '<div class="combo-sec">Objekti</div>' : '') + (isMgr ? `<div class="combo-sec">Mani objekti · ${mine}</div>` : '') + list.map((o, i) => (isMgr && i === mine && i > 0 ? '<div class="combo-sec">Citi objekti</div>' : '') + `<button type="button" class="combo-opt" data-a="${esc(o.adrese)}">${IC.addr}<span>${hl(o.adrese)}</span>${o.grupa && o.grupa !== 'SH objekti' ? `<small>${esc(o.grupa)}</small>` : o.piekluve ? '<small><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg></small>' : ''}</button>`).join('');
+  box.innerHTML = newOpt + (grp.length ? '<div class="combo-sec">Visai grupai</div>' + grp.map(g => `<button type="button" class="combo-opt grp" data-a="Grupa: ${esc(g.name)}">🏘<span><b>${esc(g.name)}</b></span><small>${g.adreses.length} objekti</small></button>`).join('') + '<div class="combo-sec">Objekti</div>' : '') + (isMgr ? `<div class="combo-sec">Mani objekti · ${mine}</div>` : '') + list.map((o, i) => (isMgr && i === mine && i > 0 ? '<div class="combo-sec">Citi objekti</div>' : '') + `<button type="button" class="combo-opt" data-a="${esc(o.adrese)}">${IC.addr}<span>${hl(o.adrese)}</span>${o.grupa && o.grupa !== 'SH objekti' ? `<small>${esc(o.grupa)}</small>` : o.piekluve ? '<small><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg></small>' : ''}</button>`).join('');
   box.hidden = false;
   if (innerHeight - inp.getBoundingClientRect().bottom < 260) inp.scrollIntoView({ block: 'center', behavior: 'smooth' });   // telefonā sarakstam vieta zem lauka
 }
 const addrOk = (a) => !a || /^grupa:/i.test(a) || !!objOf(a);
+/** Lauks derīgs: adrese no saraksta vai admina izvēlēts «Jauns objekts» (vienreizējs, bez vēstures) */
+const isNewObj = (inp) => S.user.role === 'admin' && !!inp.dataset.newv && inp.dataset.newv === inp.value.trim();
+const rowOk = (inp) => addrOk(inp.value.trim()) || isNewObj(inp);
 function bindCombo(root) {
   root.addEventListener('input', (e) => { if (e.target.classList.contains('fAddr')) comboShow(e.target); });
   root.addEventListener('focusin', (e) => { if (e.target.classList.contains('fAddr')) comboShow(e.target); });
   root.addEventListener('focusout', (e) => { if (e.target.classList.contains('fAddr')) setTimeout(() => { const c = e.target.closest('.combo'), l = c?.querySelector('.combo-list'); if (l) l.hidden = true;
-    if (c) { const v = e.target.value.trim(), f = !addrOk(v) && myObjects().filter(o => o.adrese.toLowerCase().includes(v.toLowerCase())); if (f && f.length === 1) { e.target.value = f[0].adrese; c.classList.add('picked'); mgrHints(); } c.classList.toggle('bad', !addrOk(e.target.value.trim())); } }, 160); });
+    if (c) { const v = e.target.value.trim(), f = !rowOk(e.target) && myObjects().filter(o => o.adrese.toLowerCase().includes(v.toLowerCase())); if (f && f.length === 1) { e.target.value = f[0].adrese; c.classList.add('picked'); mgrHints(); } c.classList.toggle('bad', !rowOk(e.target)); } }, 160); });
   root.addEventListener('input', (e) => { if (e.target.classList.contains('fAddr')) e.target.closest('.combo')?.classList.remove('bad'); });
   root.addEventListener('pointerdown', (e) => {
     const b = e.target.closest('.combo-opt'); if (!b) return;
     e.preventDefault();
     const combo = b.closest('.combo'), inp = combo.querySelector('.fAddr');
-    inp.value = b.dataset.a; combo.classList.add('picked'); combo.querySelector('.combo-clear').hidden = false;
+    inp.value = b.dataset.a; inp.dataset.newv = b.dataset.new ? inp.value : ''; combo.classList.add('picked'); combo.querySelector('.combo-clear').hidden = false;
     b.parentElement.hidden = true; inp.blur(); mgrHints();
   });
   root.addEventListener('click', (e) => {
@@ -1808,7 +1814,7 @@ function expandGroups(items) {
 }
 function collectRows() {
   return [...document.querySelectorAll('#jRows .jrow')].map(r => ({
-    adrese: r.querySelector('.fAddr').value.trim(), tips: r.querySelector('.fType').value, apraksts: r.querySelector('.fNote').value.trim(),
+    adrese: r.querySelector('.fAddr').value.trim(), jaunsObj: isNewObj(r.querySelector('.fAddr')), tips: r.querySelector('.fType').value, apraksts: r.querySelector('.fNote').value.trim(),
     prombutne: groupOfType(r.querySelector('.fType').value) === 'Aizvietošana' ? (r.querySelector('.vacwrap')?.dataset.prom || '') : '',
     lidz: r.querySelector('.fWeekAll')?.checked ? weekEnd(formDate)
       : groupOfType(r.querySelector('.fType').value) === 'Aizvietošana' && r.querySelector('.vacwrap')?.dataset.prom ? (r.querySelector('.fLidz')?.value || '') : '',
@@ -1901,7 +1907,7 @@ $('jobForm').onsubmit = async (e) => {
   if (!items.length) return toast('Pievienojiet adresi', 'err');
   if (items.badGroup) return toast('Nezināma grupa: ' + items.badGroup, 'err');
   if (S.user.role === 'admin' && !formMgr && items.some(x => !(objOf(x.adrese) || {}).vaditajs)) { $('mgrField').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast('Kādai adresei nav vadītāja — izvēlieties, kam to pierakstīt', 'err'); }
-  const rowsEl = [...document.querySelectorAll('#jRows .jrow')], unk = rowsEl.findIndex(r => !addrOk(r.querySelector('.fAddr').value.trim()));
+  const rowsEl = [...document.querySelectorAll('#jRows .jrow')], unk = rowsEl.findIndex(r => !rowOk(r.querySelector('.fAddr')));
   if (unk !== -1) { const c = rowsEl[unk].querySelector('.combo'); c.classList.add('bad'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(`${unk + 1}. adrese nav objektu sarakstā — izvēlieties no saraksta`, 'err'); }
   const bad = items.findIndex(x => !x.adrese || !x.tips);
   if (bad !== -1) return toast(`${bad + 1}. adresei trūkst ${!items[bad].adrese ? 'adreses' : 'darba'}`, 'err');
@@ -1962,9 +1968,9 @@ function openEdit(job) {
   $('eRow').addEventListener('change', () => updateVac($('eRow').querySelector('.jrow')));
   $('eRow').addEventListener('click', (e) => { const sc = e.target.closest('[data-sc]'); if (sc) { const t = $('eRow').querySelector('.fNote'); t.value = (t.value.trim() ? t.value.trim().replace(/[.]?$/, '. ') : '') + sc.dataset.sc + '.'; } });
   $('eSave').onclick = async () => {
-    { const ea = $('eRow').querySelector('.fAddr').value.trim(); if (ea.toLowerCase() !== String(job.adrese || '').toLowerCase() && !addrOk(ea)) { $('eRow').querySelector('.combo').classList.add('bad'); return toast('Adrese nav objektu sarakstā — izvēlieties no saraksta', 'err'); } }
+    { const ea = $('eRow').querySelector('.fAddr').value.trim(); if (ea.toLowerCase() !== String(job.adrese || '').toLowerCase() && !rowOk($('eRow').querySelector('.fAddr'))) { $('eRow').querySelector('.combo').classList.add('bad'); return toast('Adrese nav objektu sarakstā — izvēlieties no saraksta', 'err'); } }
     const r = $('eRow');
-    const p = { id: job.id, datums: $('eDate').value, adrese: r.querySelector('.fAddr').value.trim(), tips: r.querySelector('.fType').value, apraksts: r.querySelector('.fNote').value.trim(), vaditajs: $('eMgr') ? $('eMgr').value : '',
+    const p = { id: job.id, datums: $('eDate').value, adrese: r.querySelector('.fAddr').value.trim(), jaunsObj: isNewObj(r.querySelector('.fAddr')), tips: r.querySelector('.fType').value, apraksts: r.querySelector('.fNote').value.trim(), vaditajs: $('eMgr') ? $('eMgr').value : '',
       prombutne: groupOfType(r.querySelector('.fType').value) === 'Aizvietošana' ? (r.querySelector('.vacwrap').dataset.prom || '') : '',
       steidzami: r.querySelector('.fUrg').classList.contains('on'), laiks: r.querySelector('.fTime').value || '' };
     if (groupOfType(p.tips) === 'Aizvietošana' && !p.prombutne) return toast('Norādiet, kāpēc jāaizvieto', 'err');
@@ -2019,6 +2025,7 @@ function repeatJob(job) {
   $('aiFormNote').hidden = false; $('aiFormNote').innerHTML = '<svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg> Nokopēts no ' + shortDate(job.datums) + '. Izvēlieties datumu un spiediet „Pieteikt”.';
 }
 async function openHistory(adrese) {
+  if (!objOf(adrese)) return toast('Vienreizējam objektam vēsture netiek saglabāta');
   openSheet(`<h3><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg> ${esc(adrese)}</h3><p class="lead">Objekta vēsture</p><div class="skel"></div>`);
   try {
     const r = await api('history', { adrese });
