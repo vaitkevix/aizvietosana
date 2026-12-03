@@ -1076,7 +1076,7 @@ async function load() {
   try {
     const r = await api('jobs', { date });
     if (date !== S.date) return;
-    S.jobs = r.jobs; S.crews = r.crews || {}; S.units = r.units || []; S.teamLink = r.teamLink || ''; if (r.staff) S.staff = r.staff; S.problems = r.problems || []; S.standing = r.standing || []; S.brigades = r.brigades || []; S.apst = r.apst || []; S.warn = r.warn || null;
+    S.jobs = r.jobs; S.crews = r.crews || {}; S.units = r.units || []; S.teamLink = r.teamLink || ''; if (r.staff) S.staff = r.staff; S.problems = r.problems || []; S.standing = r.standing || []; S.brigades = r.brigades || []; S.apst = r.apst || []; S.warn = r.warn || null; S.carryN = r.carryN || 0;
     render();
   } catch (err) { toast(err.message, 'err'); }
   finally { $('refreshBtn').classList.remove('spin'); }
@@ -1215,6 +1215,7 @@ function problemsBtn() {
   return (n ? `<button class="more-btn" id="probBtn" style="margin:0 0 12px;color:var(--red)"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg> Problēmas objektos: ${n}</button>` : '')
     + (k ? `<button class="more-btn" id="standBtn" style="margin:0 0 12px"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg> Aktīvās aizvietošanas: ${k}</button>` : '')
     + (dr ? `<button class="more-btn" id="draftBtn" style="margin:0 0 12px;color:var(--amber,#b45309)"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg> Jāapstiprina aizvietošana (atvaļinājums / slimība): ${dr}</button>` : '')
+    + (S.carryN ? `<button class="more-btn" id="carryBtn" style="margin:0 0 12px;color:var(--amber,#b45309)"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M12 8v4l3 2"/></svg> Neizpildīti iepriekšējās dienās: ${S.carryN} — pārnest</button>` : '')
     + apstLine() + warnLine();
 }
 /* Slodze un konflikti: cilvēks vairākās vienībās; vienībai > N adrešu */
@@ -1278,7 +1279,35 @@ function openDrafts() {
     catch (err) { toast(err.message, 'err'); btn.disabled = false; }
   };
 }
-function bindTopBtns() { if ($('probBtn')) $('probBtn').onclick = openProblems; if ($('standBtn')) $('standBtn').onclick = openStanding; if ($('draftBtn')) $('draftBtn').onclick = openDrafts; }
+function bindTopBtns() { if ($('probBtn')) $('probBtn').onclick = openProblems; if ($('standBtn')) $('standBtn').onclick = openStanding; if ($('draftBtn')) $('draftBtn').onclick = openDrafts; if ($('carryBtn')) $('carryBtn').onclick = openCarry; }
+/* Neizpildītie darbi no iepriekšējām dienām → pārnest uz izvēlēto dienu (tikai pēc vadītāja signāla) */
+async function openCarry() {
+  let r; try { r = await api('carryList'); } catch (err) { return toast(err.message, 'err'); }
+  const L = r.list || [], t = today(), def = S.date >= t ? S.date : t, adm = S.user.role === 'admin';
+  const days = [...new Set(L.map(j => j.datums))].sort().reverse();
+  const st = j => j.statuss === 'nevar izpildīt' ? ' · <span style="color:var(--red)">nevar izpildīt</span>' : '';
+  openSheet(`<h3>Pārnest neizpildītos darbus</h3><p class="lead">Atzīmētie darbi pāries uz izvēlēto dienu ar atzīmi «↻ no DD.MM.». Aizvietošanas un sērijas darbi pēc noklusējuma nav atzīmēti — katrai dienai tie ir savi.</p>
+    ${L.length ? `<div class="field"><span class="label">Uz kuru dienu</span><input class="input" type="date" id="cyUz" value="${def}" min="${t}" max="${addDays(t, 14)}"></div>
+    <label class="chk"><input type="checkbox" id="cyAll"> <b>Atzīmēt visus</b></label>
+    ${days.map(d => `<div class="section-t"><span>${esc(longDate(d))}</span><span class="n">${L.filter(j => j.datums === d).length}</span></div>` +
+      L.filter(j => j.datums === d).map(j => `<label class="chk"><input type="checkbox" class="cyJ" value="${esc(j.id)}" ${j.aizv || j.serija ? '' : 'checked'}> <span><b>${esc(j.adrese)}</b><br><small>${esc(j.tips)}${j.brigade ? ' · ' + esc(j.brigade) : ' · nepiešķirts'}${adm && j.vaditajs ? ' · ' + esc(j.vaditajs) : ''}${st(j)}</small></span></label>`).join('')).join('')}
+    <div class="btn-row"><button class="btn btn-primary" id="cyGo">Pārnest</button></div>` : '<p class="lead">Nav neizpildītu darbu pēdējās 14 dienās.</p>'}
+    ${adm ? `<label class="chk" style="margin-top:16px"><input type="checkbox" id="cyAuto" ${r.auto ? 'checked' : ''}> Pārnest automātiski katru vakaru 17:00 (bez pogas)</label>` : ''}`);
+  const cnt = () => { const n = document.querySelectorAll('.cyJ:checked').length; if ($('cyGo')) { $('cyGo').textContent = n ? `Pārnest (${n})` : 'Pārnest'; $('cyGo').disabled = !n; } };
+  cnt();
+  $('sheetBody').onchange = async (e) => {
+    if (e.target.id === 'cyAll') document.querySelectorAll('.cyJ').forEach(c => c.checked = e.target.checked);
+    if (e.target.id === 'cyAuto') { try { await api('carryAuto', { on: e.target.checked }); toast(e.target.checked ? 'Automātiskā pārnešana ieslēgta' : 'Pārnes tikai ar pogu', 'ok'); } catch (err) { toast(err.message, 'err'); e.target.checked = !e.target.checked; } }
+    cnt();
+  };
+  if ($('cyGo')) $('cyGo').onclick = async () => {
+    const ids = [...document.querySelectorAll('.cyJ:checked')].map(c => c.value), uz = $('cyUz').value;
+    if (!ids.length) return;
+    $('cyGo').disabled = true;
+    try { const x = await api('carryDo', { ids, uz }); closeSheet(); toast(`Pārnesti ${x.moved} ${plural(x.moved, 'darbs', 'darbi')} uz ${shortDate(uz)}` + (x.skipped.length ? ` · ${x.skipped.length} izlaisti (tur jau ir tāds darbs)` : ''), 'ok'); S.date = uz; load(); }
+    catch (err) { toast(err.message, 'err'); $('cyGo').disabled = false; }
+  };
+}
 function openStanding() {
   const ls_ = (S.standing || []).filter(x => !x.melnraksts);
   openSheet(`<h3><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg> Aktīvās aizvietošanas</h3><p class="lead">DNL un vakances bez beigu datuma — tās katru darba dienu tiek ieliktas plānā, kamēr tās atslēgsiet.</p>
