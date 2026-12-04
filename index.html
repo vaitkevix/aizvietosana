@@ -1664,9 +1664,9 @@ function comboShow(inp) {
   let list = myObjects().filter(o => { if (!toks.length) return true; const a = norm(o.adrese); return toks.every(t => a.includes(t)); });
   list = list.slice(0, 500);   // viss saraksts — ritina
   const grp = S.user.role === 'admin' ? (S.meta.groups || []).filter(g => g.adreses.length && (!q || norm(g.name).includes(norm(q)) || norm('grupa').includes(norm(q)))) : [];
-  const raw = inp.value.trim(), newOpt = S.user.role === 'admin' && raw.length >= 4 && !objOf(raw) && !/^grupa:/i.test(raw)
+  const raw = inp.value.trim(), newOpt = canNewObj() && raw.length >= 4 && !objOf(raw) && !/^grupa:/i.test(raw)
     ? `<div class="combo-sec">Nav objektu sarakstā</div><button type="button" class="combo-opt" data-a="${esc(raw)}" data-new="1"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span><b>Jauns objekts:</b> ${esc(raw)}</span><small>bez vēstures</small></button>` : '';
-  if (!list.length && !grp.length) { box.innerHTML = newOpt || `<div class="combo-sec" style="text-transform:none;letter-spacing:0;font-size:13px;padding:12px">Tādas adreses objektu sarakstā nav. Pamēģiniet citādi (piem. tikai ielas nosaukumu) — vienreizēju objektu var pievienot admins.</div>`; box.hidden = false; return; }
+  if (!list.length && !grp.length) { box.innerHTML = newOpt || `<div class="combo-sec" style="text-transform:none;letter-spacing:0;font-size:13px;padding:12px">Tādas adreses objektu sarakstā nav. Pamēģiniet citādi (piem. tikai ielas nosaukumu) — vienreizēju objektu var pievienot vadītājs vai admins.</div>`; box.hidden = false; return; }
   const hl = (s) => { if (!q) return esc(s); const i = s.toLowerCase().indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length)); };
   const mine = isMgr ? list.filter(o => o.vaditajs === me).length : 0;
   box.innerHTML = newOpt + (grp.length ? '<div class="combo-sec">Visai grupai</div>' + grp.map(g => `<button type="button" class="combo-opt grp" data-a="Grupa: ${esc(g.name)}">🏘<span><b>${esc(g.name)}</b></span><small>${g.adreses.length} objekti</small></button>`).join('') + '<div class="combo-sec">Objekti</div>' : '') + (isMgr ? `<div class="combo-sec">Mani objekti · ${mine}</div>` : '') + list.map((o, i) => (isMgr && i === mine && i > 0 ? '<div class="combo-sec">Citi objekti</div>' : '') + `<button type="button" class="combo-opt" data-a="${esc(o.adrese)}">${IC.addr}<span>${hl(o.adrese)}</span>${o.grupa && o.grupa !== 'SH objekti' ? `<small>${esc(o.grupa)}</small>` : o.piekluve ? '<small><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg></small>' : ''}</button>`).join('');
@@ -1675,7 +1675,8 @@ function comboShow(inp) {
 }
 const addrOk = (a) => !a || /^grupa:/i.test(a) || !!objOf(a);
 /** Lauks derīgs: adrese no saraksta vai admina izvēlēts «Jauns objekts» (vienreizējs, bez vēstures) */
-const isNewObj = (inp) => S.user.role === 'admin' && !!inp.dataset.newv && inp.dataset.newv === inp.value.trim();
+const canNewObj = () => S.user.role === 'admin' || S.user.role === 'vaditajs';
+const isNewObj = (inp) => canNewObj() && !!inp.dataset.newv && inp.dataset.newv === inp.value.trim();
 const rowOk = (inp) => addrOk(inp.value.trim()) || isNewObj(inp);
 function bindCombo(root) {
   root.addEventListener('input', (e) => { if (e.target.classList.contains('fAddr')) comboShow(e.target); });
@@ -1937,7 +1938,11 @@ $('jobForm').onsubmit = async (e) => {
   if (items.badGroup) return toast('Nezināma grupa: ' + items.badGroup, 'err');
   if (S.user.role === 'admin' && !formMgr && items.some(x => !(objOf(x.adrese) || {}).vaditajs)) { $('mgrField').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast('Kādai adresei nav vadītāja — izvēlieties, kam to pierakstīt', 'err'); }
   const rowsEl = [...document.querySelectorAll('#jRows .jrow')], unk = rowsEl.findIndex(r => !rowOk(r.querySelector('.fAddr')));
-  if (unk !== -1) { const c = rowsEl[unk].querySelector('.combo'); c.classList.add('bad'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(`${unk + 1}. adrese nav objektu sarakstā — izvēlieties no saraksta`, 'err'); }
+  if (unk !== -1 && canNewObj()) {   // nezināma adrese → piedāvā vienreizēju objektu (saglabājas tikai šajā darbā, ne objektos / izvešanā)
+    const bad = rowsEl.map(r => r.querySelector('.fAddr')).filter(i => !rowOk(i) && i.value.trim().length >= 4);
+    if (bad.length && confirm('Adrese nav objektu sarakstā:\n' + bad.map(i => '• ' + i.value.trim()).join('\n') + '\n\nSaglabāt kā vienreizēju adresi? Tā paliks tikai šajā darbā — objektos un citās lietotnēs (izvešanā u.c.) neparādīsies.')) { bad.forEach(i => i.dataset.newv = i.value.trim()); return $('jobForm').onsubmit(e); }
+  }
+  if (rowsEl.findIndex(r => !rowOk(r.querySelector('.fAddr'))) !== -1) { const unk2 = rowsEl.findIndex(r => !rowOk(r.querySelector('.fAddr'))), c = rowsEl[unk2].querySelector('.combo'); c.classList.add('bad'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(`${unk + 1}. adrese nav objektu sarakstā — izvēlieties no saraksta`, 'err'); }
   const bad = items.findIndex(x => !x.adrese || !x.tips);
   if (bad !== -1) return toast(`${bad + 1}. adresei trūkst ${!items[bad].adrese ? 'adreses' : 'darba'}`, 'err');
   const noP = items.findIndex(x => groupOfType(x.tips) === 'Aizvietošana' && !x.prombutne);
