@@ -1936,7 +1936,7 @@ $('jobForm').onsubmit = async (e) => {
   const items = expandGroups(collectRows().filter(x => x.adrese || x.tips || x.apraksts));
   if (!items.length) return toast('Pievienojiet adresi', 'err');
   if (items.badGroup) return toast('Nezināma grupa: ' + items.badGroup, 'err');
-  if (S.user.role === 'admin' && !formMgr && items.some(x => !(objOf(x.adrese) || {}).vaditajs)) { $('mgrField').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast('Kādai adresei nav vadītāja — izvēlieties, kam to pierakstīt', 'err'); }
+  if (S.user.role === 'admin' && !formMgr && items.some(x => objOf(x.adrese) && !objOf(x.adrese).vaditajs)) { $('mgrField').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast('Kādai adresei nav vadītāja — izvēlieties, kam to pierakstīt', 'err'); }
   const rowsEl = [...document.querySelectorAll('#jRows .jrow')], unk = rowsEl.findIndex(r => !rowOk(r.querySelector('.fAddr')));
   if (unk !== -1 && canNewObj()) {   // nezināma adrese → piedāvā vienreizēju objektu (saglabājas tikai šajā darbā, ne objektos / izvešanā)
     const bad = rowsEl.map(r => r.querySelector('.fAddr')).filter(i => !rowOk(i) && i.value.trim().length >= 4);
