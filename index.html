@@ -1675,7 +1675,7 @@ function comboShow(inp) {
 }
 const addrOk = (a) => !a || /^grupa:/i.test(a) || !!objOf(a);
 /** Lauks derīgs: adrese no saraksta vai admina izvēlēts «Jauns objekts» (vienreizējs, bez vēstures) */
-const canNewObj = () => S.user.role === 'admin' || S.user.role === 'vaditajs';
+const canNewObj = () => S.user.role === 'admin';   // vienreizēja adrese — tikai admins; vadītājs izvēlas no Mājas lietas objektiem
 const isNewObj = (inp) => canNewObj() && !!inp.dataset.newv && inp.dataset.newv === inp.value.trim();
 const rowOk = (inp) => addrOk(inp.value.trim()) || isNewObj(inp);
 function bindCombo(root) {
