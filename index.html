@@ -944,11 +944,13 @@ function netMsg(err) { return !navigator.onLine || /fetch|network|load failed/i.
 
 /* ---------- Paziņojumi ---------- */
 function toast(msg, type) {
+  const dup = type === 'err' && /^(Tāds darbs jau ir|Divreiz viens un tas pats darbs)/.test(String(msg));
+  if (dup && !$('sheet').classList.contains('open')) { openSheet(`<h3>Tāds darbs jau ir</h3><p style="margin:8px 0 16px;line-height:1.5">${esc(String(msg).replace(/^Tāds darbs jau ir:\s*/, ''))}</p><p style="margin:0 0 16px;color:var(--ink3,#777);font-size:14px">Vienā objektā (arī apvienotajā) vienai dienai var būt tikai viens tāda veida darbs. Ja vajag ko mainīt, atveriet esošo darbu.</p><button class="btn btn-primary btn-block" id="dupOk">Sapratu</button>`); $('dupOk').onclick = closeSheet; return; }
   const t = document.createElement('div');
   t.className = 'toast' + (type ? ' ' + type : '');
   t.innerHTML = (type === 'ok' ? IC.check : '') + '<span>' + esc(msg) + '</span>';
   $('toasts').appendChild(t);
-  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 2800);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, dup ? 8000 : 2800);
 }
 self.showPush = function (to, title, body) {
   const el = document.createElement('div');
