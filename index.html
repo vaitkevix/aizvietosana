@@ -385,6 +385,14 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
   .crew-card{padding:16px;margin-bottom:12px}
   .crew-card h4{margin:0 0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;font-weight:800}
   .crew-card .sub{font-size:12.5px;color:var(--ink-3);margin-bottom:12px}
+  .cj-list{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .cj{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 10px 9px 12px;border-radius:var(--r-sm,10px);background:var(--surface-2);border-left:3px solid var(--mc,var(--line-2))}
+  .cj > div{flex:1;min-width:0}
+  .cj b{display:block;font-size:14px;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cj small{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cj .pill{padding:3px 9px;font-size:11px}
+  .cj.mine{background:var(--brand-soft)}
+  .cj-me{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:var(--r-pill,999px);background:var(--brand);color:#fff;font-size:10.5px;font-weight:800;vertical-align:1px}
 
   /* Statistika */
   .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
@@ -1501,9 +1509,15 @@ function renderToday() {
 }
 
 /* ---------- Vienības ---------- */
+/** Vienības kartītē: iedotie darbi kā rindas (krāsa = vadītājs, statuss labajā pusē) */
+function crewJobs(L, me) {
+  if (!L.length) return '';
+  return `<div class="cj-list">${L.slice().sort(urgSort).map(j => { const mc = jobColor(j), mine = me && j.vaditajs === me;
+    return `<div class="cj${mine ? ' mine' : ''}" style="${mc ? '--mc:' + esc(mc) : ''}"><div><b>${esc(j.adrese)}${mine ? '<span class="cj-me">Jūsu</span>' : ''}</b><small>${esc(typeText(j))}${j.vaditajs && !mine ? ' · ' + esc(j.vaditajs) : ''}</small></div>${statusPill(j).replace('>Piešķirts<', '>Gaida<')}</div>`; }).join('')}</div>`;
+}
 function renderCrews() {
   const day = relDay(S.date) || shortDate(S.date);
-  const head = document.querySelector('#v-crews .view-head p'); if (head) head.textContent = S.user.role === 'admin' ? 'Salieciet dienas vienības no cilvēkiem.' : 'Kurš kurā vienībā strādā un kādi darbi tai iedoti. Jūsu darbi — treknrakstā.';
+  const head = document.querySelector('#v-crews .view-head p'); if (head) head.textContent = S.user.role === 'admin' ? 'Salieciet dienas vienības no cilvēkiem.' : 'Kurš kurā vienībā strādā un kādi darbi tai iedoti.';
   if (S.user.role !== 'admin') {   // vadītājs: tikai skatīšanās
     $('crewList').innerHTML = S.units.map(u => {
       const all = (S.unitJobs || S.jobs).filter(j => brigs(j).includes(u.name)), me = S.user.name;
@@ -1511,7 +1525,7 @@ function renderCrews() {
       return `<div class="card crew-card"><h4>${esc(u.name)}</h4>
         <div class="sub">${all.length} ${plural(all.length, 'darbs', 'darbi')}${nMine ? ' · ' + nMine + ' jūsu' : ''} · ${day}</div>
         <div class="shortcuts" style="margin:0">${u.persons.length ? u.persons.map(p => `<span class="sc on">${esc(p)}</span>`).join('') : '<span style="color:var(--ink-3);font-size:13.5px;font-weight:600">Cilvēki nav norādīti</span>'}</div>
-        ${all.length ? `<div class="sub" style="margin-top:8px;line-height:1.5">${all.map(j => { const mine = j.vaditajs === me; return (mine ? '<b>' : '') + esc(j.adrese) + ' — ' + esc(typeText(j).toLowerCase()) + (j.statuss === 'izpildīts' ? ' · izpildīts' : j.statuss === 'nevar izpildīt' ? ' · nevar izpildīt' : '') + (mine ? '</b>' : ' <span class="opt">· ' + esc(j.vaditajs || '') + '</span>'); }).join('<br>')}</div>` : ''}</div>`;
+        ${crewJobs(all, me)}</div>`;
     }).join('') || emptyBox('Vienību vēl nav', `Administrators vēl nav salicis vienības ${day.toLowerCase()}.`, IC.crew);
     return;
   }
@@ -1521,9 +1535,9 @@ function renderCrews() {
   h += S.units.map(u => {
     const L = S.jobs.filter(j => brigs(j).includes(u.name)), n = L.length;
     return `<div class="card crew-card"><h4>${esc(u.name)}<button class="link-btn" data-unit="${esc(u.name)}">Mainīt</button></h4>
-      <div class="sub">${n} ${plural(n, 'objekts', 'objekti')} · ${day}</div>
+      <div class="sub">${n} ${plural(n, 'darbs', 'darbi')} · ${day}</div>
       <div class="shortcuts" style="margin:0">${u.persons.length ? u.persons.map(p => `<span class="sc on">${esc(p)}</span>`).join('') : '<span style="color:var(--ink-3);font-size:13.5px;font-weight:600">Cilvēki nav norādīti</span>'}</div>
-      ${n ? `<div class="sub" style="margin-top:8px;line-height:1.5">${L.map(j => esc(j.adrese) + ' — ' + esc(typeText(j).toLowerCase()) + (j.statuss === 'izpildīts' ? ' · izpildīts' : j.statuss === 'nevar izpildīt' ? ' · nevar izpildīt' : '') + (j.vaditajs ? ' <span class="opt">· ' + esc(j.vaditajs) + '</span>' : '')).join('<br>')}</div>` : ''}</div>`;
+      ${crewJobs(L, '')}</div>`;
   }).join('') || emptyBox('Vienību vēl nav', `Izveidojiet vienības ${day.toLowerCase()} — vai nokopējiet no iepriekšējās dienas.`, IC.crew);
   $('crewList').innerHTML = h;
   $('teamLinkBtn').onclick = showLink;
