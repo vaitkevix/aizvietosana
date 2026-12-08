@@ -1519,10 +1519,11 @@ function renderCrews() {
     <div class="btn-row" style="margin-bottom:12px"><button class="btn btn-primary" data-unit="">${IC.plus.replace('<svg', '<svg width="18" height="18"')}Jauna vienība</button>
     <button class="btn btn-glass" id="copyUnits">Kopēt no ${({ 'Šodien': 'šodienas', 'Vakar': 'vakardienas', 'Rīt': 'rītdienas' })[relDay(addDays(S.date, -1))] || shortDate(addDays(S.date, -1))}</button></div>`;
   h += S.units.map(u => {
-    const n = S.jobs.filter(j => brigs(j).includes(u.name)).length;
+    const L = S.jobs.filter(j => brigs(j).includes(u.name)), n = L.length;
     return `<div class="card crew-card"><h4>${esc(u.name)}<button class="link-btn" data-unit="${esc(u.name)}">Mainīt</button></h4>
       <div class="sub">${n} ${plural(n, 'objekts', 'objekti')} · ${day}</div>
-      <div class="shortcuts" style="margin:0">${u.persons.length ? u.persons.map(p => `<span class="sc on">${esc(p)}</span>`).join('') : '<span style="color:var(--ink-3);font-size:13.5px;font-weight:600">Cilvēki nav norādīti</span>'}</div></div>`;
+      <div class="shortcuts" style="margin:0">${u.persons.length ? u.persons.map(p => `<span class="sc on">${esc(p)}</span>`).join('') : '<span style="color:var(--ink-3);font-size:13.5px;font-weight:600">Cilvēki nav norādīti</span>'}</div>
+      ${n ? `<div class="sub" style="margin-top:8px;line-height:1.5">${L.map(j => esc(j.adrese) + ' — ' + esc(typeText(j).toLowerCase()) + (j.statuss === 'izpildīts' ? ' · izpildīts' : j.statuss === 'nevar izpildīt' ? ' · nevar izpildīt' : '') + (j.vaditajs ? ' <span class="opt">· ' + esc(j.vaditajs) + '</span>' : '')).join('<br>')}</div>` : ''}</div>`;
   }).join('') || emptyBox('Vienību vēl nav', `Izveidojiet vienības ${day.toLowerCase()} — vai nokopējiet no iepriekšējās dienas.`, IC.crew);
   $('crewList').innerHTML = h;
   $('teamLinkBtn').onclick = showLink;
