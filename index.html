@@ -827,6 +827,8 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
       <form class="card panel" id="jobForm" novalidate>
         <button type="button" class="ai-btn" id="aiFormBtn"><span class="ai-spark"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2L12 3.5Z"/><path d="M19 3v3M17.5 4.5h3M5 17v3M3.5 18.5h3"/></svg></span><span><b data-t="aiB">Pieteikt ar mākslīgo intelektu jeb AI</b><small data-t="aiS">Ielīmējiet vai nodiktējiet ziņu — forma aizpildīsies pati</small></span></button>
         <div class="ai-note ok" id="aiFormNote" hidden></div>
+        <div id="jRows"></div>
+        <details class="fmore" id="formMore"><summary id="formMoreS">Vairāk</summary>
         <div class="field" id="mgrField" hidden>
           <span class="label"><span data-t="mgrL">Darbu vadītājs</span> <span class="opt" id="mgrNote">· tiek ņemts no adreses</span></span>
           <div class="shortcuts" id="mgrChips" style="margin:0"></div>
@@ -835,10 +837,10 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
           <span class="label" data-t="date">Datums</span>
           <div class="seg" id="formDaySeg"></div>
         </div>
-        <div id="jRows"></div>
         <button type="button" class="more-btn" id="addRowBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="addRow">Vēl viena adrese</span>
         </button>
+        </details>
         <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Pieteikt</button>
       </form>
     </section>
@@ -1163,6 +1165,8 @@ async function refreshMeta() {
 }
 $('refreshBtn').onclick = () => { if (UV) return loadTeam(); refreshMeta(); S.view === 'stats' ? loadStats() : load(); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (S.user || UV)) $('refreshBtn').onclick(); });
+/* v2: «Atjaunot» poga galvā vairs nav — atjauno pats ik 3 min, ja lietotne redzama un nekas nav atvērts */
+setInterval(() => { if (!document.hidden && (S.user || UV) && !$('sheet').classList.contains('open') && S.view !== 'new' && !TOUR) $('refreshBtn').onclick(); }, 180000);
 
 function render() {
   drawHero(); refreshJobSheet();
@@ -1968,35 +1972,62 @@ const prombIcon = (v) => (PROMB.find(p => p[0] === v) || [, '<svg class="i" widt
 const OPT = () => tr('· nav obligāti', '· не обязательно', '· optional');
 const NOTE_RU = { 'Atslēgas pie dežuranta': 'Ключи у дежурного', 'Ieeja no pagalma': 'Вход со двора', 'Zvanīt pirms': 'Позвонить заранее' };
 const NOTE_EN = { 'Atslēgas pie dežuranta': 'Keys at the concierge', 'Ieeja no pagalma': 'Entrance from the yard', 'Zvanīt pirms': 'Call first' };
+/* Figma 11.2: Objekts · darba veids (segmenti) · Cik ilgi? · Steidzami (slēdzis) · Piezīme · «Vairāk» (laiks, bildes, ātrās frāzes).
+   Slēptie lauki (.fType, .fWeekAll, .fOnce, .fLidz, .fUrg) paliek kā datu avots — serverim sūtītais formāts nemainās. */
+const TY_SEG = [['Sētnieks', ['Sētnieks', 'Дворник', 'Caretaker']], ['Uzkopēja', ['Uzkopēja', 'Уборщица', 'Cleaner']], ['Abi', ['Abi', 'Оба', 'Both']], ['', ['Papild.', 'Доп.', 'Extra']]];
+const tySegOf = (t) => !t ? null : TY_SEG.some(x => x[0] === t) ? t : groupOfType(t) === 'Papilddarbs' ? '' : t;
+function tySegHtml(t) { const cur = tySegOf(t);
+  return `<div class="u-seg fTySeg">${TY_SEG.map(([v, l]) => `<button type="button" data-ty="${esc(v)}" aria-pressed="${cur === v}">${tr(l[0], l[1], l[2])}</button>`).join('')}</div>`; }
 function rowHtml(j = {}, single) {
-  return `<div class="jrow">
+  const dur = j.lidz ? 'lidz' : STAND_PROMB.includes(j.prombutne) && !single ? 'stand' : 'today';
+  return `<div class="jrow" data-dur="${dur}">
     ${single ? '' : `<div class="jrow-h"><b><i class="jnum"></i><span>${tr('Objekts', 'Объект', 'Property')}</span></b><button type="button" class="jdel">${tr('Noņemt', 'Убрать', 'Remove')}</button></div>`}
-    <div class="field"><span class="label">${tr('Adrese', 'Адрес', 'Address')}</span>${comboHtml(j.adrese)}</div>
-    <div class="field"><span class="label">${tr('Darbs', 'Работа', 'Job')}</span>${typeSelect(j.tips)}</div>
-    ${single ? '' : `<div class="field"><label class="switch-row"><span><b><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg> ${tr('Visu šo nedēļu', 'Всю эту неделю', 'All this week')}</b><small class="weekinfo">${tr('Katru darba dienu līdz piektdienai', 'Каждый рабочий день до пятницы', 'Every working day until Friday')}</small></span>
-      <span class="sw"><input type="checkbox" class="fWeekAll"><i></i></span></label></div>`}
-    <div class="field"><span class="label">${tr('Steidzamība', 'Срочность', 'Urgency')} <span class="opt">${OPT()}</span></span>
-      <div class="urgline"><button type="button" class="sc fUrg ${j.steidzami ? 'on' : 'plus'}" data-urg><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.8 3 4.8 5.3 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.1.9-3.6 2-4.6.1 1.8.9 2.8 2 3.1-.3-3.2-.4-5.6.8-8.5Z"/></svg> ${tr('Steidzami', 'Срочно', 'Urgent')}</button>
-      <label class="time-lbl"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ${tr('līdz plkst.', 'до', 'by')} <input type="time" class="input fTime" value="${esc(j.laiks || '')}"></label></div></div>
+    <div class="field"><span class="label">${tr('Objekts / adrese', 'Объект / адрес', 'Property / address')}</span>${comboHtml(j.adrese)}</div>
+    <div class="field ftype"><span class="label">${tr('Darbs', 'Работа', 'Job')}</span>${tySegHtml(j.tips)}<div class="fTypeWrap">${typeSelect(j.tips)}</div></div>
     <div class="field vacwrap" hidden data-prom="${esc(j.prombutne || '')}">
       <span class="label">${tr('Kāpēc jāaizvieto?', 'Почему нужна замена?', 'Why is a substitute needed?')}</span>
-      <div class="ptiles">${PROMB.map(([v, ic, sub, col]) => `<button type="button" class="ptile ${j.prombutne === v ? 'on' : ''}" data-prom="${v}"><span class="pi ${col}">${ic.replace('width="1em"', 'width="22"').replace('height="1em"', 'height="22"')}</span><b>${esc(trPromb(v))}</b><small>${tr(sub[0], sub[1], sub[2])}</small></button>`).join('')}</div>
-      ${single ? '' : `<div class="vacbox" hidden>
+      <div class="ptiles">${PROMB.map(([v, ic, sub, col]) => `<button type="button" class="ptile ${j.prombutne === v ? 'on' : ''}" data-prom="${v}"><span class="pi ${col}">${ic.replace('width="1em"', 'width="22"').replace('height="1em"', 'height="22"')}</span><b>${esc(trPromb(v))}</b><small>${tr(sub[0], sub[1], sub[2])}</small></button>`).join('')}</div></div>
+    ${single ? '' : `<div class="field fDurF"><span class="label">${tr('Cik ilgi?', 'Как долго?', 'How long?')}</span><div class="u-chips fDur"></div>
+      <div class="vacbox" hidden>
         <span class="label">${tr('Aizvietot līdz (ieskaitot)', 'Замещать по (включительно)', 'Substitute until (inclusive)')} <span class="opt lidz-opt">${OPT()}</span></span>
         <input type="date" class="input fLidz" value="${esc(j.lidz || '')}">
         <label class="chk"><input type="checkbox" class="fWeek"> ${tr('Arī sestdienās un svētdienās', 'И в субботу, и в воскресенье', 'Also on Saturdays and Sundays')}</label>
-        <label class="chk fOnceWrap" hidden><input type="checkbox" class="fOnce"> ${tr('Tikai šai vienai dienai', 'Только на этот один день', 'Only for this one day')}</label>
-        <div class="vacinfo"></div>
-      </div>`}</div>
-    ${single ? '' : `<div class="field"><span class="label">${tr('Bildes', 'Фото', 'Photos')} <span class="opt">${OPT()}</span></span>
+        <label class="chk fOnceWrap" hidden><input type="checkbox" class="fOnce"${dur === 'today' && j.prombutne ? ' checked' : ''}> ${tr('Tikai šai vienai dienai', 'Только на этот один день', 'Only for this one day')}</label>
+      </div>
+      <div class="vacinfo"></div>
+      <div hidden><label class="switch-row"><small class="weekinfo"></small><input type="checkbox" class="fWeekAll"></label></div></div>`}
+    <div class="u-card fUrgCard"><label class="u-switch"><span class="u-t"><b>${tr('Steidzami', 'Срочно', 'Urgent')}</b></span><input type="checkbox" class="fUrgSw"${j.steidzami ? ' checked' : ''}></label></div>
+    <button type="button" class="sc fUrg ${j.steidzami ? 'on' : 'plus'}" data-urg hidden><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.8 3 4.8 5.3 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.1.9-3.6 2-4.6.1 1.8.9 2.8 2 3.1-.3-3.2-.4-5.6.8-8.5Z"/></svg> ${tr('Steidzami', 'Срочно', 'Urgent')}</button>
+    <div class="field"><span class="label">${tr('Piezīme', 'Примечание', 'Note')} <span class="opt">${OPT()}</span></span>
+      ${aiField(`<textarea class="textarea fNote" rows="2" placeholder="${tr('Piemēram: atslēga pie mājas vecākā', 'Например: ключ у старшего по дому', 'For example: key with the house elder')}">${esc(j.apraksts || '')}</textarea>`, 'note')}
+    </div>
+    <details class="rmore"${j.laiks ? ' open' : ''}><summary>${tr('Vairāk: laiks, bildes, ātrās piezīmes', 'Ещё: время, фото, быстрые заметки', 'More: time, photos, quick notes')}</summary>
+      <div class="field"><label class="time-lbl">${IC.clock} ${tr('Izpildīt līdz plkst.', 'Выполнить до', 'Finish by')} <input type="time" class="input fTime" value="${esc(j.laiks || '')}"></label></div>
+      ${single ? '' : `<div class="field"><span class="label">${tr('Bildes', 'Фото', 'Photos')} <span class="opt">${OPT()}</span></span>
       <div class="photos-edit jphotos"></div>
       <label class="drop-empty"><span class="ic">${IC.cam}</span><span><b>${tr('Pievienot bildes', 'Добавить фото', 'Add photos')}</b><small>${tr('Līdz 4 bildēm — uzņemiet vai izvēlieties no galerijas', 'До 4 фото — снимите или выберите из галереи', 'Up to 4 photos — take or choose from gallery')}</small></span>
         <input type="file" class="fPhotos" accept="image/*" multiple hidden></label></div>`}
-    <div class="field"><span class="label">${tr('Piezīme', 'Примечание', 'Note')} <span class="opt">${OPT()}</span></span>
-      <div class="shortcuts">${NOTE_SC.map(s => tr(s, NOTE_RU[s], NOTE_EN[s])).map(s => `<button type="button" class="sc plus" data-sc="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-      ${aiField(`<textarea class="textarea fNote" rows="2" placeholder="${tr('Piem. atslēgas pie dežuranta', 'Напр. ключи у дежурного', 'E.g. keys at the concierge')}">${esc(j.apraksts || '')}</textarea>`, 'note')}
-    </div>
+      <div class="field"><span class="label">${tr('Ātrās piezīmes', 'Быстрые заметки', 'Quick notes')}</span><div class="shortcuts">${NOTE_SC.map(s => tr(s, NOTE_RU[s], NOTE_EN[s])).map(s => `<button type="button" class="sc plus" data-sc="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
+    </details>
   </div>`;
+}
+/** «Cik ilgi?» čipi → slēptie lauki (fWeekAll / fOnce / fLidz) */
+function drawDur(row) {
+  const box = row.querySelector('.fDur'); if (!box) return;
+  const t = row.querySelector('.fType').value, isRepl = !!t && groupOfType(t) === 'Aizvietošana', prom = (row.querySelector('.vacwrap') || {}).dataset?.prom || '';
+  const rel = formDate === today() ? tr('Tikai šodien', 'Только сегодня', 'Today only') : formDate === addDays(today(), 1) ? tr('Tikai rīt', 'Только завтра', 'Tomorrow only') : tr('Tikai ', 'Только ', 'Only ') + shortDate(formDate);
+  const opts = [['today', rel], ['week', tr('Visu nedēļu', 'Всю неделю', 'All week')]];
+  if (isRepl && prom) opts.push(['lidz', tr('Līdz datumam', 'До даты', 'Until a date')]);
+  if (isRepl && STAND_PROMB.includes(prom)) opts.push(['stand', tr('Līdz atslēgšanai', 'До отмены', 'Until stopped')]);
+  if (!opts.some(o => o[0] === row.dataset.dur)) { row.dataset.dur = 'today'; applyDur(row, true); }
+  box.innerHTML = opts.map(([k, l]) => `<button type="button" class="u-chip" data-dur="${k}" aria-pressed="${row.dataset.dur === k}">${l}</button>`).join('');
+}
+function applyDur(row, quiet) {
+  const d = row.dataset.dur, wk = row.querySelector('.fWeekAll'), once = row.querySelector('.fOnce'), lf = row.querySelector('.fLidz');
+  if (wk) wk.checked = d === 'week';
+  if (once) once.checked = d === 'today';
+  if (lf && d !== 'lidz' && d !== 'week') { lf.value = ''; delete lf.dataset.auto; }
+  if (!quiet) updateVac(row);
 }
 function numberRows() {
   const rows = [...document.querySelectorAll('#jRows .jrow')];
@@ -2018,7 +2049,7 @@ function updateVac(row) {
   }
   const wrap = row.querySelector('.vacwrap'); if (!wrap) return;
   const t = row.querySelector('.fType').value, isRepl = !!t && groupOfType(t) === 'Aizvietošana';
-  wrap.hidden = !isRepl;
+  wrap.hidden = !isRepl; syncTySeg(row);
   const box = row.querySelector('.vacbox'); if (!box) return;
   const on = isRepl && !!wrap.dataset.prom;
   box.hidden = !on;
@@ -2026,7 +2057,7 @@ function updateVac(row) {
   const opt = box.querySelector('.lidz-opt');
   const stand = STAND_PROMB.includes(wrap.dataset.prom);
   const once0 = row.querySelector('.fOnce'), mustNow = must && !(once0 && once0.checked);   // atvaļinājums uz vienu dienu — «līdz» nevajag
-  const lidzV = (row.querySelector('.fLidz') || {}).value; opt.textContent = mustNow && !lidzV ? tr('· obligāti (vai «tikai šai dienai»)', '· обязательно (или «только на этот день»)', '· required (or “only this day”)') : mustNow ? tr('· vienai dienai — tas pats datums', '· для одного дня — та же дата', '· for one day — the same date')  : stand ? tr('· ja tukšs — kamēr atslēgsiet', '· если пусто — пока не отключите', '· if empty — until you stop it') : OPT(); opt.style.color = mustNow && !lidzV ? 'var(--red)' : '';
+  const lidzV = (row.querySelector('.fLidz') || {}).value; opt.textContent = mustNow && !lidzV ? tr('· obligāti', '· обязательно', '· required') : mustNow ? tr('· vienai dienai — tas pats datums', '· для одного дня — та же дата', '· for one day — the same date')  : stand ? tr('· ja tukšs — kamēr atslēgsiet', '· если пусто — пока не отключите', '· if empty — until you stop it') : OPT(); opt.style.color = mustNow && !lidzV ? 'var(--red)' : '';
   const info = row.querySelector('.vacinfo'), lidz = row.querySelector('.fLidz').value;
   const once = row.querySelector('.fOnce'), onceW = row.querySelector('.fOnceWrap');
   if (onceW) onceW.hidden = !(on && (stand || must) && !(wk && wk.checked));
@@ -2039,7 +2070,14 @@ function updateVac(row) {
   else if (lidz < formDate) { info.textContent = tr('Datums nevar būt pirms ', 'Дата не может быть раньше ', 'Date cannot be before ') + shortDate(formDate); info.classList.add('bad'); }
   else { const n = seriesDates(formDate, lidz, row.querySelector('.fWeek').checked).length; info.classList.remove('bad');
     info.textContent = tr(`Tiks izveidoti ${n} darbi`, `Будет создано: ${PLN(n, [], ['работа', 'работы', 'работ'], [])}`, `${n} jobs will be created`) + `: ${shortDate(formDate)}–${shortDate(lidz)}${n === 62 ? tr(' (maks.)', ' (макс.)', ' (max)') : ''}`; }
+  if (wk && wk.checked) info.textContent = row.querySelector('.weekinfo').textContent;
+  syncTySeg(row); drawDur(row);
   updateSubmit();
+}
+function syncTySeg(row) {
+  const t = row.querySelector('.fType').value, cur = tySegOf(t);
+  row.querySelectorAll('.fTySeg [data-ty]').forEach(b => b.setAttribute('aria-pressed', String(cur === b.dataset.ty)));
+  row.querySelector('.fTypeWrap').hidden = !(cur === '' || (cur && !TY_SEG.some(x => x[0] === cur)));   // papilddarbam — izvēlas konkrēto darbu
 }
 /* «Grupa: X» → pa darbam katrā grupas mājā; visiem viena atzīme «X · id», lai redz progresu kopā */
 function expandGroups(items) {
@@ -2075,7 +2113,8 @@ function updateSubmit() {
   const total = items.reduce((n, x) => n + seriesDates(formDate, x.lidz, x.brivdienas).length, 0);
   $('submitBtn').textContent = total > 1 ? tr(`Pieteikt ${total} darbus`, `Подать: ${PLN(total, [], ['работа', 'работы', 'работ'], [])}`, `Request ${total} jobs`) : tr('Pieteikt', 'Подать', 'Request');
 }
-function drawFormDays() {
+function drawFormMore() { const s = $('formMoreS'); if (s) s.textContent = tr('Vairāk', 'Ещё', 'More') + ' · ' + (relDay(formDate) || shortDate(formDate)) + (S.user && S.user.role === 'admin' ? tr(' · vadītājs, vēl adrese', ' · руководитель, ещё адрес', ' · manager, another address') : tr(' · datums, vēl adrese', ' · дата, ещё адрес', ' · date, another address')); }
+function drawFormDays() { drawFormMore();
   const t = today(), opts = [[t, tr('Šodien', 'Сегодня', 'Today')], [addDays(t, 1), tr('Rīt', 'Завтра', 'Tomorrow')], [addDays(t, 2), tr('Parīt', 'Послезавтра', 'In 2 days')]];
   const other = !opts.some(o => o[0] === formDate);
   $('formDaySeg').innerHTML = opts.map(([d, l]) => `<button type="button" data-d="${d}" class="${d === formDate ? 'on' : ''}">${l}</button>`).join('') +
@@ -2111,8 +2150,10 @@ $('jRows').addEventListener('click', (e) => {
   if (e.target.closest('.jdel')) { e.target.closest('.jrow').remove(); numberRows(); mgrHints(); return; }
   const rm = e.target.closest('[data-rmph]');
   if (rm) { const row = rm.closest('.jrow'); row._photos.splice(+rm.dataset.rmph, 1); drawRowPhotos(row); return; }
+  const du = e.target.closest('.fDur [data-dur]');
+  if (du) { const row = du.closest('.jrow'); row.dataset.dur = du.dataset.dur; applyDur(row); if (du.dataset.dur === 'lidz') setTimeout(() => row.querySelector('.fLidz')?.focus(), 50); return; }
   const sc = e.target.closest('[data-sc]');
-  if (sc) { const t = sc.closest('.field').querySelector('.fNote'); t.value = (t.value.trim() ? t.value.trim().replace(/[.]?$/, '. ') : '') + sc.dataset.sc + '.'; aiLabel(t.closest('.aiwrap')); }
+  if (sc) { const t = sc.closest('.jrow').querySelector('.fNote'); t.value = (t.value.trim() ? t.value.trim().replace(/[.]?$/, '. ') : '') + sc.dataset.sc + '.'; aiLabel(t.closest('.aiwrap')); }
 });
 $('jRows').addEventListener('change', async (e) => {
   const row = e.target.closest('.jrow'); if (!row) return;
@@ -2124,9 +2165,22 @@ $('jRows').addEventListener('change', async (e) => {
     e.target.value = ''; drawRowPhotos(row); return;
   }
   if (e.target.classList.contains('fOnce') && e.target.checked) { const lf = row.querySelector('.fLidz'); if (lf) lf.value = ''; }
+  if (e.target.classList.contains('fUrgSw')) return;
   updateVac(row);
 });
 $('jRows').addEventListener('input', (e) => { if (e.target.classList.contains('fAddr')) { updateSubmit(); mgrHints(); } });
+/* Darba veida segmenti un «Steidzami» slēdzis — gan formā, gan labošanas logā */
+document.addEventListener('click', (e) => {
+  const ty = e.target.closest('.fTySeg [data-ty]'); if (!ty) return;
+  const row = ty.closest('.jrow'), sel = row.querySelector('.fType');
+  if (ty.dataset.ty) sel.value = ty.dataset.ty;
+  else { const ex = jobTypes().filter(x => x.group === 'Papilddarbs').map(x => x.name); sel.value = ex.includes(sel.value) ? sel.value : (ex.includes('Papilddarbs') ? 'Papilddarbs' : ex[0] || ''); }
+  sel.dispatchEvent(new Event('change', { bubbles: true })); syncTySeg(row);
+});
+document.addEventListener('change', (e) => {
+  if (e.target.classList.contains('fUrgSw')) { const u = e.target.closest('.jrow').querySelector('.fUrg'); u.classList.toggle('on', e.target.checked); u.classList.toggle('plus', !e.target.checked); }
+  if (e.target.classList.contains('fType')) syncTySeg(e.target.closest('.jrow'));
+});
 document.addEventListener('click', (e) => {
   const u = e.target.closest('[data-urg]'); if (!u) return;
   const on = !u.classList.contains('on'); u.classList.toggle('on', on); u.classList.toggle('plus', !on);
@@ -2139,7 +2193,7 @@ document.addEventListener('click', (e) => {
   const row = b.closest('.jrow'); if (row) updateVac(row);
 });
 $('addRowBtn').onclick = () => {
-  $('jRows').insertAdjacentHTML('beforeend', rowHtml()); numberRows(); mgrHints();
+  $('jRows').insertAdjacentHTML('beforeend', rowHtml()); numberRows(); mgrHints(); updateVac($('jRows').lastElementChild);
   const last = $('jRows').lastElementChild; last.scrollIntoView({ behavior: 'smooth', block: 'center' });
   setTimeout(() => last.querySelector('.fAddr').focus(), 300);
 };
@@ -2148,7 +2202,7 @@ $('jobForm').onsubmit = async (e) => {
   const items = expandGroups(collectRows().filter(x => x.adrese || x.tips || x.apraksts));
   if (!items.length) return toast(tr('Pievienojiet adresi', 'Добавьте адрес', 'Add an address'), 'err');
   if (items.badGroup) return toast(tr('Nezināma grupa: ', 'Неизвестная группа: ', 'Unknown group: ') + items.badGroup, 'err');
-  if (S.user.role === 'admin' && !formMgr && items.some(x => objOf(x.adrese) && !objOf(x.adrese).vaditajs)) { $('mgrField').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(tr('Kādai adresei nav vadītāja — izvēlieties, kam to pierakstīt', 'У какого-то адреса нет руководителя — выберите, на кого записать', 'Some address has no manager — choose whom to assign it to'), 'err'); }
+  if (S.user.role === 'admin' && !formMgr && items.some(x => objOf(x.adrese) && !objOf(x.adrese).vaditajs)) { $('formMore').open = true; $('mgrField').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(tr('Kādai adresei nav vadītāja — izvēlieties, kam to pierakstīt', 'У какого-то адреса нет руководителя — выберите, на кого записать', 'Some address has no manager — choose whom to assign it to'), 'err'); }
   const rowsEl = [...document.querySelectorAll('#jRows .jrow')], unk = rowsEl.findIndex(r => !rowOk(r.querySelector('.fAddr')));
   if (unk !== -1 && canNewObj()) {   // nezināma adrese → piedāvā vienreizēju objektu (saglabājas tikai šajā darbā, ne objektos / izvešanā)
     const bad = rowsEl.map(r => r.querySelector('.fAddr')).filter(i => !rowOk(i) && i.value.trim().length >= 4);
@@ -2691,6 +2745,8 @@ function openMore() {
   } else if (v === 'new') {
     row('ai', TT('aiB'), TT('aiS'));
   }
+  row('refresh', TT('refresh'), tr('Atjaunojas arī pats', 'Обновляется и само', 'Also refreshes by itself'));
+  row('tour', tr('Pamācība', 'Инструкция', 'Guide'));
   row('help', TT('help'));
   openSheet(`<h3 class="h28">${TT('more')}</h3>${top}${it.length ? `<div class="u-card more-list">${it.join('')}</div>` : ''}`);
   $('sheetBody').onclick = (e) => {
@@ -2708,6 +2764,8 @@ function openMore() {
     if (k === 'smore') return openSheet(`<h3 class="h28">${tr('Sīkāka statistika', 'Подробная статистика', 'Detailed statistics')}</h3><p class="lead">${esc($('statsSub').textContent)}</p>${S.statsMore}`);
     if (k === 'ai') { closeSheet(); return setTimeout(() => $('aiFormBtn').click(), 300); }
     if (k === 'prob') { const u = S.units.find(x => x.name === S.teamUnit); return openProblem(S.jobs || [], u); }
+    if (k === 'refresh') { closeSheet(); return $('refreshBtn').onclick(); }
+    if (k === 'tour') { closeSheet(); return setTimeout(startTour, 300); }
     if (k === 'help') { closeSheet(); return setTimeout(() => $('helpBtn').click(), 300); }
   };
 }
@@ -2917,7 +2975,7 @@ $('unitSeg').addEventListener('click', (e) => {
 /* ---------- Pamācība (tutorial): soli pa solim pa galvenajām pogām ---------- */
 const TOURS = {
   admin: [
-    { title: ['Sveiki! Īsa pamācība', 'Привет! Короткая инструкция', 'Hi! A short guide'], text: ['Parādīšu, kā sastādīt dienas plānu. Tas aizņems pusminūti. Pamācību vēlāk var atvērt atkal no pogas „?”.', 'Покажу, как составить план дня. Это займёт полминуты. Инструкцию потом можно открыть снова кнопкой «?».', 'I will show you how to build the day plan. It takes half a minute. You can open this guide again with the “?” button.'] },
+    { title: ['Sveiki! Īsa pamācība', 'Привет! Короткая инструкция', 'Hi! A short guide'], text: ['Parādīšu, kā sastādīt dienas plānu. Tas aizņems pusminūti. Pamācību vēlāk var atvērt atkal no pogas „⋯”.', 'Покажу, как составить план дня. Это займёт полминуты. Инструкцию потом можно открыть снова кнопкой «⋯».', 'I will show you how to build the day plan. It takes half a minute. You can open this guide again with the “?” button.'] },
     { view: 'crews', sel: '#crewList', title: ['1. Vienības', '1. Бригады', '1. Units'], text: ['Katrai dienai salieciet vienības no cilvēkiem (piem. „Denis + Natālija”). Ar „Kopēt no …” paņemsiet vakardienas sastāvu.', 'На каждый день соберите бригады из людей (напр. «Денис + Наталия»). «Копировать с …» возьмёт вчерашний состав.', 'For each day build units from people (e.g. “Denis + Natālija”). “Copy from …” takes yesterday’s line-up.'] },
     { view: 'plan', sel: '#daySeg', title: ['2. Diena', '2. День', '2. Day'], text: ['Izvēlieties dienu — parasti „Rīt”, jo plānu taisa vakarā.', 'Выберите день — обычно «Завтра», потому что план делают вечером.', 'Choose the day — usually “Tomorrow”, as the plan is made in the evening.'] },
     { view: 'plan', sel: '#planList', title: ['3. Darbi', '3. Работы', '3. Jobs'], text: ['Katrs darbs ir viena rinda ar statusu. Pieskarieties — atvērsies detaļas: piešķirt vienībai, labot, pieņemt, atkārtot, vēsture. «Piešķirt» apakšā atver nākamo nepiešķirto darbu.', 'Каждая работа — одна строка со статусом. Нажмите — откроются детали: назначить бригаде, изменить, принять, повторить, история. «Выдать» внизу открывает следующую нераспределённую работу.', 'Each job is one row with its status. Tap it to open details: assign to a unit, edit, accept, repeat, history. “Assign” at the bottom opens the next unassigned job.'] },
@@ -2927,10 +2985,10 @@ const TOURS = {
     { view: 'plan', sel: '#pubCard', title: ['7. Problēmas un aktīvās aizvietošanas', '7. Проблемы и активные замещения', '7. Problems and active substitutions'], text: ['Šeit parādās brigāžu ziņojumi par bojājumiem un DNL / vakances, kas ir plānā katru dienu, kamēr tās atslēgsiet.', 'Здесь появляются сообщения бригад о поломках и больничные / вакансии, которые в плане каждый день, пока вы их не отключите.', 'Here you see unit reports about damage and sick leave / vacancies that are in the plan every day until you stop them.'] },
     { sel: '#tabs [data-tab="new"]', title: ['8. Jauns', '8. Новая', '8. New'], text: ['Šeit darbus var pieteikt arī pats vai ar AI no WhatsApp ziņas.', 'Здесь можно подать работы самому или с помощью ИИ из сообщения WhatsApp.', 'Here you can request jobs yourself or with AI from a WhatsApp message.'] },
     { sel: '#tabs [data-tab="stats"]', title: ['9. Statistika', '9. Статистика', '9. Statistics'], text: ['Pārskats par periodu un mēneša atskaite, ko var lejupielādēt Excel failā.', 'Обзор за период и отчёт за месяц, который можно скачать в Excel.', 'Overview for a period and a monthly report you can download as Excel.'] },
-    { sel: '#helpBtn', title: ['Gatavs!', 'Готово!', 'Done!'], text: ['Palīdzība, paziņojumi un šī pamācība — zem pogas „?”.', 'Помощь, уведомления и эта инструкция — под кнопкой «?».', 'Help, notifications and this guide are under the “?” button.'] }
+    { sel: '#moreBtn', title: ['Gatavs!', 'Готово!', 'Done!'], text: ['Palīdzība, paziņojumi un šī pamācība — zem pogas „⋯”.', 'Помощь, уведомления и эта инструкция — под кнопкой «⋯».', 'Help, notifications and this guide are under the “?” button.'] }
   ],
   vaditajs: [
-    { title: ['Sveiki! Īsa pamācība', 'Привет! Короткая инструкция', 'Hi! A short guide'], text: ['Parādīšu, kā pieteikt aizvietošanu vai papilddarbu. Pamācību vēlāk var atvērt atkal no pogas „?”.', 'Покажу, как подать замещение или доп. работу. Инструкцию потом можно открыть снова кнопкой «?».', 'I will show you how to request a substitution or an extra job. You can open this guide again with the “?” button.'] },
+    { title: ['Sveiki! Īsa pamācība', 'Привет! Короткая инструкция', 'Hi! A short guide'], text: ['Parādīšu, kā pieteikt aizvietošanu vai papilddarbu. Pamācību vēlāk var atvērt atkal no pogas „⋯”.', 'Покажу, как подать замещение или доп. работу. Инструкцию потом можно открыть снова кнопкой «⋯».', 'I will show you how to request a substitution or an extra job. You can open this guide again with the “?” button.'] },
     { view: 'new', sel: '#aiFormBtn', title: ['1. Ātrākais veids — AI', '1. Самый быстрый способ — ИИ', '1. The fastest way — AI'], text: ['Ielīmējiet WhatsApp ziņu vai nodiktējiet, un forma aizpildīsies pati. Pēc tam tikai pārbaudiet.', 'Вставьте сообщение WhatsApp или надиктуйте, и форма заполнится сама. Потом только проверьте.', 'Paste a WhatsApp message or dictate it, and the form fills itself. Then just check it.'] },
     { view: 'new', sel: '#formDaySeg', title: ['2. Datums', '2. Дата', '2. Date'], text: ['Pēc noklusējuma — rīt. Var izvēlēties jebkuru citu dienu.', 'По умолчанию — завтра. Можно выбрать любой другой день.', 'Tomorrow by default. You can choose any other day.'] },
     { view: 'new', sel: '#jRows .combo, #jRows .fAddr', title: ['3. Adrese', '3. Адрес', '3. Address'], text: ['Sāciet rakstīt — augšā būs jūsu objekti. Piekļuves kodi brigādei parādīsies paši.', 'Начните вводить — вверху будут ваши объекты. Коды доступа для бригады появятся сами.', 'Start typing — your properties come first. Access codes for the unit appear by themselves.'] },
@@ -2941,7 +2999,7 @@ const TOURS = {
     { view: 'new', sel: '#addRowBtn', title: ['8. Vairākas adreses', '8. Несколько адресов', '8. Several addresses'], text: ['Vienā reizē var pieteikt vairākas adreses.', 'За один раз можно подать несколько адресов.', 'You can request several addresses at once.'] },
     { view: 'new', sel: '#submitBtn', title: ['9. Pieteikt', '9. Подать', '9. Request'], text: ['Ja ir datums „līdz”, pogā redzams, cik dienu darbs būs plānā.', 'Если есть дата «по», на кнопке видно, сколько дней работа будет в плане.', 'If there is an “until” date, the button shows how many days the job will be in the plan.'] },
     { view: 'mine', sel: '#mineList', title: ['10. Mani darbi', '10. Мои работы', '10. My jobs'], text: ['Redzat, kurai vienībai darbs piešķirts un vai tas izdarīts. Izpildītu darbu pieņemiet vai atgrieziet ar komentāru.', 'Видно, какой бригаде назначена работа и сделана ли она. Выполненную работу примите или верните с комментарием.', 'See which unit a job is assigned to and whether it is done. Accept a finished job or return it with a comment.'] },
-    { sel: '#helpBtn', title: ['Gatavs!', 'Готово!', 'Done!'], text: ['Palīdzība un šī pamācība — zem pogas „?”.', 'Помощь и эта инструкция — под кнопкой «?».', 'Help and this guide are under the “?” button.'] }
+    { sel: '#moreBtn', title: ['Gatavs!', 'Готово!', 'Done!'], text: ['Palīdzība un šī pamācība — zem pogas „⋯”.', 'Помощь и эта инструкция — под кнопкой «⋯».', 'Help and this guide are under the “?” button.'] }
   ],
   brigade: [
     { title: ['Sveiki! Īsa pamācība', 'Привет! Короткая инструкция', 'Hi! A short guide'], text: ['Parādīšu, kā redzēt savus darbus un tos atzīmēt.', 'Покажу, как смотреть свои работы и отмечать их.', 'I will show you how to see your jobs and mark them.'] },
@@ -2951,7 +3009,7 @@ const TOURS = {
     { sel: '#todayList .u-row', title: ['3. Objekti', '3. Объекты', '3. Properties'], text: ['Pieskarieties objektam — redzēsiet piekļuves kodus, karti, kontrolsarakstu, bildes un komentāru.', 'Нажмите на объект — увидите коды доступа, карту, чек-лист, фото и комментарий.', 'Tap a property to see access codes, the map, checklist, photos and comment.'] },
     { sel: '#tlMain', title: ['4. Galvenā poga', '4. Главная кнопка', '4. Main button'], text: ['«Sākt» — sāc nākamo objektu, «Atzīmēt» — kad izdarīts. Ja nevar — «Nevar izpildīt» ar iemeslu.', '«Начать» — следующий объект, «Отметить» — когда сделано. Если нельзя — «Невозможно выполнить» с причиной.', '“Start” the next property, “Mark” when done. If it cannot be done — “Cannot be done” with a reason.'] },
 
-    { sel: '#refreshBtn', title: ['Gatavs!', 'Готово!', 'Done!'], text: ['Ar šo pogu redzēsiet jaunākās izmaiņas. Plāns saglabājas telefonā arī bez interneta.', 'Этой кнопкой обновите план. План сохраняется в телефоне и без интернета.', 'Use this button to see the latest changes. The plan is saved on the phone even without internet.'] }
+    { sel: '#moreBtn', title: ['Gatavs!', 'Готово!', 'Done!'], text: ['Plāns atjaunojas pats, kad atverat lietotni. Plāns saglabājas telefonā arī bez interneta.', 'План обновляется сам, когда вы открываете приложение. План сохраняется в телефоне и без интернета.', 'The plan refreshes by itself when you open the app. The plan is saved on the phone even without internet.'] }
   ]
 };
 let TOUR = null;

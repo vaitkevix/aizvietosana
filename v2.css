@@ -247,3 +247,39 @@ html[data-sh] label[for=rFile].drop-empty{width:76px;height:76px;min-height:0;pa
 html[data-sh] label[for=rFile].drop-empty > span:not(.ic){display:none}
 html[data-sh] label[for=rFile] .ic{background:none;color:var(--u-ink-3)}
 html[data-sh] .sheet .btn-row .btn{padding:0 10px;font-size:16px;min-width:0}
+
+/* Galva: tikai «⋯» (tēma — portālā, atjaunošana — automātiski, palīdzība un pamācība — «⋯») */
+html[data-sh] #helpBtn,html[data-sh] #themeBtn,html[data-sh] #refreshBtn{display:none!important}
+
+/* 11.2 Jauns pieteikums */
+html[data-sh] #jobForm .jrow{background:none!important;border:0!important;padding:0!important;margin:0 0 8px;display:flex;flex-direction:column;gap:16px}
+html[data-sh] #jobForm .jrow + .jrow{border-top:1px solid var(--u-line)!important;padding-top:16px!important}
+html[data-sh] #jobForm .jrow:only-child .jrow-h{display:none}
+html[data-sh] #jobForm .field,html[data-sh] #eRow .field{margin:0}
+html[data-sh] .jrow .label{font:800 15px/1.3 var(--u-font);color:var(--u-ink-2)}
+html[data-sh] .ftype .label{display:none}
+html[data-sh] .fTypeWrap{margin-top:10px}
+html[data-sh] .fTypeWrap[hidden]{display:none}
+html[data-sh] .fTySeg{min-height:52px}
+html[data-sh] .fDur{gap:10px}
+html[data-sh] .fDur .u-chip{flex:1 1 auto}
+html[data-sh] .fDurF .vacbox{margin-top:12px}
+html[data-sh] .fDurF .vacinfo:empty{display:none}
+html[data-sh] .fDurF .vacinfo{margin-top:8px;font:600 14px/1.35 var(--u-font);color:var(--u-ink-3)}
+html[data-sh] .fOnceWrap{display:none!important}
+html[data-sh] .fUrgCard{padding:4px 16px}
+html[data-sh] .fUrgCard .u-switch{border:0}
+html[data-sh] .jrow .fNote{min-height:64px}
+html[data-sh] details.rmore,html[data-sh] details.fmore{border:1px solid var(--u-line);border-radius:12px;background:var(--u-surf);padding:0 16px}
+html[data-sh] details.rmore > summary,html[data-sh] details.fmore > summary{min-height:52px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font:700 15px/1.3 var(--u-font);color:var(--u-ink-2)}
+html[data-sh] details > summary::-webkit-details-marker{display:none}
+html[data-sh] details.rmore > summary::after,html[data-sh] details.fmore > summary::after{content:'';margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px)}
+html[data-sh] details[open].rmore > summary::after,html[data-sh] details[open].fmore > summary::after{transform:rotate(-135deg)}
+html[data-sh] details[open] > .field,html[data-sh] details[open] > #addRowBtn{margin:0 0 16px!important}
+html[data-sh] details.fmore{margin:12px 0 16px}
+html[data-sh] #addRowBtn{width:100%}
+html[data-sh] .time-lbl{display:flex;align-items:center;gap:10px;font:700 15px/1.3 var(--u-font);color:var(--u-ink-2)}
+html[data-sh] .time-lbl input{width:130px;min-height:52px}
+html[data-sh] .ptiles{gap:8px}
+html[data-sh] .ptile{border-radius:12px;border:1px solid var(--u-line);background:var(--u-surf);box-shadow:none}
+html[data-sh] .ptile.on{border-color:var(--u-dark);box-shadow:0 0 0 1px var(--u-dark)}
