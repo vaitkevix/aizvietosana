@@ -3158,5 +3158,13 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script src="https://vaitkevix.cloud/sh/api/apv.js" defer></script><!-- apvienotie objekti → «Apvienots» (no Mājas lietas) -->
+<script>/* «Cits» dienas pogas: atver kalendāru arī datorā (paslēpts input[type=date] pats neatveras) */
+document.addEventListener('click', function (e) {
+  var l = e.target.closest && e.target.closest('label'); if (!l) return;
+  var i = l.querySelector('input[type=date]'); if (!i) return;
+  try { if (i.showPicker) { e.preventDefault(); i.showPicker(); return; } } catch (er) {}
+  i.focus();
+}, true);
+</script>
 </body>
 </html>
