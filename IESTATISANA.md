@@ -79,4 +79,4 @@ Push paziņojumi iPhone darbojas tikai tad, ja lietotne ir atvērta no sākuma e
 - Visus datus var skatīt un labot arī tieši tabulā.
 
 
-© VAITKEVIX, SIA. Visas tiesības aizsargātas.
+© VAITKEVIX. Visas tiesības aizsargātas.

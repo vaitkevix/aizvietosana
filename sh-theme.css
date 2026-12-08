@@ -1,5 +1,5 @@
 /* SH | kopīgā tēma — visas lietotnes izskatās kā SH portāla kopskats.
-   Ielādē pēc lietotnes stiliem; html[data-sh] = aizv | izv | kais | pers | budz.  © VAITKEVIX, SIA */
+   Ielādē pēc lietotnes stiliem; html[data-sh] = aizv | izv | kais | pers | budz.  © VAITKEVIX */
 
 /* Lietotņu mainīgie → portāla palete. [data-theme] daļa vajadzīga, lai pārspētu lietotņu :root[data-theme="dark"] paletes */
 html[data-sh],html[data-sh][data-theme]{

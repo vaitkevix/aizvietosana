@@ -1125,7 +1125,7 @@ function testPushAdmins() {
   Logger.log('Nosūtīti: ' + notify_(namesByRole_('admin'), 'Darbu sadale', 'Tests no Apps Script ✓'));
 }
 
-/* ---------------- Cloudflare tilts (© VAITKEVIX, SIA) ----------------
+/* ---------------- Cloudflare tilts (© VAITKEVIX) ----------------
  * Ātrā versija strādā Cloudflare (Workers + D1). Šis skripts paliek kā „tilts” uz Google:
  * bildes Google Drive, AI, push paziņojumi, lietotāju/darbu veidu/objektu saraksts un nakts kopija tabulā.
  * Script properties: BRIDGE_KEY (tā pati, kas Cloudflare), CF_URL (Cloudflare Worker adrese).
@@ -1165,7 +1165,7 @@ function bridge_(r) {
   throw new Error('Nezināma tilta darbība');
 }
 
-/** Portāla pilnvaras → lapas «Pilnvaras» (viss) un «Lietotaji» (Aizvietošanas lomas). Mainīt tikai portālā. © VAITKEVIX, SIA */
+/** Portāla pilnvaras → lapas «Pilnvaras» (viss) un «Lietotaji» (Aizvietošanas lomas). Mainīt tikai portālā. © VAITKEVIX */
 function peopleWrite_(list) {
   const ss = SS_();
   const R = { '': '—', admin: 'Administrators', vaditajs: 'Darbu vadītājs', pieteicejs: 'Pieteicējs', 'gatavotājs': 'Gatavotājs', 'vadība': 'Vadība' };
@@ -1177,7 +1177,7 @@ function peopleWrite_(list) {
   sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#0f6b5c').setFontColor('#ffffff');
   if (rows.length) { sh.getRange(2, 2, rows.length, 1).setNumberFormat('@'); sh.getRange(2, 1, rows.length, head.length).setValues(rows); }
   sh.setFrozenRows(1);
-  sh.getRange(rows.length + 3, 1).setValue('Mainīt tikai portālā vaitkevix.cloud/sh (Administrēšana). Šī lapa tiek pārrakstīta automātiski. © VAITKEVIX, SIA').setFontStyle('italic').setFontColor('#6b7270');
+  sh.getRange(rows.length + 3, 1).setValue('Mainīt tikai portālā vaitkevix.cloud/sh (Administrēšana). Šī lapa tiek pārrakstīta automātiski. © VAITKEVIX').setFontStyle('italic').setFontColor('#6b7270');
   const us = sheet_(SH_USERS), last = us.getLastRow();
   if (last > 1) us.getRange(2, 1, last - 1, 4).clearContent();
   const ur = list.filter(p => p.active && p.perms && p.perms.aizv).map(p => [p.name, p.perms.aizv, String(p.pin), p.color || '']);
@@ -1185,7 +1185,7 @@ function peopleWrite_(list) {
   return { written: rows.length };
 }
 
-/** Portāla pamatdati → Objekti, DarbuVeidi + pārskata lapas Uzņēmumi, Saraksti, Pārbaudīt. Mainīt tikai portālā. © VAITKEVIX, SIA */
+/** Portāla pamatdati → Objekti, DarbuVeidi + pārskata lapas Uzņēmumi, Saraksti, Pārbaudīt. Mainīt tikai portālā. © VAITKEVIX */
 function masterWrite_(r) {
   const put = (sh, head, rows, keepHeadStyle) => {
     const last = sh.getLastRow(), lc = keepHeadStyle ? head.length : Math.max(head.length, sh.getLastColumn(), 1);   // Objekti/DarbuVeidi: citas kolonnas neaiztiek
@@ -1252,7 +1252,7 @@ function pushTokens_(tokens, title, body) {
   return { sent: sent, dead: dead };
 }
 
-/* ---------- «SH | Dati» → Objekti / Darbu veidi labojums → portāls sinhronizējas pēc ~1 min (nevis 30). © VAITKEVIX, SIA
+/* ---------- «SH | Dati» → Objekti / Darbu veidi labojums → portāls sinhronizējas pēc ~1 min (nevis 30). © VAITKEVIX
    VIENREIZ redaktorā palaidiet objektuTrigeris() un apstipriniet atļaujas. ---------- */
 const OBJ_SYNC_SHEETS_ = ['Objekti', 'Darbu veidi'];
 function objektuTrigeris() {
@@ -1262,7 +1262,7 @@ function objektuTrigeris() {
   Logger.log('Trigeris ieslēgts: Objekti un Darbu veidi izmaiņas aiziet uz portālu ~1 min laikā');
 }
 function objMainits(e) {
-  return;   // 2026-11-22: sistēma strādā tikai Cloudflare — Google trigeris vairs neko nedara. © VAITKEVIX, SIA
+  return;   // 2026-11-22: sistēma strādā tikai Cloudflare — Google trigeris vairs neko nedara. © VAITKEVIX
   let nm = '';
   try { nm = e && e.source ? e.source.getActiveSheet().getName() : ''; } catch (x) {}
   if (nm && OBJ_SYNC_SHEETS_.indexOf(nm) === -1) return;   // cita lapa — neaiztiek
@@ -1271,7 +1271,7 @@ function objMainits(e) {
   ScriptApp.newTrigger('objSinhronizet').timeBased().after(60 * 1000).create();
 }
 function objSinhronizet() {
-  return;   // 2026-11-22: sistēma strādā tikai Cloudflare — Google trigeris vairs neko nedara. © VAITKEVIX, SIA
+  return;   // 2026-11-22: sistēma strādā tikai Cloudflare — Google trigeris vairs neko nedara. © VAITKEVIX
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'objSinhronizet').forEach(t => ScriptApp.deleteTrigger(t));
   const last = +PropertiesService.getScriptProperties().getProperty('OBJ_EDIT_AT') || 0;
   if (Date.now() - last < 45000) { ScriptApp.newTrigger('objSinhronizet').timeBased().after(60 * 1000).create(); return; }   // vēl labo — gaida
@@ -1306,7 +1306,7 @@ function exportToCloudflare() {
 
 /** Nakts kopija no Cloudflare atpakaļ uz tabulu (iestatiet laika trigeri, piem., katru nakti 2:00–3:00) */
 function mirrorFromCloudflare() {
-  return;   // 2026-11-22: sistēma strādā tikai Cloudflare — Google trigeris vairs neko nedara. © VAITKEVIX, SIA
+  return;   // 2026-11-22: sistēma strādā tikai Cloudflare — Google trigeris vairs neko nedara. © VAITKEVIX
   const pull = (table) => { let rows = [], off = 0, more = true; while (more) { const r = cfPost_({ action: 'export', table: table, offset: off, limit: 1000 }); rows = rows.concat(r.rows); off += r.rows.length; more = r.more; } return rows; };
   const put = (sh, head, rows) => {
     // Nekad nepārraksta ar daudz mazāk rindām (D1 kļūda / pustukšs imports); vispirms raksta, tikai tad notīra lieko galu
@@ -1336,7 +1336,7 @@ function syncConfigNow() { Logger.log(JSON.stringify(cfPost_({ action: 'syncConf
 
 
 // ================================================================
-//  VIENA TABULA «SH | Dati» — visas lietotnes, lapas pa sfērām. © VAITKEVIX, SIA
+//  VIENA TABULA «SH | Dati» — visas lietotnes, lapas pa sfērām. © VAITKEVIX
 //  Script property DATA_SS = galvenās tabulas ID. Ja nav — strādā ar savu tabulu (kā agrāk).
 // ================================================================
 const DATA_TARGET_ = '1mEKmDB9H1R9Vnp6if_CCq0_EtHE9gCuCZATScNd4B8w';
@@ -1380,7 +1380,7 @@ function parceltUzVienuTabulu() {
 /** Ja vajag atgriezt: lietotne atkal strādās ar savu veco tabulu */
 function atgrieztVecoTabulu() { PropertiesService.getScriptProperties().deleteProperty('DATA_SS'); }
 
-/** Inventārs: lapas, izmēri, formulas ar atsaucēm uz citām lapām (pārcelšanai uz vienu tabulu). © VAITKEVIX, SIA */
+/** Inventārs: lapas, izmēri, formulas ar atsaucēm uz citām lapām (pārcelšanai uz vienu tabulu). © VAITKEVIX */
 function lapuInventars() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const out = ss.getSheets().map(sh => {
