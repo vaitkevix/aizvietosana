@@ -64,7 +64,7 @@ html[data-sh] .copy,html[data-sh] footer.copy{text-align:center;font:600 12px/1.
 html[data-sh] .seg{display:flex;gap:0;padding:4px;background:var(--u-seg);border:0;border-radius:12px;box-shadow:none}
 html[data-sh] .seg button,html[data-sh] .seg label{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;border-radius:10px;font:600 15px/1.1 var(--u-font);color:var(--u-ink-3);background:none;box-shadow:none}
 html[data-sh] .seg .on{background:var(--u-surf);color:var(--u-ink);font-weight:800;box-shadow:0 1px 2px rgba(16,32,26,.08)}
-html[data-sh] .seg label{flex:0 0 auto;padding:0 12px}
+html[data-sh] .seg label{flex:1 1 0;justify-content:center;padding:0 6px}
 html[data-sh] .daybar{margin:0 0 14px}
 html[data-sh] .seg .cnt{background:none;color:inherit;opacity:.7}
 
@@ -298,7 +298,7 @@ html[data-sh] .board.v2 .btray-l{display:flex;flex-direction:column;gap:6px}
 html[data-sh] .board.v2 .bempty{font:600 14px/1.3 var(--u-font);color:var(--u-ink-3);padding:6px 4px}
 html[data-sh] .board.v2 .bhint{margin:-4px 4px 0;font:600 13px/1.4 var(--u-font);color:var(--u-ink-3)}
 html[data-sh] .board.v2 .bgrid{display:grid;grid-template-columns:1fr;gap:14px;margin:0}
-@media(min-width:900px){html[data-sh] .board.v2 .bgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}}
+@media(min-width:900px){html[data-sh] .board.v2 .bgrid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}}
 html[data-sh] .board.v2 .bc{padding:14px 12px 8px;border-radius:16px;background:var(--u-surf);border:1px solid var(--u-line)}
 html[data-sh] .board.v2 .bc-h{display:flex;align-items:center;gap:10px;margin:0 4px}
 html[data-sh] .board.v2 .bc-h b{flex:1;min-width:0;font:800 19px/1.35 var(--u-font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -310,8 +310,9 @@ html[data-sh] .board.v2 .bj{display:flex;align-items:center;gap:10px;min-height:
   font:inherit;color:var(--u-ink);cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;box-shadow:none}
 html[data-sh] .board.v2 .btray .bj{background:var(--u-surf);margin:0}
 html[data-sh] .board.v2 .bj .bt{flex:1;min-width:0;display:block;overflow:hidden;white-space:normal}
-html[data-sh] .board.v2 .bj .bt b{display:flex;align-items:center;min-width:0;font:800 16px/1.3 var(--u-font);white-space:nowrap;overflow:hidden}
-html[data-sh] .board.v2 .bj .bt b .adr{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-sh] .board.v2 .bj .bt b{display:flex;align-items:flex-start;min-width:0;font:800 16px/1.3 var(--u-font);white-space:normal;overflow:hidden}
+html[data-sh] .board.v2 .bj .bt b .mdot{margin-top:6px}
+html[data-sh] .board.v2 .bj .bt b .adr{flex:1 1 auto;min-width:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 html[data-sh] .board.v2 .bj .bt small{display:block;margin-top:2px;font:500 13px/1.35 var(--u-font);color:var(--u-ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html[data-sh] .board.v2 .bj.urg{box-shadow:inset 3px 0 0 var(--u-warn)}
 html[data-sh] .board.v2 .bj:focus-visible{outline:2px solid var(--u-brand);outline-offset:2px}
@@ -323,3 +324,8 @@ html[data-sh] .bghost.bj{display:flex;align-items:center;gap:10px;width:280px;ma
 html[data-sh] .bghost .bt{flex:1;min-width:0;overflow:hidden}
 html[data-sh] .bghost .bt b{display:block;font:800 16px/1.3 var(--u-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[data-sh] .bghost .bt small{display:block;font:500 13px/1.3 var(--u-font);color:var(--u-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Lipīgās apakšējās pogas: saturam atstarpe, lai pēdējā rinda nepaliek zem pogām */
+html[data-sh] .view > .u-foot,html[data-sh] #crewList > .u-foot,html[data-sh] #statsBody > .u-foot,html[data-sh] #todayList > .u-foot{margin-top:4px;padding-top:16px}
+html[data-sh] #planList,html[data-sh] #todayList .u-card.tl{scroll-margin-bottom:calc(96px + var(--safe-b))}
+html[data-sh] main{padding-bottom:calc(28px + var(--safe-b))!important}
