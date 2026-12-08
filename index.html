@@ -28,7 +28,7 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SH | Aizvietošana">
-<meta name="author" content="VAITKEVIX, SIA">
+<meta name="author" content="VAITKEVIX">
 <meta name="copyright" content="© VAITKEVIX">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f6b5c">
@@ -744,24 +744,19 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
 <style>.combo-opt.grp b{font-weight:800}.combo-opt.grp small{margin-left:auto;font-weight:700;color:var(--ink-3)}
 .gprog{display:grid;gap:8px;margin-top:12px}.gprog>div{position:relative;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:var(--r-lg,20px);background:var(--surface-2);overflow:hidden;font-size:14px}.gprog>div span{flex:1;min-width:0}.gprog i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--ink)}</style>
 
-<!--SH-THEME--><link rel="stylesheet" href="sh-theme.css?v=4"><script>/*SH tēma: kopīga ar portālu (sh_theme), mainās uzreiz*/(function(d){d.setAttribute("data-sh","aizv");function a(t){d.setAttribute("data-theme",t==="dark"?"dark":"light")}try{a(localStorage.getItem("sh_theme"))}catch(e){}addEventListener("storage",function(e){if(e.key==="sh_theme")a(e.newValue)});addEventListener("message",function(e){var m=e.data;if(e.origin===location.origin&&m&&m.sh==="theme")a(m.t)})})(document.documentElement)</script><!--/SH-THEME-->
+<!--SH-THEME--><link rel="stylesheet" href="https://vaitkevix.cloud/sh/ui/sh-ui.css?v=1"><link rel="stylesheet" href="v2.css?v=1"><script>/*SH tēma: kopīga ar portālu (sh_theme), mainās uzreiz*/(function(d){d.setAttribute("data-sh","aizv");function a(t){d.setAttribute("data-theme",t==="dark"?"dark":"light")}try{a(localStorage.getItem("sh_theme"))}catch(e){}addEventListener("storage",function(e){if(e.key==="sh_theme")a(e.newValue)});addEventListener("message",function(e){var m=e.data;if(e.origin===location.origin&&m&&m.sh==="theme")a(m.t)})})(document.documentElement)</script><!--/SH-THEME-->
 </head>
 <body>
 <div class="app no-tabs" id="app">
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand-row">
-      <div class="logo">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5l3.5 3.5L17 9.5"/><path d="M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5"/><path d="M7 21.5L3.5 18 7 14.5"/><path d="M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5"/></svg>
-      </div>
-      <div class="brand-text">
-        <h1 data-t="appName">Aizvietošana</h1>
-        <p id="brandSub">Aizvietošana · papilddarbi</p>
-      </div>
+    <div class="hrow">
+      <a class="u-back" id="backBtn" href="https://vaitkevix.cloud/sh/" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t="apps">Lietotnes</span></a>
       <div class="actions">
         <button class="icon-btn login-btn" title="Ienākt" aria-label="Ienākt (vadītājiem)" data-tt="loginTop" id="loginBtnTop" hidden>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
         </button>
+        <button class="icon-btn" title="Vairāk" aria-label="Vairāk" data-tt="more" id="moreBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
         <button class="icon-btn" title="Palīdzība un iestatījumi" aria-label="Palīdzība un iestatījumi" data-tt="help" id="helpBtn">?</button>
         <button class="icon-btn theme-btn" title="Gaišais / tumšais režīms" aria-label="Mainīt tēmu" data-tt="theme" id="themeBtn">
           <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -770,6 +765,15 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
         <button class="icon-btn" id="refreshBtn" title="Atjaunot" aria-label="Atjaunot" data-tt="refresh">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
         </button>
+      </div>
+    </div>
+    <div class="brand-row">
+      <div class="logo u-tile" data-app="aizv" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5l3.5 3.5L17 9.5"/><path d="M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5"/><path d="M7 21.5L3.5 18 7 14.5"/><path d="M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1 data-t="appName">Aizvietošana</h1>
+        <p id="brandSub">Aizvietošana · papilddarbi</p>
       </div>
     </div>
   </div>
@@ -814,6 +818,7 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
       <div class="search" id="planSearchBox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input class="input" id="planSearch" data-tp="planSearch" placeholder="Meklēt adresi, vadītāju, darbu…" autocomplete="off"></div>
       <div id="planList"></div>
+      <div class="u-foot" id="planFoot"></div>
     </section>
 
     <!-- JAUNS pieteikums -->
@@ -841,6 +846,8 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
     <!-- VADĪTĀJS: mani darbi -->
     <section id="v-mine" class="view">
       <div class="view-head"><h2 data-t="mineH">Mani pieteikumi</h2><p data-t="mineP">Uzspiediet uz darba, lai to labotu.</p></div>
+      <div class="search" id="mineSearchBox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="input" id="mineSearch" data-tp="mineSearch" placeholder="Meklēt adresi vai darbu" autocomplete="off"></div>
       <div id="mineList"></div>
     </section>
 
@@ -865,11 +872,11 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
       <div id="statsBody"></div>
     </section>
   </section>
-  <footer class="copy">© 2026 VAITKEVIX, SIA. <span data-t="rights">Visas tiesības aizsargātas.</span></footer>
+  <footer class="copy u-copy">© VAITKEVIX</footer>
 </main>
 
 <div class="backdrop" id="backdrop"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><button type="button" class="u-back sh-back" id="sheetBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="sheetBackT" data-t="back">Atpakaļ</span></button><div id="sheetBody"></div></div>
 <div class="toasts" id="toasts"></div>
 </div>
 
@@ -905,6 +912,7 @@ const T = {
   login: ['Ienākt', 'Войти', 'Sign in'], pinAsk: ['Ievadiet savu PIN kodu', 'Введите свой PIN-код', 'Enter your PIN code'],
   planH: ['Dienas plāns', 'План дня', 'Day plan'], planP: ['Piešķiriet darbus vienībām un nosūtiet plānu.', 'Распределите работы по бригадам и отправьте план.', 'Assign jobs to units and send the plan.'],
   board: ['Dēlis', 'Доска', 'Board'], listMode: ['Saraksts', 'Список', 'List'],
+  mineSearch: ['Meklēt adresi vai darbu', 'Искать адрес или работу', 'Search address or job'],
   planSearch: ['Meklēt adresi, vadītāju, darbu…', 'Искать адрес, руководителя, работу…', 'Search address, manager, job…'],
   newH: ['Jauns pieteikums', 'Новая заявка', 'New request'], newP: ['Norādiet adreses un darbus.', 'Укажите адреса и работы.', 'Enter addresses and jobs.'],
   aiB: ['Pieteikt ar mākslīgo intelektu jeb AI', 'Заявка с помощью ИИ', 'Request with AI'],
@@ -912,6 +920,7 @@ const T = {
   mgrL: ['Darbu vadītājs', 'Руководитель работ', 'Work manager'], date: ['Datums', 'Дата', 'Date'], addRow: ['Vēl viena adrese', 'Ещё один адрес', 'Another address'],
   mineH: ['Mani pieteikumi', 'Мои заявки', 'My requests'], mineP: ['Uzspiediet uz darba, lai to labotu.', 'Нажмите на работу, чтобы её изменить.', 'Tap a job to edit it.'],
   crewsH: ['Vienības', 'Бригады', 'Units'], crewsP: ['Salieciet dienas vienības no cilvēkiem.', 'Соберите бригады дня из людей.', 'Build the day\'s units from people.'],
+  apps: ['Lietotnes', 'Приложения', 'Apps'], back: ['Atpakaļ', 'Назад', 'Back'], more: ['Vairāk', 'Ещё', 'More'],
   statsH: ['Statistika', 'Статистика', 'Statistics'], rights: ['Visas tiesības aizsargātas.', 'Все права защищены.', 'All rights reserved.']
 };
 const TT = (k) => L3(T[k][0], T[k][1], T[k][2]);
@@ -960,7 +969,7 @@ const trReason = (r) => { if (LG() === 'lv' || !r) return r; const D = LG() === 
 const urgSort = (a, b) => (b.steidzami ? 1 : 0) - (a.steidzami ? 1 : 0) || (a.laiks || '99').localeCompare(b.laiks || '99');
 function ls0(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 const S = { pin: '', user: null, meta: { brigades: [], managers: [], objects: [], jobTypes: [] }, date: '', jobs: [], crews: {}, staff: [],
-  units: [], problems: [], view: '', planFilter: 'all', planMode: ls0('darbi_planmode') || 'board', statsDays: 7, loading: false };
+  units: [], problems: [], view: '', planFilter: 'all', planMode: ls0('darbi_planmode2') || 'list', planTools: false, statsDays: 7, loading: false };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1055,18 +1064,22 @@ const ROLE_TABS = {
   admin: [['plan', ['Plāns', 'План', 'Plan'], IC.plan], ['new', ['Jauns', 'Новая', 'New'], IC.plus], ['crews', ['Vienības', 'Бригады', 'Units'], IC.crew], ['stats', ['Statistika', 'Статистика', 'Statistics'], IC.stats]],
   vaditajs: [['new', ['Jauns', 'Новая', 'New'], IC.plus], ['mine', ['Mani darbi', 'Мои работы', 'My jobs'], IC.list], ['crews', ['Vienības', 'Бригады', 'Units'], IC.crew], ['stats', ['Statistika', 'Статистика', 'Statistics'], IC.stats]]
 };
+/** Galvas apakšvirsraksts: loma (Figma 11.1), vārds aiz tās */
+function roleSub(role) { return (role === 'admin' ? tr('Administrators', 'Администратор', 'Administrator') : role === 'vaditajs' ? tr('Vadītājs', 'Руководитель', 'Manager') : tr('Pieteicējs', 'Заявитель', 'Requester')) + (S.user && S.user.name ? ' · ' + S.user.name : ''); }
+/** «‹ Lietotnes» tikai ārpus portāla rāmja (portāls rāda savu joslu) un ne brigādes saitē */
+function drawBack() { let top = false; try { top = window.top === window; } catch (e) {} $('backBtn').hidden = !top || !!UV; }
 function startApp() {
   UV = null; $('langSeg').hidden = true; $('todayH').textContent = tr('Mani objekti', 'Мои объекты', 'My properties'); $('loginBtnTop').hidden = true; $('app').classList.remove('team');
   $('login').classList.remove('active'); $('login').hidden = true; $('appViews').hidden = false;
   const role = S.user.role;
-  $('brandSub').textContent = S.user.name + (role === 'admin' ? tr(' · Administrators', ' · Администратор', ' · Administrator') : role === 'vaditajs' ? tr(' · Vadītājs', ' · Руководитель', ' · Manager') : tr(' · Pieteicējs', ' · Заявитель', ' · Requester'));
+  $('brandSub').textContent = roleSub(role);
   const tabs = ROLE_TABS[role] || [];
   $('tabs').innerHTML = '<span class="tab-ind" id="tabInd"></span>' + tabs.map(([id, l, ic]) =>
-    `<button class="tab" data-tab="${id}">${ic}<span>${tr(l[0], l[1], l[2])}</span><span class="count" id="cnt-${id}"></span></button>`).join('');
+    `<button class="tab" data-tab="${id}" role="tab" aria-selected="false"><span>${tr(l[0], l[1], l[2])}</span><span class="count" id="cnt-${id}"></span></button>`).join('');
   $('tabs').hidden = !tabs.length;
   $('app').classList.toggle('no-tabs', !tabs.length);
   $('tabs').onclick = (e) => { const b = e.target.closest('.tab'); if (b) switchView(b.dataset.tab); };
-  placeTabs();
+  placeTabs(); drawBack();
   S.date = S.user.role === 'vaditajs' ? today() : addDays(today(), 1);   // vadītājs sāk ar šodienas darbiem (redz izpildītos); admins plāno rītdienu
   switchView(tabs[0][0]);
   maybeTour();
@@ -1075,7 +1088,7 @@ function startApp() {
 function switchView(v) {
   S.view = v;
   document.querySelectorAll('#appViews > .view').forEach(s => s.classList.toggle('active', s.id === 'v-' + v));
-  document.querySelectorAll('#tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === v));
+  document.querySelectorAll('#tabs .tab').forEach(t => { t.classList.toggle('active', t.dataset.tab === v); t.setAttribute('aria-selected', t.dataset.tab === v ? 'true' : 'false'); });
   moveInd();
   $('daySeg').hidden = !['plan', 'mine', 'crews'].includes(v);
   if (v === 'new') { initForm(); refreshMeta(); }
@@ -1089,11 +1102,9 @@ function moveInd() {
   ind.style.transform = `translateX(${a.offsetLeft}px)`;
 }
 /** Datorā cilnes augšā (kā Izvešanas pieteikumos), telefonā — apakšā */
-function placeTabs() {
-  const t = $('tabs'), wide = matchMedia('(min-width:760px)').matches;
-  if (wide && t.parentNode !== document.querySelector('.topbar-inner')) document.querySelector('.topbar-inner').appendChild(t);
-  if (!wide && t.parentNode !== $('app')) $('app').insertBefore(t, document.querySelector('main'));
-  moveInd();
+function placeTabs() {   /* v2 (Figma 11): cilnes vienmēr augšā zem galvas — teksts + zaļa svītra */
+  const t = $('tabs');
+  if (t.parentNode !== document.querySelector('.topbar-inner')) document.querySelector('.topbar-inner').appendChild(t);
 }
 addEventListener('resize', () => { placeTabs(); });
 
@@ -1154,7 +1165,7 @@ $('refreshBtn').onclick = () => { if (UV) return loadTeam(); refreshMeta(); S.vi
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (S.user || UV)) $('refreshBtn').onclick(); });
 
 function render() {
-  drawHero();
+  drawHero(); refreshJobSheet();
   if (S.view === 'plan') renderPlan();
   if (S.view === 'mine') renderMine();
   if (S.view === 'crews') renderCrews();
@@ -1183,13 +1194,47 @@ function managerColor(name) {
 /* Darba krāsa = adreses (objekta) īstā vadītāja krāsa; ja tam krāsas nav — tā, kas pieteica */
 function jobColor(j) { const o = objOf(j.adrese); return managerColor(o && o.vaditajs) || managerColor(j.vaditajs); }
 function statusPill(j) {
-  if (j.statuss === 'izpildīts' && j.parbaude === 'pieņemts') return `<span class="pill ok">${tr('Pieņemts ✓', 'Принято ✓', 'Accepted ✓')}</span>`;
-  if (j.statuss === 'izpildīts') return `<span class="pill done">${tr('Izpildīts', 'Выполнено', 'Done')}</span>`;
-  if (j.statuss === 'nevar izpildīt') return `<span class="pill bad">${tr('Nevar izpildīt', 'Невозможно', 'Cannot do')}</span>`;
-  if (j.parbaude === 'atgriezts') return `<span class="pill bad">${tr('Atgriezts', 'Возвращено', 'Returned')}</span>`;
-  if (j.brigade) return `<span class="pill pub">${tr('Piešķirts', 'Назначено', 'Assigned')}</span>`;
-  return `<span class="pill nepub">${tr('Nepiešķirts', 'Не назначено', 'Not assigned')}</span>`;
+  if (j.statuss === 'izpildīts' && j.parbaude === 'pieņemts') return `<span class="pill u-badge ok">${tr('Pieņemts ✓', 'Принято ✓', 'Accepted ✓')}</span>`;
+  if (j.statuss === 'izpildīts') return `<span class="pill u-badge ok">${tr('Izpildīts', 'Выполнено', 'Done')}</span>`;
+  if (j.statuss === 'nevar izpildīt') return `<span class="pill u-badge bad">${tr('Nevar izpildīt', 'Невозможно', 'Cannot do')}</span>`;
+  if (j.parbaude === 'atgriezts') return `<span class="pill u-badge bad">${tr('Atgriezts', 'Возвращено', 'Returned')}</span>`;
+  if (j.brigade) return `<span class="pill u-badge">${tr('Piešķirts', 'Назначено', 'Assigned')}</span>`;
+  return `<span class="pill u-badge warn">${tr('Nepiešķirts', 'Не назначено', 'Not assigned')}</span>`;
 }
+/** v2 (Figma 11.3/11.9): vadītājam 4 statusi — izpildīts / sākts / neizpildīts / problēma; nākotnes dienai «Piešķirts» */
+function st4(j) {
+  if (j.statuss === 'izpildīts') return ['ok', j.parbaude === 'pieņemts' ? tr('Pieņemts', 'Принято', 'Accepted') : tr('Izpildīts', 'Выполнено', 'Done')];
+  if (j.statuss === 'nevar izpildīt' || j.parbaude === 'atgriezts') return ['bad', tr('Problēma', 'Проблема', 'Problem')];
+  if (j.sakts) return ['info', tr('Sākts', 'Начато', 'Started')];
+  if ((j.datums || S.date) > today()) return ['', tr('Piešķirts', 'Назначено', 'Assigned')];
+  return ['warn', tr('Neizpildīts', 'Не выполнено', 'Not done')];
+}
+const st4Badge = (j) => { const [c, t] = st4(j); return `<span class="u-badge ${c}">${esc(t)}</span>`; };
+/** Rindas apakšteksts: darbs · prombūtne · termiņš · izpildes laiks · (vadītājs) */
+function jobSub(j, me) {
+  const p = [capT(j.tips)];
+  if (j.prombutne) p.push(trPromb(j.prombutne).toLowerCase() + (j.lidz ? tr(' līdz ', ' до ', ' until ') + shortDate(j.lidz) : ''));
+  else if (j.lidz) p.push(tr('līdz ', 'до ', 'until ') + shortDate(j.lidz));
+  if (j.statuss === 'izpildīts' && j.izpildits) p.push(tr('izpildīts ', 'выполнено ', 'done ') + j.izpildits.slice(11, 16));
+  else if (j.statuss === 'nevar izpildīt') p.push(tr('nevar izpildīt', 'невозможно', 'cannot be done'));
+  else if (j.laiks) p.push(tr('līdz ', 'до ', 'by ') + j.laiks);
+  if (j.steidzami && j.statuss !== 'izpildīts') p.push(tr('steidzami', 'срочно', 'urgent'));
+  if (me !== undefined && j.vaditajs && j.vaditajs !== me) p.push(j.vaditajs);
+  return p.join(' · ');
+}
+const IC2 = {
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7.4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10.5a4 4 0 0 0-5.7-.4l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg>',
+  chev: '<svg class="u-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+  csv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
+  print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>'
+};
 const photoIds = (j) => String(j.foto || '').split(',').map(x => x.trim()).filter(Boolean);
 const IMGAPI = 'https://vaitkevix.cloud/sh/api/img?id=';   // R2 (r2-…) un vecās Drive bildes caur Worker kešu
 const thumb = (id) => (self.DEMO_PHOTOS && self.DEMO_PHOTOS[id]) || IMGAPI + encodeURIComponent(id) + '&sz=w600';
@@ -1238,11 +1283,12 @@ function card(j, o = {}) {
   if (o.review && j.parbaude === 'pieņemts') tools.push(`<button class="chip-link soft" data-act="unaccept">${tr('Atcelt pieņemšanu', 'Отменить приёмку', 'Undo acceptance')}</button>`);
   if (o.tools && isStanding(j) && (S.user.role === 'admin' || j.vaditajs === S.user.name)) tools.push(`<button class="chip-link bad" data-act="stop"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg> ${tr('Beigt', 'Завершить', 'Stop')}</button>`);
   if (o.tools) tools.push(`<button class="chip-link soft" data-act="repeat"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg> ${tr('Atkārtot', 'Повторить', 'Repeat')}</button>${obj ? `<button class="chip-link soft" data-act="hist"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg> ${tr('Vēsture', 'История', 'History')}</button>` : ''}`);
+  if (o.onlyTools) return tools.length ? `<div class="task bare" data-id="${esc(j.id)}"><div class="links">${tools.join('')}</div></div>` : '';
   return `<article class="card task${cls}" data-id="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}">
     <div class="task-top"><div>
       <h3 class="addr">${esc(j.adrese)}</h3>
       <div class="sub">${esc(typeText(j))}${o.hideMgr ? '' : ` · <b>${esc(j.vaditajs)}</b>`}</div>
-    </div>${o.noPill || (o.donePill && j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt') ? '' : statusPill(j)}</div>
+    </div>${o.noPill || (o.donePill && j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt') ? '' : o.assign && j.brigade && !j.statuss && j.parbaude !== 'atgriezts' ? `<span class="pill u-badge info">${esc(brigs(j).join(', '))}</span>` : statusPill(j)}</div>
     ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
     ${j.apraksts ? `<div class="note">${esc(j.apraksts)}</div>` : ''}
     ${reportHtml(j)}
@@ -1274,6 +1320,15 @@ function emptyBox(title, text, icon) {
 
 /* ---------- Admins: plāns ---------- */
 const isOpen = (j) => j.brigade && j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt';
+/** Figma 11.1: augšā tikai tas, kas prasa rīcību — u-note rindas */
+function notesV2(extra) {
+  const n = (S.problems || []).length, dr = (S.standing || []).filter(x => x.melnraksts).length, c = S.carryN || 0;
+  const AL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></svg>';
+  return (dr ? `<button type="button" class="u-note warn" id="draftBtn">${AL}<span>${tr('Jāapstiprina aizvietošana', 'Утвердить замещение', 'Substitution to approve')}: ${dr}</span></button>` : '')
+    + (n ? `<button type="button" class="u-note bad" id="probBtn">${AL}<span>${tr('Problēmas objektos', 'Проблемы на объектах', 'Problems at properties')}: ${n}</span></button>` : '')
+    + (c ? `<button type="button" class="u-note warn" id="carryBtn">${AL}<span>${tr('Neizpildīti iepriekšējās dienās', 'Не выполнено в прошлые дни', 'Not done on previous days')}: ${c}</span></button>` : '')
+    + (extra || '');
+}
 function problemsBtn() {
   const n = (S.problems || []).length;
   const k = (S.standing || []).filter(x => !x.melnraksts).length, dr = (S.standing || []).filter(x => x.melnraksts).length;
@@ -1298,7 +1353,7 @@ document.addEventListener('click', async (e) => {
 const AZ = { chk: null, thrN: {} };
 async function azChk() { if (AZ.chk) return AZ.chk; try { AZ.chk = (await api(UV ? 'teamView' : 'chkGet', UV ? { key: UV.key, date: S.date } : {})).checklist || []; } catch (e) { AZ.chk = []; } return AZ.chk; }
 const azChkL = (job) => (AZ.chk || []).filter(p => !p.veids || p.veids === job.tips);
-const azChkHtml = (job) => { const L = azChkL(job); return L.length ? `<div class="field" id="azChk"><span class="label">${tr('Kontrolsaraksts', 'Чек-лист', 'Checklist')}</span>${L.map(p => `<label class="chk"><input type="checkbox" data-c="${esc(p.t)}"> ${esc(p.t)}${p.req ? ' <b style="color:var(--red)">*</b>' : ''}</label>`).join('')}</div>` : ''; };
+const azChkHtml = (job) => { const L = azChkL(job); return L.length ? `<p class="u-cap az-cap">${tr('Kontrolsaraksts', 'Чек-лист', 'Checklist')}</p><div class="field" id="azChk">${L.map(p => `<label class="chk"><span>${esc(p.t)}${p.req ? ' <b style="color:var(--red)">*</b>' : ''}</span><input type="checkbox" data-c="${esc(p.t)}"></label>`).join('')}</div>` : ''; };
 const azChkGet = () => [...document.querySelectorAll('#azChk [data-c]')].filter(c => c.checked).map(c => c.dataset.c);
 async function azThread(job) {
   const host = $('sheetBody'); if (!host || (UV && UV.canEdit === false)) return;
@@ -1400,36 +1455,45 @@ function stopStanding(id, adrese, from) {
 function renderPlan() {
   const unassigned = S.jobs.filter(j => !j.brigade).length, n = S.jobs.length;
   const past = S.date <= today(), open = past ? S.jobs.filter(isOpen).length : 0, cant = S.jobs.filter(j => j.statuss === 'nevar izpildīt').length;
-  const ctrl = past && n && !unassigned ? (open ? ` <b style="color:var(--amber)">${open}</b> ${PW(open, ['darbs vēl nav atzīmēts', 'darbi vēl nav atzīmēti'], ['работа ещё не отмечена', 'работы ещё не отмечены', 'работ ещё не отмечено'], ['job not marked yet', 'jobs not marked yet'])}.` : tr(' Visi darbi atzīmēti ✓', ' Все работы отмечены ✓', ' All jobs marked ✓')) + (cant ? ` <b style="color:var(--red)">${cant}</b> ${tr('nevar izpildīt', 'невозможно выполнить', 'cannot be done')}.` : '') : '';
   if (!past && S.planFilter === 'open') S.planFilter = 'all';
-  $('pubCard').innerHTML = problemsBtn() + `<p>${!n ? tr('Šai dienai vēl nav pieteikumu.', 'На этот день заявок ещё нет.', 'No requests for this day yet.') : unassigned ? `<b>${unassigned}</b> ${PW(unassigned, ['darbs', 'darbi'], ['работу', 'работы', 'работ'], ['job', 'jobs'])} ${tr('vēl jāpiešķir vienībām.', 'ещё нужно распределить по бригадам.', 'still to assign to units.')}` : past ? tr('Visi darbi piešķirti.', 'Все работы распределены.', 'All jobs assigned.') : tr('Visi darbi piešķirti — nosūtiet plānu.', 'Все работы распределены — отправьте план.', 'All jobs assigned — send the plan.')}${ctrl}
-      ${S.units.length ? '' : tr(' Vispirms <b>salieciet vienības</b>.', ' Сначала <b>соберите бригады</b>.', ' First <b>build the units</b>.')}</p>
-    <div class="btn-row"><button class="btn btn-glass" id="unitsBtn">${IC.crew.replace('<svg', '<svg width="18" height="18"')}${tr('Vienības', 'Бригады', 'Units')}${S.units.length ? ' (' + S.units.length + ')' : ''}</button>
-    <button class="btn btn-primary" id="waBtn" ${n ? '' : 'disabled'}>${IC.wa}${tr('WhatsApp plāns', 'План в WhatsApp', 'WhatsApp plan')}</button></div>`;
-  const GB = {}; S.jobs.filter(j => j.grupa).forEach(j => { const k = j.grupa + '|' + j.tips; (GB[k] = GB[k] || { n: j.grupa.split(' · ')[0], t: j.tips, all: 0, done: 0 }); GB[k].all++; if (j.statuss === 'izpildīts') GB[k].done++; });
-  if (Object.keys(GB).length) $('pubCard').insertAdjacentHTML('beforeend', '<div class="gprog">' + Object.values(GB).map(x => `<div><span>🏘 <b>${esc(x.n)}</b> · ${esc(x.t)}</span><b>${x.done}/${x.all}</b><i style="--p:${Math.round(x.done / x.all * 100)}%"></i></div>`).join('') + '</div>');
-  $('waBtn').onclick = showWhatsApp; $('unitsBtn').onclick = () => switchView('crews');
+  $('pubCard').innerHTML = notesV2();
+  $('pubCard').hidden = !$('pubCard').innerHTML;
+  $('planFoot').innerHTML = `<div class="u-btns"><button class="u-btn line" id="waBtn" ${n ? '' : 'disabled'}>${IC.wa}WhatsApp</button>
+    <button class="u-btn" id="assignBtn" ${n ? '' : 'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-.8A5.2 5.2 0 0 1 8.2 14h1.6a5.2 5.2 0 0 1 5.2 5.2v.8"/><path d="M16 11h6M19 8v6"/></svg>${tr('Piešķirt', 'Выдать', 'Assign')}${unassigned ? ' (' + unassigned + ')' : ''}</button></div>`;
+  $('waBtn').onclick = showWhatsApp;
+  $('assignBtn').onclick = () => { const f = S.jobs.filter(j => !j.brigade).sort(urgSort)[0]; if (f) openBoardJob(f); else switchView('crews'); };   // nākamais nepiešķirtais; ja visi piešķirti — uz Vienībām
   bindTopBtns();
   const board = S.planMode === 'board';
+  $('planMode').hidden = !S.planTools;
   $('planMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === S.planMode));
-  $('planFilter').hidden = board; $('planSearchBox').hidden = board;
+  $('planFilter').hidden = board || !S.planTools; $('planSearchBox').hidden = board || !S.planTools;
   if (board) return renderBoard();
   const cnt = { all: n, wait: unassigned, as: n - unassigned, open: open + cant };
   const F = [['all', tr('Visi', 'Все', 'All')], ['wait', tr('Nepiešķirti', 'Не назнач.', 'Unassigned')], ['as', tr('Piešķirti', 'Назначены', 'Assigned')]].concat(past ? [['open', tr('Neatzīmēti', 'Не отмеч.', 'Unmarked')]] : []);
   $('planFilter').innerHTML = F.map(([k, l]) => `<button data-f="${k}" class="${S.planFilter === k ? 'on' : ''}">${l}<span class="cnt">${cnt[k]}</span></button>`).join('');
-  const q = $('planSearch').value.trim().toLowerCase();
-  let list = S.jobs.filter(j => S.planFilter === 'all' || (S.planFilter === 'wait' && !j.brigade) || (S.planFilter === 'as' && j.brigade)
-    || (S.planFilter === 'open' && (isOpen(j) || j.statuss === 'nevar izpildīt'))).slice().sort(urgSort);
+  const q = S.planTools ? $('planSearch').value.trim().toLowerCase() : '';
+  let list = S.jobs.filter(j => !S.planTools || S.planFilter === 'all' || (S.planFilter === 'wait' && !j.brigade) || (S.planFilter === 'as' && j.brigade)
+    || (S.planFilter === 'open' && (isOpen(j) || j.statuss === 'nevar izpildīt'))).slice().sort((a, b) => (a.brigade ? 1 : 0) - (b.brigade ? 1 : 0) || urgSort(a, b));
   if (q) list = list.filter(j => (j.adrese + ' ' + j.vaditajs + ' ' + j.tips + ' ' + j.apraksts + ' ' + j.brigade).toLowerCase().includes(q));
   if (!n) { $('planList').innerHTML = emptyBox(tr('Nav pieteikumu', 'Нет заявок', 'No requests'), tr('Šai dienai darbu vadītāji vēl nav pieteikuši darbus.', 'Руководители ещё не подали работы на этот день.', 'Managers have not requested any jobs for this day yet.'), IC.plan); return; }
   if (!list.length) { $('planList').innerHTML = emptyBox(tr('Nekas netika atrasts', 'Ничего не найдено', 'Nothing found'), tr('Mainiet filtru vai meklēšanu.', 'Измените фильтр или поиск.', 'Change the filter or search.'), IC.list); return; }
-  const names = unitNames(); list.forEach(j => brigs(j).forEach(b => { if (!names.includes(b)) names.push(b); }));
-  const groups = [['', list.filter(j => !j.brigade)]].concat(names.map(b => [b, list.filter(j => brigs(j).includes(b))]));
-  $('planList').innerHTML = groups.filter(g => g[1].length).map(([b, js]) =>
-    `<div class="section-t"><span>${b ? esc(b) + (S.crews[b]?.length ? ' · ' + esc(S.crews[b].join(', ')) : '') : tr('Nepiešķirti', 'Не назначены', 'Unassigned')}</span><span class="n">${js.length}</span></div>
-     <div class="list">${js.map(j => card(j, { assign: true, edit: true, review: true, tools: true })).join('')}</div>`).join('');
+  $('planList').innerHTML = `<div class="u-card rows">${list.map(j => rowV2(j, { mgr: true })).join('')}</div>`;
 }
-$('planMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (b) { S.planMode = b.dataset.m; ls.set('darbi_planmode', S.planMode); renderPlan(); } });
+/** Kompakta rinda: adrese · viena pelēka rinda · viena birka (Figma 11.1 / 11.10) */
+function rowBadge(j) {
+  if (j.statuss || j.parbaude === 'atgriezts' || !j.brigade) {
+    if (!j.brigade && !j.statuss) return j.steidzami ? `<span class="u-badge warn">${tr('Steidzami', 'Срочно', 'Urgent')}</span>` : `<span class="u-badge warn">${tr('Nepiešķirts', 'Не назначено', 'Not assigned')}</span>`;
+    return st4Badge(j);
+  }
+  return j.sakts ? st4Badge(j) : `<span class="u-badge info">${esc(brigs(j).join(', '))}</span>`;
+}
+function rowV2(j, o = {}) {
+  const mc = jobColor(j), p = [jobSub(j)];
+  if (o.brig && j.brigade) p.push(brigs(j).join(', '));
+  if (o.mgr && j.vaditajs) p.push(j.vaditajs);
+  return `<button type="button" class="u-row r2" data-pj="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}"><span class="u-t"><b>${esc(j.adrese)}</b><small>${esc(p.join(' · '))}</small></span>${o.badge ? o.badge(j) : rowBadge(j)}</button>`;
+}
+$('planMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (b) { S.planMode = b.dataset.m; ls.set('darbi_planmode2', S.planMode); renderPlan(); } });
 
 /* ---------- Sadales dēlis: visas vienības vienā ekrānā, darbus ievelk ---------- */
 function bDot(j) {
@@ -1543,10 +1607,15 @@ async function showWhatsApp() {
 }
 
 /* ---------- Vadītājs: mani darbi ---------- */
+const mineQ = (j) => { const q = ($('mineSearch').value || '').trim().toLowerCase(); return !q || (j.adrese + ' ' + j.tips + ' ' + trType(j.tips) + ' ' + (j.apraksts || '') + ' ' + (j.brigade || '')).toLowerCase().includes(q); };
+$('mineSearch').addEventListener('input', () => { if (S.view === 'mine') renderMine(); });
 function renderMine() {
   const toCheck = S.jobs.filter(j => j.statuss === 'izpildīts' && !j.parbaude).length;
-  $('mineList').innerHTML = problemsBtn() + (toCheck ? `<div class="card panel" style="margin-bottom:12px;padding:12px 16px;font-weight:700;font-size:14px"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 7A2 2 0 0 1 17.5 21H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3l4-8a3 3 0 0 1 4 3.9Z"/></svg> ${toCheck} ${PW(toCheck, ['izpildīts darbs gaida', 'izpildīti darbi gaida'], ['выполненная работа ждёт', 'выполненные работы ждут', 'выполненных работ ждут'], ['finished job awaits', 'finished jobs await'])} ${tr('jūsu pārbaudi', 'вашей проверки', 'your check')}</div>` : '') +
-    (S.jobs.length ? `<div class="list">${S.jobs.slice().sort(urgSort).map(j => card(j, { showBrig: true, hideMgr: true, edit: !j.brigade && j.vaditajs === S.user.name, review: true, tools: true })).join('')}</div>`
+  const chk = toCheck ? `<div class="u-note">${IC2.check}<span>${toCheck} ${PW(toCheck, ['izpildīts darbs gaida', 'izpildīti darbi gaida'], ['выполненная работа ждёт', 'выполненные работы ждут', 'выполненных работ ждут'], ['finished job awaits', 'finished jobs await'])} ${tr('jūsu pārbaudi', 'вашей проверки', 'your check')}</span></div>` : '';
+  const L = S.jobs.slice().sort(urgSort).filter(mineQ);
+  $('mineList').innerHTML = notesV2(chk) +
+    (S.jobs.length && !L.length ? emptyBox(tr('Nekas netika atrasts', 'Ничего не найдено', 'Nothing found'), tr('Mainiet meklēšanu.', 'Измените поиск.', 'Change the search.'), IC.list)
+    : L.length ? `<div class="u-card rows">${L.map(j => rowV2(j, { brig: true })).join('')}</div>`
     : emptyBox(tr('Nav pieteikumu', 'Нет заявок', 'No requests'), tr('Šai dienai jums nav darbu. Pārslēdziet dienu augšā (Vakar / Šodien / Rīt) vai piesakiet cilnē „Jauns”.', 'На этот день у вас нет работ. Переключите день вверху (Вчера / Сегодня / Завтра) или подайте во вкладке «Новая».', 'You have no jobs for this day. Switch the day at the top (Yesterday / Today / Tomorrow) or request in the “New” tab.'), IC.plus));
   bindTopBtns();
 }
@@ -1571,40 +1640,85 @@ function crewJobs(L, me) {
     return `<div class="cj${mine ? ' mine' : ''}" style="${mc ? '--mc:' + esc(mc) : ''}"><div><b>${esc(j.adrese)}${mine ? `<span class="cj-me">${tr('Jūsu', 'Ваша', 'Yours')}</span>` : ''}</b><small>${esc(typeText(j))}${j.vaditajs && !mine ? ' · ' + esc(j.vaditajs) : ''}</small></div>${statusPill(j).replace('>' + tr('Piešķirts', 'Назначено', 'Assigned') + '<', '>' + tr('Gaida', 'Ожидает', 'Waiting') + '<')}</div>`; }).join('')}</div>`;
 }
 function renderCrews() {
-  const day = relDay(S.date) || shortDate(S.date);
-  const head = document.querySelector('#v-crews .view-head p'); if (head) head.textContent = S.user.role === 'admin' ? TT('crewsP') : tr('Kurš kurā vienībā strādā un kādi darbi tai iedoti.', 'Кто в какой бригаде работает и какие работы ей даны.', 'Who works in which unit and which jobs it has.');
-  if (S.user.role !== 'admin') {   // vadītājs: tikai skatīšanās
-    $('crewList').innerHTML = S.units.map(u => {
-      const all = (S.unitJobs || S.jobs).filter(j => brigs(j).includes(u.name)), me = S.user.name;
-      const nMine = all.filter(j => j.vaditajs === me).length;
-      return `<div class="card crew-card"><h4>${esc(u.name)}</h4>
-        <div class="sub">${PLN(all.length, ['darbs', 'darbi'], ['работа', 'работы', 'работ'], ['job', 'jobs'])}${nMine ? ' · ' + nMine + tr(' jūsu', ' ваших', ' yours') : ''} · ${day}</div>
-        <div class="shortcuts" style="margin:0">${u.persons.length ? u.persons.map(p => `<span class="sc on">${esc(p)}</span>`).join('') : `<span style="color:var(--ink-3);font-size:13.5px;font-weight:600">${tr('Cilvēki nav norādīti', 'Люди не указаны', 'No people set')}</span>`}</div>
-        ${crewJobs(all, me)}</div>`;
-    }).join('') || emptyBox(tr('Vienību vēl nav', 'Бригад пока нет', 'No units yet'), tr(`Administrators vēl nav salicis vienības ${day.toLowerCase()}.`, `Администратор ещё не собрал бригады (${day.toLowerCase()}).`, `The administrator has not built units yet (${day.toLowerCase()}).`), IC.crew);
-    return;
-  }
-  let h = `<button class="more-btn" id="teamLinkBtn" style="margin:0 0 12px"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7.4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10.5a4 4 0 0 0-5.7-.4l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg> ${tr('Brigāžu saite — visi redz savus darbus', 'Ссылка для бригад — все видят свои работы', 'Unit link — everyone sees their jobs')}</button>
-    <div class="btn-row" style="margin-bottom:12px"><button class="btn btn-primary" data-unit="">${IC.plus.replace('<svg', '<svg width="18" height="18"')}${tr('Jauna vienība', 'Новая бригада', 'New unit')}</button>
-    <button class="btn btn-glass" id="copyUnits">${tr('Kopēt no', 'Копировать с', 'Copy from')} ${(LG() === 'lv' ? ({ 'Šodien': 'šodienas', 'Vakar': 'vakardienas', 'Rīt': 'rītdienas' })[relDay(addDays(S.date, -1))] : relDay(addDays(S.date, -1)).toLowerCase()) || shortDate(addDays(S.date, -1))}</button></div>`;
-  h += S.units.map(u => {
-    const L = S.jobs.filter(j => brigs(j).includes(u.name)), n = L.length;
-    return `<div class="card crew-card"><h4>${esc(u.name)}<button class="link-btn" data-unit="${esc(u.name)}">${tr('Mainīt', 'Изменить', 'Change')}</button></h4>
-      <div class="sub">${PLN(n, ['darbs', 'darbi'], ['работа', 'работы', 'работ'], ['job', 'jobs'])} · ${day}</div>
-      <div class="shortcuts" style="margin:0">${u.persons.length ? u.persons.map(p => `<span class="sc on">${esc(p)}</span>`).join('') : `<span style="color:var(--ink-3);font-size:13.5px;font-weight:600">${tr('Cilvēki nav norādīti', 'Люди не указаны', 'No people set')}</span>`}</div>
-      ${crewJobs(L, '')}</div>`;
-  }).join('') || emptyBox(tr('Vienību vēl nav', 'Бригад пока нет', 'No units yet'), tr(`Izveidojiet vienības ${day.toLowerCase()} — vai nokopējiet no iepriekšējās dienas.`, `Создайте бригады (${day.toLowerCase()}) — или скопируйте с предыдущего дня.`, `Create units (${day.toLowerCase()}) — or copy from the previous day.`), IC.crew);
-  $('crewList').innerHTML = h;
-  $('teamLinkBtn').onclick = showLink;
-  $('copyUnits').onclick = async () => {
-    try { const r = await api('copyUnits', { date: S.date, from: addDays(S.date, -1) }); S.units = r.units; S.crews = r.crews; render(); toast(tr(`Nokopētas ${r.copied} vienības`, `Скопировано бригад: ${r.copied}`, `Copied ${r.copied} units`), 'ok'); }
-    catch (err) { toast(err.message, 'err'); }
-  };
+  const day = relDay(S.date) || shortDate(S.date), adm = S.user.role === 'admin', me = adm ? '' : S.user.name;
+  const head = document.querySelector('#v-crews .view-head p'); if (head) head.textContent = adm ? TT('crewsP') : tr('Kurš kurā vienībā strādā un kādi darbi tai iedoti.', 'Кто в какой бригаде работает и какие работы ей даны.', 'Who works in which unit and which jobs it has.');
+  const src = adm ? S.jobs : (S.unitJobs || S.jobs);
+  const cards = S.units.map(u => {
+    const L = src.filter(j => brigs(j).includes(u.name)).sort(urgSort), done = L.filter(j => j.statuss === 'izpildīts').length;
+    const nMine = me ? L.filter(j => j.vaditajs === me).length : 0;
+    return `<div class="card crew2" data-uj="${esc(u.name)}" role="button" tabindex="0">
+      <div class="c2h"><h4>${esc(u.name)}</h4>${L.length ? `<span class="u-badge info">${done} ${tr('no', 'из', 'of')} ${L.length}</span>` : `<span class="u-badge">${tr('Nav darbu', 'Нет работ', 'No jobs')}</span>`}</div>
+      <div class="c2p">${IC2.user}<span>${u.persons.length ? esc(u.persons.join(', ')) : tr('Cilvēki nav norādīti', 'Люди не указаны', 'No people set')}</span>${nMine ? `<span class="cj-me">${nMine} ${tr('jūsu', 'ваших', 'yours')}</span>` : ''}</div>
+      ${L.map(j => { const mine = me && j.vaditajs === me, mc = jobColor(j);
+        return `<div class="c2r${mine ? ' mine' : ''}" style="${mc ? '--mc:' + esc(mc) : ''}"><div class="t"><b>${esc(j.adrese)}</b><small>${esc(jobSub(j, adm ? undefined : me))}</small></div>${st4Badge(j)}</div>`; }).join('')}
+    </div>`;
+  }).join('');
+  const empty = emptyBox(tr('Vienību vēl nav', 'Бригад пока нет', 'No units yet'), adm ? tr(`Izveidojiet vienības ${day.toLowerCase()} — vai nokopējiet no iepriekšējās dienas.`, `Создайте бригады (${day.toLowerCase()}) — или скопируйте с предыдущего дня.`, `Create units (${day.toLowerCase()}) — or copy from the previous day.`) : tr(`Administrators vēl nav salicis vienības ${day.toLowerCase()}.`, `Администратор ещё не собрал бригады (${day.toLowerCase()}).`, `The administrator has not built units yet (${day.toLowerCase()}).`), IC.crew);
+  if (!adm) { $('crewList').innerHTML = cards || empty; return; }
+  const prev = (LG() === 'lv' ? ({ 'Šodien': 'šodienas', 'Vakar': 'vakardienas', 'Rīt': 'rītdienas' })[relDay(addDays(S.date, -1))] : relDay(addDays(S.date, -1)).toLowerCase()) || shortDate(addDays(S.date, -1));
+  S.prevLabel = prev;
+  $('crewList').innerHTML = `${cards || empty}
+    <div class="u-foot"><button class="u-btn" data-unit="">${IC2.plus}${tr('Jauna vienība', 'Новая бригада', 'New unit')}</button></div>`;
+}
+async function copyUnitsPrev() {
+  try { const r = await api('copyUnits', { date: S.date, from: addDays(S.date, -1) }); S.units = r.units; S.crews = r.crews; render(); toast(tr(`Nokopētas ${r.copied} vienības`, `Скопировано бригад: ${r.copied}`, `Copied ${r.copied} units`), 'ok'); }
+  catch (err) { toast(err.message, 'err'); }
 }
 $('crewList').addEventListener('click', (e) => {
-  if (S.user?.role !== 'admin') return;
-  const b = e.target.closest('[data-unit]'); if (b) openCrew(b.dataset.unit);
+  const b = e.target.closest('[data-unit]'); if (b && S.user?.role === 'admin') return openCrew(b.dataset.unit);
+  const c = e.target.closest('[data-uj]'); if (c) openUnitJobs(c.dataset.uj);
 });
+$('crewList').addEventListener('keydown', (e) => { const c = e.target.closest('[data-uj]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openUnitJobs(c.dataset.uj); } });
+/** Figma 11.4: vienības darbi — numurētas rindas, «Kopēt saiti» un «Mainīt» (adminam) */
+function openUnitJobs(name) {
+  const u = S.units.find(x => x.name === name); if (!u) return;
+  const adm = S.user.role === 'admin', me = adm ? undefined : S.user.name;
+  const L = (adm ? S.jobs : (S.unitJobs || S.jobs)).filter(j => brigs(j).includes(name)).sort(urgSort);
+  openSheet(`<h3 class="h28">${esc(name)}</h3><p class="lead">${esc([u.persons.map(p => p.split(' ')[0]).join(', '), longDate(S.date)].filter(Boolean).join(' · '))}</p>
+    ${L.length ? `<div class="u-card uj">${L.map((j, i) => { const done = j.statuss === 'izpildīts';
+      return `<button type="button" class="u-row" data-ujid="${esc(j.id)}"><span class="u-num${done ? ' done' : ''}">${done ? IC2.check : i + 1}</span><span class="u-t"><b>${esc(j.adrese)}</b><small>${esc(jobSub(j, me))}</small></span>${done ? '' : st4Badge(j)}</button>`; }).join('')}</div>`
+      : `<p class="lead">${tr('Šai vienībai darbu nav.', 'У этой бригады работ нет.', 'This unit has no jobs.')}</p>`}
+    ${adm ? `<div class="u-btns" style="margin-top:16px"><button type="button" class="u-btn line" id="ujLink">${IC2.link}${tr('Kopēt saiti', 'Копировать ссылку', 'Copy link')}</button><button type="button" class="u-btn" id="ujEdit">${IC2.edit}${tr('Mainīt', 'Изменить', 'Change')}</button></div>` : ''}`);
+  if (adm) {
+    $('ujLink').onclick = async () => { if (!S.teamLink) return showLink(); try { await navigator.clipboard.writeText(S.teamLink); toast(tr('Saite nokopēta', 'Ссылка скопирована', 'Link copied'), 'ok'); } catch (e) { showLink(); } };
+    $('ujEdit').onclick = () => { closeSheet(); setTimeout(() => openCrew(name), 300); };
+  }
+  $('sheetBody').onclick = (e) => { const r = e.target.closest('[data-ujid]'); if (!r) return; const j = L.find(x => x.id === r.dataset.ujid); if (!j) return; closeSheet(); setTimeout(() => openJob(j), 300); };
+}
+/** Darba atvēršana no saraksta: izpildīts un nepārbaudīts → «Pieņemt darbu?» (Figma 11.7) */
+function openJob(job) {
+  const own = S.user.role === 'admin' || job.vaditajs === S.user.name;
+  if (job.statuss === 'izpildīts' && !job.parbaude && own) return openAccept(job);
+  if (S.user.role === 'vaditajs' && (job.brigade || job.vaditajs !== S.user.name)) return viewJob(job);
+  if (S.user.role === 'admin' && S.jobs.some(x => x.id === job.id)) return openJobCard(job);
+  if (S.jobs.some(x => x.id === job.id)) return openEdit(job);
+  viewJob(job);
+}
+/** Adminam: darba detaļas — visa kartīte ar piešķiršanu, labošanu, pārbaudi, «Atkārtot», «Vēsture», «Beigt» */
+const JC_OPT = { assign: true, edit: true, review: true, tools: true };
+function openJobCard(job) {
+  openSheet(`<div class="jc">${card(job, JC_OPT)}</div>`);
+  $('sheetBody').dataset.jd = job.id;
+}
+function refreshJobSheet() {
+  const id = $('sheetBody').dataset.jd; if (!id || !$('sheet').classList.contains('open')) return;
+  const j = S.jobs.find(x => x.id === id), box = $('sheetBody').querySelector('.jc'); if (j && box) box.innerHTML = card(j, JC_OPT);
+}
+function openAccept(job) {
+  const ph = photoIds(job), t = String(job.izpildits || '').slice(11, 16), late = lateMin(job);
+  openSheet(`<h3 class="h28">${tr('Pieņemt darbu?', 'Принять работу?', 'Accept the job?')}</h3><p class="lead">${esc([job.adrese, capT(job.tips).toLowerCase(), brigs(job).join(', ')].filter(Boolean).join(' · '))}</p>
+    <div class="u-card"><div class="u-kv"><span>${tr('Izpildīts', 'Выполнено', 'Done')}</span><b>${esc([t, brigs(job).join(', ')].filter(Boolean).join(' · ') || '—')}</b></div>
+      ${job.laiks ? `<div class="u-kv"><span>${tr('Termiņš', 'Срок', 'Deadline')}</span><b style="color:${late ? 'var(--u-bad)' : 'var(--u-brand)'}">${tr('līdz', 'до', 'by')} ${esc(job.laiks)}${late ? ' · ' + tr('kavē', 'опоздание', 'late') + ' ' + esc(fmtMin(late)) : ''}</b></div>` : ''}</div>
+    ${job.apraksts ? `<div class="note" style="margin-top:12px">${esc(job.apraksts)}</div>` : ''}
+    ${ph.length ? `<p class="u-cap">${tr('Bildes', 'Фото', 'Photos')}</p><div class="acc-ph">${ph.map(id => `<a href="${photoLink(id)}" target="_blank" rel="noopener"><img src="${thumb(id)}" alt="${tr('Bilde', 'Фото', 'Photo')}" loading="lazy"></a>`).join('')}</div>` : ''}
+    ${job.komentars ? `<div class="u-card pad acc-com"><small>${tr('Komentārs', 'Комментарий', 'Comment')}</small><p>${esc(job.komentars)}</p></div>` : ''}
+    <div class="u-btns" style="margin-top:16px"><button type="button" class="u-btn line" id="accRet">${IC2.back}${tr('Atgriezt', 'Вернуть', 'Return')}</button><button type="button" class="u-btn green" id="accOk">${IC2.check}${tr('Apstiprināt', 'Подтвердить', 'Approve')}</button></div>
+    ${S.user.role === 'admin' && S.jobs.some(x => x.id === job.id) ? `<button type="button" class="link-btn" id="accEdit" style="margin:14px auto 0;display:block">${tr('Labot darbu', 'Изменить работу', 'Edit job')}</button>` : ''}`);
+  $('accOk').onclick = () => { $('accOk').disabled = true; reviewJob(job, { ok: true }); };
+  $('accRet').onclick = () => returnJob(job);
+  if ($('accEdit')) $('accEdit').onclick = () => { closeSheet(); setTimeout(() => openEdit(job), 300); };
+  azThread(job);
+}
 function showLink() {
   const url = S.teamLink;
   if (!url) return toast(tr('Saite vēl nav pieejama — atjaunojiet lapu', 'Ссылка ещё недоступна — обновите страницу', 'The link is not available yet — refresh the page'), 'err');
@@ -1661,12 +1775,18 @@ document.addEventListener('click', async (e) => {
   if (!UV && act === 'return') return returnJob(job);
   if (!UV && act === 'stop') return stopStanding(job.serija, job.adrese, job.datums);
   if (UV) return openReport(job);
-  if (S.user.role === 'vaditajs' && (job.brigade || job.vaditajs !== S.user.name)) return viewJob(job);
-  openEdit(job);
+  if (act === 'edit') return openEdit(job);
+  if (c.closest('#sheet')) return;
+  openJob(job);
+});
+/* Kompaktās rindas (Plāns, Mani darbi) → detaļas */
+document.addEventListener('click', (e) => {
+  const r = e.target.closest('[data-pj]'); if (!r || UV) return;
+  const j = S.jobs.find(x => x.id === r.dataset.pj); if (j) openJob(j);
 });
 async function startJob(job) {
-  try { const r = await api(UV ? 'teamStart' : 'start', { id: job.id }); if (navigator.vibrate) navigator.vibrate(15); updateJob(Object.assign({}, job, r.job)); toast(tr('Sākts ', 'Начато ', 'Started ') + String(r.job.sakts || '').slice(11), 'ok'); }
-  catch (err) { toast(netMsg(err), 'err'); }
+  try { const r = await api(UV ? 'teamStart' : 'start', { id: job.id }); if (navigator.vibrate) navigator.vibrate(15); updateJob(Object.assign({}, job, r.job)); toast(tr('Sākts ', 'Начато ', 'Started ') + String(r.job.sakts || '').slice(11), 'ok'); return true; }
+  catch (err) { toast(netMsg(err), 'err'); return false; }
 }
 /* Pārcelt uz citu dienu ar iemeslu (vēsture paliek darbā) */
 const MV_WHY = [['Laikapstākļi', 'Погода', 'Weather'], ['Nav piekļuves', 'Нет доступа', 'No access'], ['Klienta lūgums', 'Просьба клиента', 'Client request'], ['Nav cilvēku', 'Нет людей', 'No people']];
@@ -1698,6 +1818,7 @@ function viewJob(j) {
     ${j.izpildits ? `<p class="lead" style="margin:8px 0">${tr('Atzīmēts', 'Отмечено', 'Marked')} ${esc(j.izpildits)}</p>` : ''}
     ${ph.length ? `<div class="vj-ph">${ph.map(id => `<a href="${photoLink(id)}" target="_blank" rel="noopener"><img src="${thumb(id).replace('sz=w600', 'sz=w1600')}" alt="${tr('Bilde', 'Фото', 'Photo')}" loading="lazy"></a>`).join('')}</div>` : `<p class="lead">${tr('Bilžu nav', 'Фото нет', 'No photos')}</p>`}
     <p class="lead" style="margin-top:12px;font-size:13px">${tr('Mainīt piešķirtu darbu var tikai admins.', 'Изменить назначенную работу может только админ.', 'Only the admin can change an assigned job.')}</p>
+    ${card(j, { onlyTools: true, review: true, tools: true })}
     ${j.vaditajs === S.user.name && j.statuss !== 'izpildīts' ? `<button class="btn btn-glass btn-block" id="vjMove">↷ ${tr('Pārcelt uz citu dienu', 'Перенести на другой день', 'Move to another day')}</button>` : ''}`);
   if ($('vjMove')) $('vjMove').onclick = () => openMove(j);
 }
@@ -2205,11 +2326,16 @@ function updateJob(j) {
 }
 async function openReport(job) {
   const marked = job.statuss === 'izpildīts' || job.statuss === 'nevar izpildīt';
-  const head = `<h3>${esc(job.adrese)}</h3><p class="lead">${esc(typeText(job))} · ${esc(job.vaditajs)}${job.steidzami ? ' · <svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.8 3 4.8 5.3 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.1.9-3.6 2-4.6.1 1.8.9 2.8 2 3.1-.3-3.2-.4-5.6.8-8.5Z"/></svg> ' + tr('Steidzami', 'Срочно', 'Urgent') : ''}${job.laiks ? ' · <svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ' + tr('līdz plkst. ', 'до ', 'by ') + esc(job.laiks) : ''}${job.apraksts ? '<br>' + esc(job.apraksts) : ''}</p>`
+  const head = `<h3 class="h28">${esc(job.adrese)}</h3><p class="lead">${esc(typeText(job))} · ${esc(job.vaditajs)}${job.steidzami ? ' · <svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.8 3 4.8 5.3 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.1.9-3.6 2-4.6.1 1.8.9 2.8 2 3.1-.3-3.2-.4-5.6.8-8.5Z"/></svg> ' + tr('Steidzami', 'Срочно', 'Urgent') : ''}${job.laiks ? ' · <svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ' + tr('līdz plkst. ', 'до ', 'by ') + esc(job.laiks) : ''}${job.apraksts ? '<br>' + esc(job.apraksts) : ''}</p>`
     + (job.parbaude === 'atgriezts' && job.statuss !== 'izpildīts' && job.parbKom ? `<div class="note bad" style="margin:0 0 14px"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg> ${esc(job.parbKom)}</div>` : '');
+  const rObj = objOf(job.adrese), rOth = UV && S.teamUnit ? brigs(job).filter(b => b !== S.teamUnit) : [];
+  const info = `<div class="rep-info">${rObj && rObj.piekluve ? `<span class="chip key" data-key><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg> <span class="ktxt">${keyHtml(rObj.piekluve)}</span></span>` : ''}
+    ${rOth.length ? `<span class="chip crew">${tr('Kopā ar', 'Вместе с', 'Together with')}: ${esc(rOth.map(b => { const x = S.units.find(y => y.name === b); return x && x.persons.length ? x.persons.join(' + ') : b; }).join(', '))}</span>` : ''}
+    <a class="chip-link map" href="https://maps.apple.com/?q=${encodeURIComponent(job.adrese)}" target="_blank" rel="noopener">${IC.pin}${tr('Kartē', 'На карте', 'Map')}</a>
+    ${!marked && !job.sakts && job.brigade ? `<button type="button" class="chip-link" id="rStart">${IC2.play}${tr('Sākt', 'Начать', 'Start')}</button>` : job.sakts && !marked ? `<span class="chip tm">${tr('Sākts', 'Начато', 'Started')} ${esc(job.sakts.slice(11, 16))}</span>` : ''}</div>`;
   $('sheetBody').dataset.adrese = job.adrese; $('sheetBody').dataset.tips = job.tips;
   if (marked) {
-    openSheet(head + `<div class="card task${job.statuss === 'izpildīts' ? ' is-done' : ''}" style="--mc:${job.statuss === 'izpildīts' ? 'var(--green)' : 'var(--red)'};margin-bottom:14px;animation:none">
+    openSheet(head + info + `<div class="card task${job.statuss === 'izpildīts' ? ' is-done' : ''}" style="--mc:${job.statuss === 'izpildīts' ? 'var(--green)' : 'var(--red)'};margin-bottom:14px;animation:none">
       <div class="task-top"><div><h3 class="addr" style="text-decoration:none">${job.statuss === 'izpildīts' ? '✓ ' + tr('Izpildīts', 'Выполнено', 'Done') : '<svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg> ' + tr('Nevar izpildīt', 'Невозможно выполнить', 'Cannot be done')}</h3></div></div>${reportHtml(job)}</div>
       ${job.parbaude === 'pieņemts' && UV ? `<p class="lead" style="text-align:center">${tr('Vadītājs darbu pieņēma ✓', 'Руководитель принял работу ✓', 'The manager accepted the job ✓')}</p>` : `<button class="btn btn-glass btn-block" id="rUndo">${tr('Atcelt atzīmi', 'Отменить отметку', 'Undo mark')}</button>`}`);
     azThread(job);
@@ -2222,7 +2348,7 @@ async function openReport(job) {
     return;
   }
   let photos = []; await azChk();
-  openSheet(head + `
+  openSheet(head + info + azChkHtml(job) + `
     <div class="field"><span class="label">${tr('Bildes', 'Фото', 'Photos')} <span class="opt">${OPT()}</span></span>
       <div class="photos-edit" id="rThumbs"></div>
       <label class="drop-empty" for="rFile"><span class="ic">${IC.cam}</span><span><b>${tr('Pievienot bildes', 'Добавить фото', 'Add photos')}</b><small>${tr('Līdz 4 bildēm — uzņemiet vai izvēlieties no galerijas', 'До 4 фото — снимите или выберите из галереи', 'Up to 4 photos — take or choose from gallery')}</small></span></label>
@@ -2230,7 +2356,6 @@ async function openReport(job) {
     </div>
     <div class="field"><span class="label">${tr('Komentārs', 'Комментарий', 'Comment')} <span class="opt">${OPT()}</span></span>
       ${UV && LG() !== 'lv' ? `<textarea class="textarea" id="rNote" placeholder="${tr('', 'Напр. всё в порядке, ключи отданы', 'E.g. all fine, keys returned')}"></textarea>` : aiField(`<textarea class="textarea" id="rNote" placeholder="${tr('Piem. viss kārtībā, atslēgas atdotas', 'Напр. всё в порядке, ключи отданы', 'E.g. all fine, keys returned')}"></textarea>`, 'done')}</div>
-    ${azChkHtml(job)}
     <button class="btn btn-primary btn-block" id="rDone">${IC.check}${tr('Atzīmēt kā izpildītu', 'Отметить как выполнено', 'Mark as done')}</button>
     <button class="btn btn-ghost-red btn-block" id="rCant" style="margin-top:10px">${tr('Nevar izpildīt', 'Невозможно выполнить', 'Cannot be done')}</button>
     <div id="rCantBox" hidden style="margin-top:16px">
@@ -2238,6 +2363,7 @@ async function openReport(job) {
       <div class="field">${UV && LG() !== 'lv' ? `<textarea class="textarea" id="rWhy" placeholder="${tr('', 'Опишите подробнее', 'Describe in more detail')}"></textarea>` : aiField(`<textarea class="textarea" id="rWhy" placeholder="${tr('Aprakstiet sīkāk', 'Опишите подробнее', 'Describe in more detail')}"></textarea>`, 'cant')}</div>
       <button class="btn btn-danger btn-block" id="rSendCant">${tr('Nosūtīt adminam un vadītājam', 'Отправить админу и руководителю', 'Send to admin and manager')}</button>
     </div>`);
+  if ($('rStart')) $('rStart').onclick = async () => { $('rStart').disabled = true; if (await startJob(job)) $('rStart').outerHTML = `<span class="chip tm">${tr('Sākts', 'Начато', 'Started')}</span>`; else $('rStart').disabled = false; };
   const draw = () => { $('rThumbs').innerHTML = photos.map((p, i) => `<span><img src="${p}" alt=""><button type="button" data-i="${i}" aria-label="${tr('Noņemt', 'Убрать', 'Remove')}">×</button></span>`).join(''); };
   $('rFile').onchange = async (e) => {
     const files = [...e.target.files].slice(0, 4 - photos.length);
@@ -2270,7 +2396,7 @@ async function openReport(job) {
 $('statsSeg').addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (b) { S.statsDays = +b.dataset.p; loadStats(); } });
 async function loadStats() {
   drawHero();
-  const P = [[7, tr('7 dienas', '7 дней', '7 days')], [30, tr('30 dienas', '30 дней', '30 days')], [90, tr('3 mēneši', '3 месяца', '3 months')]];
+  const P = [[7, tr('7 dienas', '7 дней', '7 days')], [30, tr('30 dienas', '30 дней', '30 days')], [90, tr('3 mēn.', '3 мес.', '3 mo.')]];
   $('statsSeg').innerHTML = P.map(([p, l]) => `<button data-p="${p}" class="${S.statsDays === p ? 'on' : ''}">${l}</button>`).join('');
   const to = today(), from = addDays(to, -(S.statsDays - 1));
   $('statsSub').textContent = `${shortDate(from)}–${shortDate(to)}` + (S.user.role === 'vaditajs' ? tr(' · mani pieteikumi', ' · мои заявки', ' · my requests') : '');
@@ -2279,25 +2405,50 @@ async function loadStats() {
     const r = await api('stats', { from, to });
     const js = r.jobs, n = js.length;
     const repl = js.filter(j => groupOfType(j.tips) === 'Aizvietošana').length;
-    const tile = (cls, k, v, ic) => `<div class="card stat"><div class="badge ${cls}">${ic}</div><div class="k">${k}</div><div class="v">${v}</div></div>`;
+    const kpi = (k, v, cls) => `<div class="u-kpi"><small>${k}</small><b class="${cls || ''}">${v}</b></div>`;
+    const t0 = today(), past = js.filter(j => j.datums <= t0), onTime = past.filter(j => j.statuss === 'izpildīts' && !lateMin(j)).length;
+    const pct = past.length ? Math.round(onTime / past.length * 100) + ' %' : '—';
+    const cols = (title, map) => { const rows = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 6), max = Math.max(1, ...rows.map(x => x[1]));
+      return rows.length ? `<div class="card cols-card"><h4>${title}</h4><div class="cols">${rows.map(([k, v], i) => `<div class="col"><span class="cv">${v}</span><span class="cb${i ? '' : ' top'}" style="height:${Math.max(6, Math.round(v / max * 90))}px"></span><span class="cn" title="${esc(k)}">${esc(k)}</span></div>`).join('')}</div></div>` : ''; };
+    S.statsJobs = js; S.statsFrom = from; S.statsTo = to;
     const bars = (title, map, colorOf) => {
       const rows = Object.entries(map).sort((a, b) => b[1] - a[1]); const max = Math.max(1, ...rows.map(x => x[1]));
       return rows.length ? `<div class="card bar-card"><h4>${title}</h4>${rows.map(([k, v]) => `<div class="bar-row"><span class="n">${colorOf ? `<i style="background:${esc(colorOf(k) || 'var(--ink-3)')}"></i>` : ''}${esc(k || '—')}</span>
         <span class="bar"><span style="width:${Math.round(v / max * 100)}%"></span></span><span class="m">${v}</span></div>`).join('')}</div>` : '';
     };
     const count = (f) => js.reduce((m, j) => { const k = f(j); m[k] = (m[k] || 0) + 1; return m; }, {});
-    $('statsBody').innerHTML = `<button class="more-btn" id="monthBtn" style="margin:0 0 12px"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h4.5"/></svg> ${tr('Mēneša atskaite', 'Отчёт за месяц', 'Monthly report')}</button>` + (!n ? emptyBox(tr('Nav datu', 'Нет данных', 'No data'), tr('Izvēlētajā periodā darbu nav.', 'За выбранный период работ нет.', 'No jobs in the selected period.'), IC.stats) :
-      `<div class="stats">${tile('b-all', tr('Darbi', 'Работы', 'Jobs'), n, IC.list.replace('<svg', '<svg width="18" height="18"'))}${tile('b-done', tr('Aizvietošanas', 'Замещения', 'Substitutions'), repl, IC.crew.replace('<svg', '<svg width="18" height="18"'))}
-        ${tile('b-pend', tr('Papilddarbi', 'Доп. работы', 'Extra jobs'), n - repl, IC.plus.replace('<svg', '<svg width="18" height="18"'))}${tile('b-bad', tr('Atvaļinājumi', 'Отпуска', 'Leave'), js.filter(j => j.lidz).length, '<svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')}</div>
-       ${punctCard(js)}
+    $('statsBody').innerHTML = (!n ? emptyBox(tr('Nav datu', 'Нет данных', 'No data'), tr('Izvēlētajā periodā darbu nav.', 'За выбранный период работ нет.', 'No jobs in the selected period.'), IC.stats) :
+      `<div class="u-kpis">${kpi(tr('Darbi', 'Работы', 'Jobs'), n)}${kpi(tr('Aizvietošanas', 'Замещения', 'Substitutions'), repl)}${kpi(tr('Papilddarbi', 'Доп. работы', 'Extra jobs'), n - repl)}${kpi(tr('Izpildīti laikā', 'Вовремя', 'Done on time'), pct, 'ok')}</div>
+       ${cols(tr('Pa vienībām, darbi', 'По бригадам, работы', 'By unit, jobs'), js.reduce((m, j) => { (brigs(j).length ? brigs(j) : [tr('Nepiešķirti', 'Не назначены', 'Unassigned')]).forEach(b => m[b] = (m[b] || 0) + 1); return m; }, {}))}
+`);
+    S.statsMore = n ? `${punctCard(js)}
        ${S.user.role === 'admin' ? bars(tr('Pa vadītājiem', 'По руководителям', 'By manager'), count(j => j.vaditajs), managerColor) : ''}
-       ${bars(tr('Pa vienībām', 'По бригадам', 'By unit'), js.reduce((m, j) => { (brigs(j).length ? brigs(j) : [tr('Nepiešķirti', 'Не назначены', 'Unassigned')]).forEach(b => m[b] = (m[b] || 0) + 1); return m; }, {}))}
+       ${bars(tr('Prombūtnes', 'Отсутствия', 'Absences'), Object.fromEntries(Object.entries(count(j => j.prombutne ? trPromb(j.prombutne) : j.lidz ? tr('Līdz datumam', 'До даты', 'Until a date') : '')).filter(([k]) => k)))}
        ${bars(tr('Pa objektu grupām', 'По группам объектов', 'By property group'), count(j => ((S.meta.objects || []).find(o => o.adrese.toLowerCase() === String(j.adrese || '').toLowerCase()) || {}).grupa || 'SH objekti'))}
-       ${bars(tr('Pa darbiem', 'По работам', 'By job'), count(j => capT(j.tips)))}`);
-    $('monthBtn').onclick = () => openMonthReport(today().slice(0, 7));
+       ${bars(tr('Pa darbiem', 'По работам', 'By job'), count(j => capT(j.tips)))}` : '';
+    $('statsBody').insertAdjacentHTML('beforeend', n ? `<div class="u-foot"><div class="u-btns"><button type="button" class="u-btn line" id="stCsv">${IC2.csv}CSV</button><button type="button" class="u-btn line" id="stPrint">${IC2.print}${tr('Drukāt / PDF', 'Печать / PDF', 'Print / PDF')}</button></div></div>` : '');
+    if ($('stCsv')) { $('stCsv').onclick = statsCsv; $('stPrint').onclick = statsPrint; }
   } catch (err) { $('statsBody').innerHTML = ''; toast(err.message, 'err'); }
 }
 
+/** Statistikas perioda darbi kā tabula (CSV un izdruka) */
+function statsRows() {
+  const st = (j) => { const [, t] = st4(j); return t; };
+  return (S.statsJobs || []).slice().sort((a, b) => (a.datums || '').localeCompare(b.datums || '') || String(a.adrese).localeCompare(String(b.adrese), 'lv'))
+    .map(j => [j.datums, j.adrese, capT(j.tips), j.prombutne ? trPromb(j.prombutne) : '', brigs(j).join(', '), j.vaditajs || '', st(j), j.izpildits ? j.izpildits.slice(11, 16) : '', j.komentars || j.iemesls || '']);
+}
+const statsHead = () => [tr('Datums', 'Дата', 'Date'), tr('Adrese', 'Адрес', 'Address'), tr('Darbs', 'Работа', 'Job'), tr('Prombūtne', 'Отсутствие', 'Absence'), tr('Vienība', 'Бригада', 'Unit'), tr('Vadītājs', 'Руководитель', 'Manager'), tr('Statuss', 'Статус', 'Status'), tr('Laiks', 'Время', 'Time'), tr('Komentārs', 'Комментарий', 'Comment')];
+function statsCsv() {
+  const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = '\ufeff' + [statsHead()].concat(statsRows()).map(r => r.map(q).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'Darbi ' + S.statsFrom + '_' + S.statsTo + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function statsPrint() {
+  const per = shortDate(S.statsFrom) + S.statsFrom.slice(0, 4) + ' – ' + shortDate(S.statsTo) + S.statsTo.slice(0, 4);
+  shOpenPrint(shPrintDoc({ kind: TT('appName') + ' · ' + TT('statsH'), title: TT('statsH'), sub: per, right: per, file: 'Darbi ' + S.statsFrom + '_' + S.statsTo,
+    body: `<table><thead><tr>${statsHead().map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${statsRows().map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` }));
+}
 /* Plānotais pret faktisko: laikā / kavēti (pret «līdz plkst.»), vidējā kavēšanās, darba ilgums Sākt → Izpildīts, pārcelti */
 function punctCard(js) {
   const withT = js.filter(j => j.laiks && j.statuss === 'izpildīts' && j.izpildits), late = withT.filter(j => lateMin(j) > 0);
@@ -2399,7 +2550,7 @@ function shXlSheet(wb, name, o) {
   return ws;
 }
 async function shXlDownload(wb, file) {
-  wb.creator = 'SELECTUM HOME'; wb.company = 'VAITKEVIX, SIA';
+  wb.creator = 'SELECTUM HOME'; wb.company = 'VAITKEVIX';
   const buf = await wb.xlsx.writeBuffer();
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
   a.download = file; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
@@ -2507,10 +2658,67 @@ $('helpBtn').onclick = () => {
 /* ---------- Push paziņojumi: tos sūta SH portāls (Web Push); šeit tikai demo poga ---------- */
 function pushOn() { return !!self.DEMO_API; }
 
+/* ---------- «⋯» izvēlne: funkcijas, kuru Figma galvenajā ekrānā nav (nekas nepazūd) ---------- */
+function openMore() {
+  const it = [], adm = S.user && S.user.role === 'admin', v = UV ? 'today' : S.view;
+  const row = (id, t, sub) => it.push(`<button type="button" class="u-row" data-mi="${id}"><span class="u-t"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span>${IC2.chev}</button>`);
+  let top = '';
+  if (UV) {
+    const t = today();
+    top += `<p class="u-cap">${tr('Valoda', 'Язык', 'Language')}</p><div class="u-seg" id="mLang">${[['lv', 'LV'], ['ru', 'RU'], ['en', 'EN']].map(([l, x]) => `<button type="button" data-l="${l}" aria-pressed="${LG() === l}">${x}</button>`).join('')}</div>
+      <p class="u-cap">${tr('Diena', 'День', 'Day')}</p><div class="u-seg" id="mDay">${[[addDays(t, -1), tr('Vakar', 'Вчера', 'Yesterday')], [t, tr('Šodien', 'Сегодня', 'Today')], [addDays(t, 1), tr('Rīt', 'Завтра', 'Tomorrow')]].map(([d, x]) => `<button type="button" data-d="${d}" aria-pressed="${S.date === d}">${x}</button>`).join('')}</div>`;
+    if (S.units.length) top += `<p class="u-cap">${tr('Jūsu vienība', 'Ваша бригада', 'Your unit')}</p><div class="u-chips" id="mUnit">${S.units.map(u => `<button type="button" class="u-chip" data-tu="${esc(u.name)}" aria-pressed="${u.name === S.teamUnit}">${esc(unitLabel(u))}</button>`).join('')}</div>`;
+    const u = S.units.find(x => x.name === S.teamUnit), left = (S.jobs || []).filter(j => j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt'), route = u ? routeUrl(left) : '';
+    if (route) it.push(`<a class="u-row" href="${esc(route)}" target="_blank" rel="noopener"><span class="u-t"><b>${tr('Maršruts', 'Маршрут', 'Route')} (${Math.min(left.length, 10)})</b><small>Google Maps</small></span>${IC2.chev}</a>`);
+    if (u) row('prob', tr('Ziņot par problēmu objektā', 'Сообщить о проблеме на объекте', 'Report a problem at a property'));
+  } else if (v === 'plan') {
+    row('tools', S.planTools ? tr('Paslēpt filtrus un meklēšanu', 'Скрыть фильтры и поиск', 'Hide filters and search') : tr('Filtri, meklēšana, sadales dēlis', 'Фильтры, поиск, доска', 'Filters, search, board'), tr('Dēlis: velciet darbus uz vienībām', 'Доска: перетаскивайте работы на бригады', 'Board: drag jobs to units'));
+    row('stand', tr('Aktīvās aizvietošanas', 'Активные замещения', 'Active substitutions'), String((S.standing || []).filter(x => !x.melnraksts).length));
+    row('carry', tr('Pārnest neizpildītos darbus', 'Перенести невыполненные работы', 'Carry over unfinished jobs'), S.carryN ? String(S.carryN) : '');
+    row('units', tr('Vienības', 'Бригады', 'Units'), S.units.length ? String(S.units.length) : '');
+    top += apstLine() + warnLine();
+    const GB = {}; S.jobs.filter(j => j.grupa).forEach(j => { const k = j.grupa + '|' + j.tips; (GB[k] = GB[k] || { n: j.grupa.split(' · ')[0], t: j.tips, all: 0, done: 0 }); GB[k].all++; if (j.statuss === 'izpildīts') GB[k].done++; });
+    if (Object.keys(GB).length) top += '<div class="gprog">' + Object.values(GB).map(x => `<div><span><b>${esc(x.n)}</b> · ${esc(x.t)}</span><b>${x.done}/${x.all}</b><i style="--p:${Math.round(x.done / x.all * 100)}%"></i></div>`).join('') + '</div>';
+  } else if (v === 'mine') {
+    row('stand', tr('Aktīvās aizvietošanas', 'Активные замещения', 'Active substitutions'), String((S.standing || []).filter(x => !x.melnraksts).length));
+    row('carry', tr('Pārnest neizpildītos darbus', 'Перенести невыполненные работы', 'Carry over unfinished jobs'), S.carryN ? String(S.carryN) : '');
+  } else if (v === 'crews' && adm) {
+    row('link', tr('Brigāžu saite', 'Ссылка для бригад', 'Unit link'), tr('Visi redz savus darbus bez PIN', 'Все видят свои работы без PIN', 'Everyone sees their jobs without a PIN'));
+    row('copy', tr('Kopēt no', 'Копировать с', 'Copy from') + ' ' + esc(S.prevLabel || shortDate(addDays(S.date, -1))), tr('Iepriekšējās dienas vienības', 'Бригады предыдущего дня', 'The previous day’s units'));
+  } else if (v === 'stats') {
+    row('month', tr('Mēneša atskaite', 'Отчёт за месяц', 'Monthly report'), 'Excel · CSV · PDF');
+    if (S.statsMore) row('smore', tr('Sīkāka statistika', 'Подробная статистика', 'Detailed statistics'), tr('Plāns pret faktu, vadītāji, grupas, darbi', 'План и факт, руководители, группы, работы', 'Plan vs actual, managers, groups, jobs'));
+  } else if (v === 'new') {
+    row('ai', TT('aiB'), TT('aiS'));
+  }
+  row('help', TT('help'));
+  openSheet(`<h3 class="h28">${TT('more')}</h3>${top}${it.length ? `<div class="u-card more-list">${it.join('')}</div>` : ''}`);
+  $('sheetBody').onclick = (e) => {
+    const l = e.target.closest('#mLang [data-l]'); if (l) { ls.set('darbi_lang', l.dataset.l); closeSheet(); if (window.SHI) SHI.set(l.dataset.l); else { LANG = l.dataset.l; relang(); } return; }
+    const d = e.target.closest('#mDay [data-d]'); if (d) { closeSheet(); S.date = d.dataset.d; load(); return; }
+    const tu = e.target.closest('#mUnit [data-tu]'); if (tu) { closeSheet(); S.teamUnit = tu.dataset.tu; const u = S.units.find(x => x.name === S.teamUnit); ls.set('darbi_team', JSON.stringify(u ? u.persons : [])); ls.set('darbi_team_name', S.teamUnit); renderTeam(); return; }
+    const m = e.target.closest('[data-mi]'); if (!m) return; const k = m.dataset.mi;
+    if (k === 'tools') { closeSheet(); S.planTools = !S.planTools; if (!S.planTools) { S.planMode = 'list'; S.planFilter = 'all'; $('planSearch').value = ''; } renderPlan(); return; }
+    if (k === 'stand') return openStanding();
+    if (k === 'carry') return openCarry();
+    if (k === 'units') { closeSheet(); return switchView('crews'); }
+    if (k === 'link') return showLink();
+    if (k === 'copy') { closeSheet(); return copyUnitsPrev(); }
+    if (k === 'month') return openMonthReport(today().slice(0, 7));
+    if (k === 'smore') return openSheet(`<h3 class="h28">${tr('Sīkāka statistika', 'Подробная статистика', 'Detailed statistics')}</h3><p class="lead">${esc($('statsSub').textContent)}</p>${S.statsMore}`);
+    if (k === 'ai') { closeSheet(); return setTimeout(() => $('aiFormBtn').click(), 300); }
+    if (k === 'prob') { const u = S.units.find(x => x.name === S.teamUnit); return openProblem(S.jobs || [], u); }
+    if (k === 'help') { closeSheet(); return setTimeout(() => $('helpBtn').click(), 300); }
+  };
+}
+$('moreBtn').onclick = openMore;
+
 /* ---------- Lapa no apakšas ---------- */
-function openSheet(html) { $('sheetBody').onclick = null; $('sheetBody').innerHTML = html; $('sheet').classList.add('open'); $('backdrop').classList.add('open'); $('sheet').scrollTop = 0; }
+function backLabel() { if (UV) return tr('Mani objekti', 'Мои объекты', 'My properties'); const t = document.querySelector('#tabs .tab.active > span:not(.count)'); return t ? t.textContent : tr('Atpakaļ', 'Назад', 'Back'); }
+function openSheet(html) { $('sheetBody').onclick = null; $('sheetBody').dataset.jd = ''; $('sheetBackT').textContent = backLabel(); $('sheetBody').innerHTML = html; $('sheet').classList.add('open'); $('backdrop').classList.add('open'); $('sheet').scrollTop = 0; }
 function closeSheet() { $('sheetBody').onclick = null; setTimeout(() => $('sheet').classList.remove('narrow'), 350); $('sheet').classList.remove('open'); $('backdrop').classList.remove('open'); }
-$('backdrop').onclick = closeSheet;
+$('backdrop').onclick = closeSheet; $('sheetBack').onclick = closeSheet;
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('sheet').classList.contains('open')) closeSheet(); });
 bindCombo($('sheetBody'));
 
 /* ---------- Brigāžu skats bez PIN (?k=) ---------- */
@@ -2525,9 +2733,9 @@ function startTeamView() {
   $('login').hidden = true; $('login').classList.remove('active'); $('appViews').hidden = false;
   $('tabs').hidden = true; $('app').classList.add('no-tabs');
   $('brandSub').textContent = tr('Brigāžu darbi', 'Работы бригад', 'Unit jobs');
-  $('langSeg').hidden = false; drawLang();
+  $('langSeg').hidden = true; drawLang(); drawBack();   // v2: valoda un diena — «⋯» izvēlnē (Figma 11.5)
   document.querySelectorAll('#appViews > .view').forEach(s => s.classList.toggle('active', s.id === 'v-today'));
-  $('daySeg').hidden = false;
+  $('daySeg').hidden = true;
   loadTeam();
 }
 async function loadTeam() {
@@ -2650,6 +2858,7 @@ function renderTeam() {
   $('unitSeg').innerHTML = S.units.length ? S.units.map(u => `<button type="button" class="sc ${u.name === S.teamUnit ? 'on' : ''}" data-tu="${esc(u.name)}">${esc(unitLabel(u))}</button>`).join('')
     : '';
   const u = S.units.find(x => x.name === S.teamUnit);
+  $('unitSeg').hidden = !!u; if (!u) $('brandSub').textContent = tr('Brigāžu darbi', 'Работы бригад', 'Unit jobs');
   $('heroDate').textContent = longDate(S.date);
   $('heroGreeting').textContent = greeting();
   if (!S.units.length) {
@@ -2668,22 +2877,34 @@ function renderTeam() {
   const nObj = (n) => PLN(n, ['objekts', 'objekti'], ['объект', 'объекта', 'объектов'], ['property', 'properties']);
   $('heroPending').className = 'pending-line' + (js.length ? '' : ' ok');
   $('heroPending').innerHTML = `<i></i><span>${esc(unitLabel(u))} · ${nObj(js.length)}</span>`;
-  $('todaySub').textContent = u.name + ' · ' + day;
+  $('todaySub').textContent = longDate(S.date) + ' · ' + PLN(js.length, ['darbs', 'darbi'], ['работа', 'работы', 'работ'], ['job', 'jobs']);
+  $('brandSub').textContent = u.name;
   S.jobs = js;
   const done = js.filter(j => j.statuss === 'izpildīts' || j.statuss === 'nevar izpildīt').length;
   if (js.length && done === js.length) { $('heroPending').className = 'pending-line ok'; $('heroPending').innerHTML = `<i></i><span>${esc(unitLabel(u))} · ${tr('visi objekti atzīmēti ✓', 'все объекты отмечены ✓', 'all properties marked ✓')}</span>`; }
   const left = js.filter(j => j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt'), route = routeUrl(left);
-  $('todayList').innerHTML = off + (js.length ? `<div class="card panel" style="margin-bottom:12px;padding:14px 16px"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px"><span>${tr('Paveikts', 'Сделано', 'Done')}</span><span>${done} / ${js.length}</span></div>
-       <div class="progress"><span style="width:${Math.round(done / js.length * 100)}%"></span></div>
-       <div class="btn-row" style="margin-top:12px">${route ? `<a class="btn btn-primary" href="${esc(route)}" target="_blank" rel="noopener"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8-8-2Z"/></svg> ${tr('Maršruts', 'Маршрут', 'Route')} (${Math.min(left.length, 10)})</a>` : ''}
-       <button type="button" class="btn btn-glass" id="probTeam"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg> ${tr('Problēma', 'Проблема', 'Problem')}</button></div></div>
-     <div class="list">${js.map(j => card(j, { links: true, mark: true, donePill: true, shared: u.name })).join('')}</div>`
+  /* Figma 11.5: numurētas rindas vienā kartītē; galvenā poga apakšā — «Sākt: <nākamā adrese>» */
+  const cur = left.find(j => j.sakts), next = left.find(j => !j.sakts);
+  const row = (j, i) => { const done = j.statuss === 'izpildīts', cant = j.statuss === 'nevar izpildīt', mc = jobColor(j);
+    const badge = cant ? `<span class="u-badge bad">${tr('Problēma', 'Проблема', 'Problem')}</span>` : j.parbaude === 'atgriezts' && !done ? `<span class="u-badge bad">${tr('Atgriezts', 'Возвращено', 'Returned')}</span>` : !done && j.sakts ? `<span class="u-badge info">${tr('Tagad', 'Сейчас', 'Now')}</span>` : !done && j.steidzami ? `<span class="u-badge warn">${tr('Steidzami', 'Срочно', 'Urgent')}</span>` : done ? '' : IC2.chev;
+    return `<button type="button" class="u-row" data-tid="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}"><span class="u-num${done ? ' done' : ''}">${done ? IC2.check : i + 1}</span><span class="u-t"><b>${esc(j.adrese)}</b><small>${esc(jobSub(j))}</small></span>${badge}</button>`; };
+  $('todayList').innerHTML = off + (js.length ? `<div class="u-card tl">${js.map(row).join('')}</div>
+       ${cur || next ? `<div class="u-foot"><button type="button" class="u-btn${cur ? ' green' : ''}" id="tlMain" data-j="${esc((cur || next).id)}">${cur ? IC2.check : IC2.play}<span class="tl-main">${cur ? tr('Atzīmēt: ', 'Отметить: ', 'Mark: ') : tr('Sākt: ', 'Начать: ', 'Start: ')}${esc((cur || next).adrese)}</span></button></div>` : `<div class="u-note ok">${IC2.check}${tr('Visi objekti atzīmēti', 'Все объекты отмечены', 'All properties marked')}</div>`}`
     : emptyBox(tr('Darbu nav', 'Работ нет', 'No jobs'), tr('Jūsu vienībai šajā dienā darbi nav piešķirti.', 'На этот день вашей бригаде работ не назначено.', 'No jobs are assigned to your unit on this day.'), IC.plan)
       + `<button type="button" class="more-btn" id="probTeam"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg> ${tr('Ziņot par problēmu objektā', 'Сообщить о проблеме на объекте', 'Report a problem at a property')}</button>`);
-  $('probTeam').onclick = () => openProblem(js, u);
+  if ($('probTeam')) $('probTeam').onclick = () => openProblem(js, u);
+  if ($('tlMain')) $('tlMain').onclick = async () => {
+    const j = js.find(x => x.id === $('tlMain').dataset.j); if (!j) return;
+    if (!j.sakts) { $('tlMain').disabled = true; const ok = await startJob(j); if (!ok) { if ($('tlMain')) $('tlMain').disabled = false; return; } }
+    openReport(S.allJobs.find(x => x.id === j.id) || j);
+  };
   if (!TOUR) maybeTour();
 }
 /* Darba laiks tagad tikai ar SMS (lietotne «Darba laiks», SAKU <kods> / BEIDZU) — brigāžu saitē atzīmju vairs nav */
+$('todayList').addEventListener('click', (e) => {   // brigāde: rinda → darbs atvērts (Figma 11.6)
+  const r = e.target.closest('[data-tid]'); if (!r || !UV) return;
+  const j = (S.allJobs || []).find(x => x.id === r.dataset.tid); if (j) openReport(j);
+});
 $('unitSeg').addEventListener('click', (e) => {
   const b = e.target.closest('[data-tu]'); if (!b) return;
   S.teamUnit = b.dataset.tu;
@@ -2699,8 +2920,8 @@ const TOURS = {
     { title: ['Sveiki! Īsa pamācība', 'Привет! Короткая инструкция', 'Hi! A short guide'], text: ['Parādīšu, kā sastādīt dienas plānu. Tas aizņems pusminūti. Pamācību vēlāk var atvērt atkal no pogas „?”.', 'Покажу, как составить план дня. Это займёт полминуты. Инструкцию потом можно открыть снова кнопкой «?».', 'I will show you how to build the day plan. It takes half a minute. You can open this guide again with the “?” button.'] },
     { view: 'crews', sel: '#crewList', title: ['1. Vienības', '1. Бригады', '1. Units'], text: ['Katrai dienai salieciet vienības no cilvēkiem (piem. „Denis + Natālija”). Ar „Kopēt no …” paņemsiet vakardienas sastāvu.', 'На каждый день соберите бригады из людей (напр. «Денис + Наталия»). «Копировать с …» возьмёт вчерашний состав.', 'For each day build units from people (e.g. “Denis + Natālija”). “Copy from …” takes yesterday’s line-up.'] },
     { view: 'plan', sel: '#daySeg', title: ['2. Diena', '2. День', '2. Day'], text: ['Izvēlieties dienu — parasti „Rīt”, jo plānu taisa vakarā.', 'Выберите день — обычно «Завтра», потому что план делают вечером.', 'Choose the day — usually “Tomorrow”, as the plan is made in the evening.'] },
-    { view: 'plan', sel: '#board', title: ['3. Sadales dēlis', '3. Доска распределения', '3. Assignment board'], text: ['Augšā nepiešķirtie darbi, zemāk visas vienības. Turiet pirkstu uz darba un ievelciet to zem vienības, vai pieskarieties darbam un izvēlieties vienību. Tāpat var pārvietot darbu starp vienībām.', 'Вверху нераспределённые работы, ниже все бригады. Удерживайте палец на работе и перетащите её под бригаду или нажмите на работу и выберите бригаду. Так же можно переносить работу между бригадами.', 'Unassigned jobs at the top, all units below. Hold your finger on a job and drag it under a unit, or tap the job and choose a unit. You can also move jobs between units.'] },
-    { view: 'plan', sel: '#planMode', title: ['4. Dēlis / Saraksts', '4. Доска / Список', '4. Board / List'], text: ['„Saraksts” rāda pilnās kartītes ar filtriem, meklēšanu, pārbaudi (pieņemt / atgriezt), „Atkārtot” un „Vēsturi”.', '«Список» показывает полные карточки с фильтрами, поиском, проверкой (принять / вернуть), «Повторить» и «Историей».', '“List” shows full cards with filters, search, checking (accept / return), “Repeat” and “History”.'] },
+    { view: 'plan', sel: '#planList', title: ['3. Darbi', '3. Работы', '3. Jobs'], text: ['Katrs darbs ir viena rinda ar statusu. Pieskarieties — atvērsies detaļas: piešķirt vienībai, labot, pieņemt, atkārtot, vēsture. «Piešķirt» apakšā atver nākamo nepiešķirto darbu.', 'Каждая работа — одна строка со статусом. Нажмите — откроются детали: назначить бригаде, изменить, принять, повторить, история. «Выдать» внизу открывает следующую нераспределённую работу.', 'Each job is one row with its status. Tap it to open details: assign to a unit, edit, accept, repeat, history. “Assign” at the bottom opens the next unassigned job.'] },
+    { view: 'plan', sel: '#moreBtn', title: ['4. Izvēlne «⋯»', '4. Меню «⋯»', '4. The “⋯” menu'], text: ['Filtri, meklēšana, sadales dēlis (darbus velk uz vienībām), aktīvās aizvietošanas, neizpildīto pārnešana, slodze un SMS atbildes.', 'Фильтры, поиск, доска распределения (работы перетаскиваются на бригады), активные замещения, перенос невыполненных, нагрузка и ответы SMS.', 'Filters, search, the assignment board (drag jobs to units), active substitutions, carrying over unfinished jobs, workload and SMS replies.'] },
     { view: 'plan', sel: '#planList [data-act="accept"], #planList .links, #planMode', title: ['5. Pārbaude', '5. Проверка', '5. Checking'], text: ['Kad brigāde atzīmē darbu, to var pieņemt vai atgriezt ar komentāru. „Atkārtot” nokopē darbu, „Vēsture” rāda visu par adresi.', 'Когда бригада отметит работу, её можно принять или вернуть с комментарием. «Повторить» копирует работу, «История» показывает всё по адресу.', 'When a unit marks a job, you can accept it or return it with a comment. “Repeat” copies the job, “History” shows everything about the address.'] },
     { view: 'plan', sel: '#waBtn', title: ['6. WhatsApp plāns', '6. План в WhatsApp', '6. WhatsApp plan'], text: ['Kad viss sadalīts, nokopējiet gatavu tekstu un ielīmējiet brigāžu grupā. Beigās ir saite, kur katrs redz savus darbus.', 'Когда всё распределено, скопируйте готовый текст и вставьте в группу бригад. В конце есть ссылка, где каждый видит свои работы.', 'When everything is assigned, copy the ready text and paste it into the units’ group. At the end there is a link where everyone sees their jobs.'] },
     { view: 'plan', sel: '#pubCard', title: ['7. Problēmas un aktīvās aizvietošanas', '7. Проблемы и активные замещения', '7. Problems and active substitutions'], text: ['Šeit parādās brigāžu ziņojumi par bojājumiem un DNL / vakances, kas ir plānā katru dienu, kamēr tās atslēgsiet.', 'Здесь появляются сообщения бригад о поломках и больничные / вакансии, которые в плане каждый день, пока вы их не отключите.', 'Here you see unit reports about damage and sick leave / vacancies that are in the plan every day until you stop them.'] },
@@ -2724,12 +2945,12 @@ const TOURS = {
   ],
   brigade: [
     { title: ['Sveiki! Īsa pamācība', 'Привет! Короткая инструкция', 'Hi! A short guide'], text: ['Parādīšu, kā redzēt savus darbus un tos atzīmēt.', 'Покажу, как смотреть свои работы и отмечать их.', 'I will show you how to see your jobs and mark them.'] },
-    { sel: '#langSeg', title: ['Valoda', 'Язык', 'Language'], text: ['Izvēlieties valodu: latviešu, krievu vai angļu.', 'Выберите язык: латышский, русский или английский.', 'Choose the language: Latvian, Russian or English.'] },
-    { sel: '#daySeg', title: ['1. Diena', '1. День', '1. Day'], text: ['Šodiena vai rītdiena. Vakarā jau redzams rītdienas plāns.', 'Сегодня или завтра. Вечером уже виден план на завтра.', 'Today or tomorrow. In the evening tomorrow’s plan is already visible.'] },
+    { sel: '#moreBtn', title: ['Izvēlne «⋯»', 'Меню «⋯»', 'The “⋯” menu'], text: ['Valoda (LV / RU / EN), diena, jūsu vienība, maršruts un ziņošana par problēmu.', 'Язык (LV / RU / EN), день, ваша бригада, маршрут и сообщение о проблеме.', 'Language (LV / RU / EN), day, your unit, route and reporting a problem.'] },
+
     { sel: '#unitSeg', title: ['2. Jūsu vienība', '2. Ваша бригада', '2. Your unit'], text: ['Uzspiediet uz saviem vārdiem. Izvēle tiek atcerēta.', 'Нажмите на свои имена. Выбор запоминается.', 'Tap your names. The choice is remembered.'] },
-    { sel: '#todayList .task', title: ['3. Objekts', '3. Объект', '3. Property'], text: ['Adrese, darbs, piekļuves kodi un vadītāja piezīme. „Kartē” atver navigāciju.', 'Адрес, работа, коды доступа и заметка руководителя. «На карте» открывает навигацию.', 'Address, job, access codes and the manager’s note. “Map” opens navigation.'] },
-    { sel: '#todayList [data-act="mark"]', title: ['4. Atzīmēt', '4. Отметить', '4. Mark'], text: ['Kad izdarīts — „Atzīmēt”, var pievienot bildes un komentāru. Ja nevar — „Nevar izpildīt” ar iemeslu.', 'Когда сделано — «Отметить», можно добавить фото и комментарий. Если нельзя — «Невозможно выполнить» с причиной.', 'When done — “Mark”, you can add photos and a comment. If it cannot be done — “Cannot be done” with a reason.'] },
-    { sel: '#todayList .btn-row', title: ['5. Maršruts un problēmas', '5. Маршрут и проблемы', '5. Route and problems'], text: ['„Maršruts” atver Google Maps ar visām adresēm. „Problēma” — ziņot vadītājam par bojājumu.', '«Маршрут» открывает Google Maps со всеми адресами. «Проблема» — сообщить руководителю о поломке.', '“Route” opens Google Maps with all addresses. “Problem” — report damage to the manager.'] },
+    { sel: '#todayList .u-row', title: ['3. Objekti', '3. Объекты', '3. Properties'], text: ['Pieskarieties objektam — redzēsiet piekļuves kodus, karti, kontrolsarakstu, bildes un komentāru.', 'Нажмите на объект — увидите коды доступа, карту, чек-лист, фото и комментарий.', 'Tap a property to see access codes, the map, checklist, photos and comment.'] },
+    { sel: '#tlMain', title: ['4. Galvenā poga', '4. Главная кнопка', '4. Main button'], text: ['«Sākt» — sāc nākamo objektu, «Atzīmēt» — kad izdarīts. Ja nevar — «Nevar izpildīt» ar iemeslu.', '«Начать» — следующий объект, «Отметить» — когда сделано. Если нельзя — «Невозможно выполнить» с причиной.', '“Start” the next property, “Mark” when done. If it cannot be done — “Cannot be done” with a reason.'] },
+
     { sel: '#refreshBtn', title: ['Gatavs!', 'Готово!', 'Done!'], text: ['Ar šo pogu redzēsiet jaunākās izmaiņas. Plāns saglabājas telefonā arī bez interneta.', 'Этой кнопкой обновите план. План сохраняется в телефоне и без интернета.', 'Use this button to see the latest changes. The plan is saved on the phone even without internet.'] }
   ]
 };
@@ -2842,7 +3063,7 @@ function relang() {
   if (UV) { $('brandSub').textContent = tr('Brigāžu darbi', 'Работы бригад', 'Unit jobs'); drawLang(); drawDaySeg(); if (S.allJobs) renderTeam(); }
   else if (S.user && S.user.role) {
     const role = S.user.role;
-    $('brandSub').textContent = S.user.name + (role === 'admin' ? tr(' · Administrators', ' · Администратор', ' · Administrator') : role === 'vaditajs' ? tr(' · Vadītājs', ' · Руководитель', ' · Manager') : tr(' · Pieteicējs', ' · Заявитель', ' · Requester'));
+    $('brandSub').textContent = roleSub(role);
     (ROLE_TABS[role] || []).forEach(([id, l]) => { const s = document.querySelector(`#tabs [data-tab="${id}"] > span:not(.count)`); if (s) s.textContent = tr(l[0], l[1], l[2]); });
     moveInd();
     if (S.view === 'new') { if (collectRows().every(x => !x.adrese && !x.tips && !x.apraksts)) formReady = false; initForm(); updateSubmit(); }

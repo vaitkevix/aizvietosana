@@ -1,0 +1,249 @@
+/* Aizvietošana · v2 izskats pēc Figma «Portāls v2», sadaļa 11 (rāmji 53:4 … 56:1373).
+   Ielādē pēc https://vaitkevix.cloud/sh/ui/sh-ui.css — lieto tā --u-* tokenus. Vecās klases tiek pārzīmētas, loģika nemainās.  © VAITKEVIX */
+
+/* ---------- Tokeni: vecie mainīgie → Figma ---------- */
+html[data-sh],html[data-sh][data-theme]{
+  --bg:var(--u-bg);--bg-blob-1:transparent;--bg-blob-2:transparent;--bg-blob-3:transparent;
+  --ink:var(--u-ink);--ink-2:var(--u-ink-2);--ink-3:var(--u-ink-3);--line:var(--u-line);--line-2:var(--u-line);
+  --brand:var(--u-brand);--brand-2:var(--u-brand);--brand-dark:var(--u-brand);--brand-soft:var(--u-ok-bg);
+  --leaf:var(--u-warn);--leaf-2:var(--u-warn);--leaf-soft:var(--u-warn-bg);
+  --amber:var(--u-warn);--amber-soft:var(--u-warn-bg);--green:var(--u-ok);--green-soft:var(--u-ok-bg);
+  --red:var(--u-bad);--red-soft:var(--u-bad-bg);--blue:var(--u-info);--blue-soft:var(--u-info-bg);
+  --surface:var(--u-surf);--surface-solid:var(--u-surf);--surface-2:var(--u-field);
+  --g-fill:var(--u-surf);--g-bar:var(--u-bg);--g-pop:var(--u-surf);--g-brd:var(--u-line);--g-brd-2:var(--u-line);
+  --g-sheen:linear-gradient(transparent,transparent);--g-shadow:none;--g-shadow-sm:none;--g-well:none;--g-blur:none;
+  --radius:16px;--radius-sm:12px;--r-base:12px;--r-md:12px;--r-lg:16px;--r-pill:12px
+}
+html[data-sh] body{font-family:var(--u-font);background:var(--u-bg);color:var(--u-ink);font-size:15px}
+html[data-sh] body::before{display:none}
+html[data-sh] .app{font-family:var(--u-font)}
+
+/* ---------- Galva (Figma: ‹ Lietotnes · ikona 56 · 28/800 · loma 14) ---------- */
+html[data-sh] .topbar{position:relative;top:auto;padding-top:var(--safe-t);background:var(--u-bg)}
+html[data-sh] .topbar::before{display:none}
+html[data-sh] .topbar-inner{max-width:720px;padding:8px 20px 0;display:flex;flex-direction:column;gap:10px}
+.hrow{display:flex;align-items:center;gap:8px;min-height:40px}
+.hrow .u-back{padding:4px 0;text-decoration:none;color:var(--u-ink)}
+html[data-sh] .actions{margin-left:auto;gap:6px}
+html[data-sh] .icon-btn{width:40px;height:40px;border-radius:12px;background:var(--u-surf);border:1px solid var(--u-line);box-shadow:none;color:var(--u-ink-2)}
+html[data-sh] .login-btn{width:auto;padding:0 12px;color:var(--u-brand)}
+html[data-sh] .brand-row{gap:12px}
+html[data-sh] .logo.u-tile{width:56px;height:56px;border-radius:13px;box-shadow:none!important;border:0!important;background:linear-gradient(#dcf2ea,#bfe3d5)!important;color:#0f6b5c!important}
+html[data-sh] .logo.u-tile svg{width:28px;height:28px;stroke-width:1.8}
+html[data-sh] .brand-text h1{font:800 28px/1.15 var(--u-font);letter-spacing:-.02em;color:var(--u-ink)}
+html[data-sh] .brand-text p{margin-top:2px;font:600 14px/1.3 var(--u-font);color:var(--u-ink-3)}
+
+/* ---------- Cilnes: teksts + 2.5 px zaļa svītra ---------- */
+html[data-sh] .tabs,html[data-sh] .topbar .tabs{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;
+  display:flex;gap:20px;max-width:none!important;margin:6px 0 0!important;padding:0!important;background:none!important;border:0!important;border-bottom:1px solid var(--u-line)!important;
+  border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow-x:auto;scrollbar-width:none}
+html[data-sh] .tabs::-webkit-scrollbar{display:none}
+html[data-sh] .tab-ind{display:none!important}
+html[data-sh] .tab,html[data-sh] .topbar .tab{flex:none;flex-direction:row;gap:6px;min-height:0;padding:4px 0 8px!important;margin-bottom:-1px;border-bottom:2.5px solid transparent;
+  font:600 16px/1.35 var(--u-font)!important;color:var(--u-ink-3)!important;white-space:nowrap}
+html[data-sh] .tab svg{display:none}
+html[data-sh] .tab.active{color:var(--u-brand)!important;font-weight:800!important;border-bottom-color:var(--u-brand)}
+html[data-sh] .tab .count{position:static!important;min-width:20px;height:20px;padding:0 6px;border-radius:8px!important;background:var(--u-warn-bg)!important;color:var(--u-warn)!important;box-shadow:none!important;font:800 12px/20px var(--u-font)!important}
+html[data-sh] .tab .count:empty{display:none}
+
+/* ---------- Saturs ---------- */
+html[data-sh] main{max-width:720px;padding:16px 20px calc(24px + var(--safe-b))!important}
+html[data-sh] .hero{display:none}
+html[data-sh] .view-head{display:none}
+html[data-sh] #v-today .view-head{display:block;margin:2px 0 14px}
+html[data-sh] #v-today .view-head h2{font:800 22px/1.3 var(--u-font);letter-spacing:-.01em}
+html[data-sh] #v-today .view-head p{margin-top:2px;font:600 15px/1.35 var(--u-font);color:var(--u-ink-3)}
+html[data-sh] .view.active{animation:none}
+html[data-sh] #appViews > section.view.active{display:flex;flex-direction:column;gap:14px}
+html[data-sh] .copy,html[data-sh] footer.copy{text-align:center;font:600 12px/1.4 var(--u-font);color:var(--u-ink-3);padding:16px 0 4px;margin:0}
+@media(min-width:900px){
+  html[data-sh] .topbar-inner,html[data-sh] main{max-width:1080px;padding-left:32px!important;padding-right:32px!important}
+}
+
+/* Segmenti (Vakar / Šodien / Rīt, periodi) */
+html[data-sh] .seg{display:flex;gap:0;padding:4px;background:var(--u-seg);border:0;border-radius:12px;box-shadow:none}
+html[data-sh] .seg button,html[data-sh] .seg label{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;border-radius:10px;font:600 15px/1.1 var(--u-font);color:var(--u-ink-3);background:none;box-shadow:none}
+html[data-sh] .seg .on{background:var(--u-surf);color:var(--u-ink);font-weight:800;box-shadow:0 1px 2px rgba(16,32,26,.08)}
+html[data-sh] .seg label{flex:0 0 auto;padding:0 12px}
+html[data-sh] .daybar{margin:0 0 14px}
+html[data-sh] .seg .cnt{background:none;color:inherit;opacity:.7}
+
+/* Kartītes, paziņojumi */
+html[data-sh] .card{background:var(--u-surf);border:1px solid var(--u-line);border-radius:16px;box-shadow:none}
+html[data-sh] .panel{padding:16px}
+html[data-sh] #pubCard{background:none;border:0;padding:0;display:flex;flex-direction:column;gap:10px}
+html[data-sh] #pubCard[hidden]{display:none}
+html[data-sh] button.u-note{width:100%;border:0;text-align:left;cursor:pointer;min-height:44px}
+html[data-sh] #mineList > .u-note,html[data-sh] #mineList > button.u-note{margin-bottom:10px}
+html[data-sh] .u-note svg{width:20px;height:20px}
+html[data-sh] .section-t{margin:6px 2px 0;font:800 13px/1.3 var(--u-font);color:var(--u-ink-3)}
+html[data-sh] .empty{padding:28px 20px}
+
+/* Kompaktie saraksti (Figma 11.1, 11.10) */
+.u-card.rows{padding:0 16px}
+.u-row.r2,.u-card .u-row{position:relative;min-height:74px;padding:14px 0}
+.u-row.r2 .u-t b,.u-card.tl .u-t b{font:800 17px/1.35 var(--u-font)}
+.u-row.r2 .u-t small,.u-card.tl .u-t small{font:500 14px/1.35 var(--u-font);margin-top:2px}
+.u-row .u-t b,.u-row .u-t small{overflow:hidden;text-overflow:ellipsis}
+.u-row.r2 .u-t small{white-space:nowrap}
+.u-row.r2[style*="--mc"] .u-t b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mc);margin:0 8px 2px 0;vertical-align:middle}
+.u-row:focus-visible{outline:2px solid var(--u-brand);outline-offset:2px;border-radius:8px}
+.u-num svg{width:18px;height:18px}
+.u-btn svg,.u-btn .i{width:22px;height:22px}
+html[data-sh] .u-foot{z-index:5}
+.u-foot .u-btn .tl-main{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.u-btns .u-btn{min-width:0}
+
+/* Plāna rīki (pēc «⋯ → Filtri») */
+html[data-sh] .search{position:relative}
+html[data-sh] .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--u-ink-3)}
+html[data-sh] .search .input{padding-left:46px;background:var(--u-surf)}
+#mineSearchBox .input{min-height:52px}
+
+/* Lauki un pogas */
+html[data-sh] .label{font:800 15px/1.3 var(--u-font);color:var(--u-ink-2);margin:0 0 6px}
+html[data-sh] .label .opt{font-weight:600;color:var(--u-ink-3)}
+html[data-sh] .input,html[data-sh] .select,html[data-sh] .textarea,html[data-sh] .combo-input{min-height:58px;border-radius:12px;border:1px solid var(--u-line);background:var(--u-field);color:var(--u-ink);font:600 17px/1.3 var(--u-font);box-shadow:none}
+html[data-sh] .textarea{min-height:80px;font-size:16px}
+html[data-sh] .input:focus,html[data-sh] .select:focus,html[data-sh] .textarea:focus{border-color:var(--u-brand);background:var(--u-surf);box-shadow:0 0 0 3px var(--u-ok-bg)}
+html[data-sh] .btn{min-height:60px;border-radius:12px;font:800 18px/1.2 var(--u-font);box-shadow:none}
+html[data-sh] .btn-primary{background:var(--u-brand);color:#fff}
+html[data-sh] .btn-primary::after{display:none}
+html[data-sh] .btn-glass{background:var(--u-surf);border:1px solid var(--u-line);color:var(--u-ink)}
+html[data-sh] .btn-danger{background:var(--u-bad-bg);color:var(--u-bad);border:0}
+html[data-sh] .btn-ghost-red{background:var(--u-surf);border:1px solid var(--u-line);color:var(--u-bad)}
+html[data-sh] .more-btn{justify-content:flex-start;min-height:52px;margin:0;padding:12px 16px;border-radius:12px;border:1px solid var(--u-line);background:var(--u-surf);color:var(--u-ink);font:700 15px/1.3 var(--u-font)}
+html[data-sh] .sc{min-height:44px;border-radius:12px;border:1px solid var(--u-line);background:var(--u-surf);color:var(--u-ink);font:700 15px/1.2 var(--u-font);box-shadow:none}
+html[data-sh] .sc.on{background:var(--u-dark);border-color:var(--u-dark);color:var(--u-on-dark)}
+html[data-sh] .sw i{background:#cdd5d1}
+html[data-sh] .sw input:checked+i{background:var(--u-brand)}
+html[data-sh] .link-btn{color:var(--u-brand);font-weight:800}
+
+/* Jauns pieteikums (Figma 11.2): AI — «⋯» izvēlnē */
+html[data-sh] #aiFormBtn{display:none}
+html[data-sh] #jobForm.card.panel{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+html[data-sh] #jobForm .field{margin-bottom:16px}
+html[data-sh] #jobForm .jrow{background:var(--u-surf);border:1px solid var(--u-line);border-radius:16px;padding:16px;margin-bottom:12px}
+html[data-sh] #submitBtn{position:sticky;bottom:calc(10px + var(--safe-b));z-index:5}
+
+/* Birkas (r8) */
+html[data-sh] .pill{border-radius:8px;padding:4px 10px;font:800 12px/16px var(--u-font)}
+html[data-sh] .pill::before{display:none}
+html[data-sh] .chip{border-radius:8px;border:0;background:var(--u-mut-bg);color:var(--u-mut);font:700 13px/1.3 var(--u-font)}
+html[data-sh] .chip.urg{background:var(--u-warn-bg);color:var(--u-warn)}
+html[data-sh] .chip.key{background:var(--u-warn-bg);color:var(--u-warn);border-radius:12px}
+html[data-sh] .chip.vac,html[data-sh] .chip.grp,html[data-sh] .chip.crew{background:var(--u-info-bg);color:var(--u-info)}
+html[data-sh] .chip-link{border-radius:10px;min-height:40px;font:700 14px/1.2 var(--u-font)}
+html[data-sh] .chip-link svg{width:18px;height:18px}
+html[data-sh] .note{border-radius:12px;background:var(--u-field);font-size:15px}
+
+/* Darba kartīte (detaļu ekrānā un vecajos sarakstos) */
+html[data-sh] .task{animation:none;padding:16px 16px 16px 20px}
+html[data-sh] .task::before{width:4px;left:0;top:16px;bottom:16px;border-radius:0 3px 3px 0}
+html[data-sh] .task .addr{font:800 18px/1.3 var(--u-font)}
+html[data-sh] .task .sub{font:500 14px/1.35 var(--u-font);color:var(--u-ink-3)}
+html[data-sh] .jc .task{border:0;padding:4px 0 0 14px;background:none}
+html[data-sh] .jc .task .addr{font-size:24px}
+html[data-sh] .task.bare{border:0;padding:12px 0 0;background:none}
+html[data-sh] .task.bare::before{display:none}
+
+/* Sadales dēlis (⋯ → Filtri, dēlis) */
+html[data-sh] .btray{border-radius:12px;background:var(--u-warn-bg);border:1.5px dashed var(--u-warn)}
+html[data-sh] .bc{background:var(--u-surf);border:1px solid var(--u-line);border-radius:16px;box-shadow:none}
+html[data-sh] .bj{border-radius:10px;background:var(--u-field)}
+html[data-sh] .btray .bj{background:var(--u-surf)}
+html[data-sh] .bc-n{border-radius:8px}
+
+/* Vienības (Figma 11.3 / 11.9) */
+.crew2{padding:16px 16px 4px;cursor:pointer}
+.crew2 .c2h{display:flex;align-items:center;gap:10px}
+.crew2 h4{flex:1;min-width:0;margin:0;font:800 19px/1.35 var(--u-font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crew2 .c2p{display:flex;align-items:center;gap:8px;padding:8px 0 12px;font:600 15px/1.35 var(--u-font);color:var(--u-ink-2)}
+.crew2 .c2p svg{width:18px;height:18px;flex:none;color:var(--u-ink-3)}
+.crew2 .c2p span:first-of-type{flex:1;min-width:0}
+.crew2 .c2r{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 0;border-top:1px solid var(--u-line)}
+.crew2 .c2r .t{flex:1;min-width:0}
+.crew2 .c2r b{display:block;font:800 16px/1.35 var(--u-font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crew2 .c2r small{display:block;margin-top:2px;font:500 13px/1.35 var(--u-font);color:var(--u-ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crew2 .c2r.mine b{color:var(--u-ink)}
+.crew2 .c2r:not(.mine) b{font-weight:700}
+.crew2 .c2r[style*="--mc"] b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mc);margin:0 8px 2px 0;vertical-align:middle}
+html[data-sh] .cj-me{flex:none;padding:2px 8px;border-radius:8px;background:var(--u-ok-bg);color:var(--u-ok);font:800 12px/16px var(--u-font)}
+html[data-sh] #crewList{display:flex;flex-direction:column;gap:14px}
+@media(min-width:900px){html[data-sh] #crewList{display:grid;grid-template-columns:1fr 1fr;align-items:start}html[data-sh] #crewList>.u-foot,html[data-sh] #crewList>.empty{grid-column:1/-1}}
+
+/* Detaļu ekrāns (bijusī «lapa no apakšas») — pilns ekrāns ar «‹ Atpakaļ» */
+html[data-sh] .backdrop{background:rgba(10,14,12,.3);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-sh] .sheet{left:0;right:0;top:0;bottom:0;max-width:none;max-height:none;margin:0;border-radius:0!important;border:0;background:var(--u-bg);
+  padding:calc(8px + var(--safe-t)) max(20px,calc((100% - 680px)/2)) calc(24px + var(--safe-b));box-shadow:none}
+html[data-sh] .sheet.narrow{max-width:none}
+html[data-sh] .sheet:not(.open){visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+html[data-sh] .sheet.open{visibility:visible}
+html[data-sh] .sh-back{margin:0 0 10px;min-height:40px}
+html[data-sh] .sh-back svg{width:24px;height:24px}
+html[data-sh] .sheet h3{font:800 22px/1.3 var(--u-font);margin:0 0 4px}
+html[data-sh] .sheet h3.h28{font-size:28px;line-height:1.2;letter-spacing:-.02em}
+html[data-sh] .sheet .lead{font:600 15px/1.4 var(--u-font);color:var(--u-ink-3);margin:0 0 14px}
+html[data-sh] .sheet .u-cap{padding:16px 0 8px}
+.more-list{margin-top:14px}
+.more-list .u-row{min-height:64px}
+.sheet .u-seg + .u-cap,.sheet .u-chips + .u-cap{padding-top:16px}
+.uj{margin-top:4px}
+.acc-ph,.rep-ph{display:flex;gap:10px;flex-wrap:wrap}
+.acc-ph img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block}
+.acc-com{margin-top:12px}.acc-com small{display:block;font:700 13px/1.3 var(--u-font);color:var(--u-ink-3)}.acc-com p{margin:6px 0 0;font:600 15px/1.4 var(--u-font)}
+.rep-info{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+html[data-sh] .vj-ph img{border-radius:12px}
+
+/* Darbs atvērts (Figma 11.6): kontrolsaraksts kā slēdži kartītē */
+html[data-sh] #azChk{background:var(--u-surf);border:1px solid var(--u-line);border-radius:16px;padding:4px 16px}
+html[data-sh] .az-cap{padding:6px 0 0!important;margin:0}
+html[data-sh] #azChk .chk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0;border-top:1px solid var(--u-line);font:700 16px/1.3 var(--u-font)}
+html[data-sh] #azChk .chk:first-child{border-top:0}
+html[data-sh] #azChk .chk input{appearance:none;-webkit-appearance:none;flex:none;width:50px;height:30px;margin:0;border-radius:15px;background:#cdd5d1;position:relative;cursor:pointer;transition:background .15s}
+html[data-sh] #azChk .chk input::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+html[data-sh] #azChk .chk input:checked{background:var(--u-brand)}
+html[data-sh] #azChk .chk input:checked::after{transform:translateX(20px)}
+html[data-sh] .photos-edit img,html[data-sh] .thumbs img{border-radius:10px}
+html[data-sh] .drop-empty{border-radius:12px;border:1px dashed var(--u-line);background:var(--u-surf)}
+
+/* Statistika (Figma 11.8) */
+html[data-sh] #statsBody{display:flex;flex-direction:column;gap:14px}
+html[data-sh] #statsSeg{margin:0!important}
+.cols-card{padding:16px}
+.cols-card h4,html[data-sh] .bar-card h4{margin:0 0 12px;font:800 15px/1.35 var(--u-font)}
+.cols{display:flex;align-items:flex-end;gap:12px;min-height:111px}
+.cols .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center}
+.cols .cv{font:800 12px/1 var(--u-font);color:var(--u-ink-3)}
+.cols .cb{display:block;border-radius:5px;background:#c8d3cd}
+html[data-theme=dark] .cols .cb{background:#2b3833}
+.cols .cb.top{background:var(--u-brand)}
+.cols .cn{font:600 11px/1.3 var(--u-font);color:var(--u-ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-sh] .bar-card{padding:16px;border-radius:16px}
+html[data-sh] .bar .bar,html[data-sh] .bar span{border-radius:4px}
+
+/* Brigāde (Figma 11.5) */
+.u-card.tl{padding:0 16px}
+html[data-sh] #unitSeg{margin:0!important}
+html[data-sh] .offline{padding:12px 14px;border-radius:12px;background:var(--u-warn-bg);color:var(--u-warn);font-weight:700}
+html[data-sh] #todayList{display:flex;flex-direction:column;gap:14px}
+
+/* Paziņojumi, pamācība */
+html[data-sh] .toast{border-radius:12px}
+html[data-sh] .tour-hole{border-radius:16px}
+
+/* Brigādes saite (Figma 11.5): tā pati galva ar ikonu */
+html[data-sh] .team .brand-row .logo{display:grid}
+html[data-sh] .team .brand-text h1{font-size:28px}
+html[data-sh] .seg{border:0!important;box-shadow:none!important}
+.u-btns .u-btn{padding:0 12px;gap:8px;white-space:nowrap}
+/* 11.6: bildes kā 76 px kvadrāti ar «+» */
+html[data-sh] .field:has(> #rThumbs){display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+html[data-sh] .field:has(> #rThumbs) > .label{flex-basis:100%;margin:0}
+html[data-sh] #rThumbs{display:contents}
+html[data-sh] #rThumbs span{position:relative;display:block}
+html[data-sh] #rThumbs img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block}
+html[data-sh] label[for=rFile].drop-empty{width:76px;height:76px;min-height:0;padding:0;display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--u-line);background:var(--u-surf);cursor:pointer}
+html[data-sh] label[for=rFile].drop-empty > span:not(.ic){display:none}
+html[data-sh] label[for=rFile] .ic{background:none;color:var(--u-ink-3)}
+html[data-sh] .sheet .btn-row .btn{padding:0 10px;font-size:16px;min-width:0}
