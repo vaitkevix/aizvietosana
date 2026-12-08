@@ -1078,7 +1078,7 @@ async function load() {
   try {
     const r = await api('jobs', { date });
     if (date !== S.date) return;
-    S.jobs = r.jobs; S.crews = r.crews || {}; S.units = r.units || []; S.teamLink = r.teamLink || ''; if (r.staff) S.staff = r.staff; S.problems = r.problems || []; S.standing = r.standing || []; S.brigades = r.brigades || []; S.apst = r.apst || []; S.warn = r.warn || null; S.carryN = r.carryN || 0;
+    S.jobs = r.jobs; S.unitJobs = r.unitJobs || null; S.crews = r.crews || {}; S.units = r.units || []; S.teamLink = r.teamLink || ''; if (r.staff) S.staff = r.staff; S.problems = r.problems || []; S.standing = r.standing || []; S.brigades = r.brigades || []; S.apst = r.apst || []; S.warn = r.warn || null; S.carryN = r.carryN || 0;
     render();
   } catch (err) { toast(err.message, 'err'); }
   finally { $('refreshBtn').classList.remove('spin'); }
@@ -1503,14 +1503,15 @@ function renderToday() {
 /* ---------- Vienības ---------- */
 function renderCrews() {
   const day = relDay(S.date) || shortDate(S.date);
-  const head = document.querySelector('#v-crews .view-head p'); if (head) head.textContent = S.user.role === 'admin' ? 'Salieciet dienas vienības no cilvēkiem.' : 'Kurš kurā vienībā strādā un kuri jūsu darbi tai piešķirti.';
+  const head = document.querySelector('#v-crews .view-head p'); if (head) head.textContent = S.user.role === 'admin' ? 'Salieciet dienas vienības no cilvēkiem.' : 'Kurš kurā vienībā strādā un kādi darbi tai iedoti. Jūsu darbi — treknrakstā.';
   if (S.user.role !== 'admin') {   // vadītājs: tikai skatīšanās
     $('crewList').innerHTML = S.units.map(u => {
-      const mine = S.jobs.filter(j => brigs(j).includes(u.name));
+      const all = (S.unitJobs || S.jobs).filter(j => brigs(j).includes(u.name)), me = S.user.name;
+      const nMine = all.filter(j => j.vaditajs === me).length;
       return `<div class="card crew-card"><h4>${esc(u.name)}</h4>
-        <div class="sub">${mine.length ? mine.length + ' ' + plural(mine.length, 'jūsu darbs', 'jūsu darbi') : 'Jūsu darbu nav'} · ${day}</div>
+        <div class="sub">${all.length} ${plural(all.length, 'darbs', 'darbi')}${nMine ? ' · ' + nMine + ' jūsu' : ''} · ${day}</div>
         <div class="shortcuts" style="margin:0">${u.persons.length ? u.persons.map(p => `<span class="sc on">${esc(p)}</span>`).join('') : '<span style="color:var(--ink-3);font-size:13.5px;font-weight:600">Cilvēki nav norādīti</span>'}</div>
-        ${mine.length ? `<div class="sub" style="margin-top:8px">${mine.map(j => esc(j.adrese) + ' — ' + esc(typeText(j).toLowerCase())).join('<br>')}</div>` : ''}</div>`;
+        ${all.length ? `<div class="sub" style="margin-top:8px;line-height:1.5">${all.map(j => { const mine = j.vaditajs === me; return (mine ? '<b>' : '') + esc(j.adrese) + ' — ' + esc(typeText(j).toLowerCase()) + (j.statuss === 'izpildīts' ? ' · izpildīts' : j.statuss === 'nevar izpildīt' ? ' · nevar izpildīt' : '') + (mine ? '</b>' : ' <span class="opt">· ' + esc(j.vaditajs || '') + '</span>'); }).join('<br>')}</div>` : ''}</div>`;
     }).join('') || emptyBox('Vienību vēl nav', `Administrators vēl nav salicis vienības ${day.toLowerCase()}.`, IC.crew);
     return;
   }
