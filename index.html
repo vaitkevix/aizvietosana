@@ -41,7 +41,8 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
   (function () { var t; try { t = localStorage.getItem('sh_theme'); } catch (e) {}
     document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); })();
 </script>
-<script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=1"></script>
+<script>try{localStorage.setItem('sh_lang','lv')}catch(e){}/* tikai latviešu (2026-12-08) */</script>
+<script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=2"></script>
 <script src="config.js"></script>
 <style>
 :root{--r-base:14px;--r-xs:calc(var(--r-base)*.5);--r-sm:calc(var(--r-base)*.72);--r-md:var(--r-base);--r-lg:calc(var(--r-base)*1.43);--r-xl:calc(var(--r-base)*2);--r-pill:999px}/*SH rādiusi: maini --r-base*/
@@ -2728,8 +2729,6 @@ function openMore() {
   let top = '';
   if (UV) {
     const t = today();
-    top += `<p class="u-cap">${tr('Valoda', 'Язык', 'Language')}</p><div class="u-seg" id="mLang">${[['lv', 'LV'], ['ru', 'RU'], ['en', 'EN']].map(([l, x]) => `<button type="button" data-l="${l}" aria-pressed="${LG() === l}">${x}</button>`).join('')}</div>
-      <p class="u-cap">${tr('Diena', 'День', 'Day')}</p><div class="u-seg" id="mDay">${[[addDays(t, -1), tr('Vakar', 'Вчера', 'Yesterday')], [t, tr('Šodien', 'Сегодня', 'Today')], [addDays(t, 1), tr('Rīt', 'Завтра', 'Tomorrow')]].map(([d, x]) => `<button type="button" data-d="${d}" aria-pressed="${S.date === d}">${x}</button>`).join('')}</div>`;
     if (S.units.length) top += `<p class="u-cap">${tr('Jūsu vienība', 'Ваша бригада', 'Your unit')}</p><div class="u-chips" id="mUnit">${S.units.map(u => `<button type="button" class="u-chip" data-tu="${esc(u.name)}" aria-pressed="${u.name === S.teamUnit}">${esc(unitLabel(u))}</button>`).join('')}</div>`;
     const u = S.units.find(x => x.name === S.teamUnit), left = (S.jobs || []).filter(j => j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt'), route = u ? routeUrl(left) : '';
     if (route) it.push(`<a class="u-row" href="${esc(route)}" target="_blank" rel="noopener"><span class="u-t"><b>${tr('Maršruts', 'Маршрут', 'Route')} (${Math.min(left.length, 10)})</b><small>Google Maps</small></span>${IC2.chev}</a>`);
@@ -3012,7 +3011,7 @@ const TOURS = {
   ],
   brigade: [
     { title: ['Sveiki! Īsa pamācība', 'Привет! Короткая инструкция', 'Hi! A short guide'], text: ['Parādīšu, kā redzēt savus darbus un tos atzīmēt.', 'Покажу, как смотреть свои работы и отмечать их.', 'I will show you how to see your jobs and mark them.'] },
-    { sel: '#moreBtn', title: ['Izvēlne «⋯»', 'Меню «⋯»', 'The “⋯” menu'], text: ['Valoda (LV / RU / EN), diena, jūsu vienība, maršruts un ziņošana par problēmu.', 'Язык (LV / RU / EN), день, ваша бригада, маршрут и сообщение о проблеме.', 'Language (LV / RU / EN), day, your unit, route and reporting a problem.'] },
+    { sel: '#moreBtn', title: ['Izvēlne «⋯»', 'Меню «⋯»', 'The “⋯” menu'], text: ['Diena, jūsu vienība, maršruts un ziņošana par problēmu.', 'Язык (LV / RU / EN), день, ваша бригада, маршрут и сообщение о проблеме.', 'Language (LV / RU / EN), day, your unit, route and reporting a problem.'] },
 
     { sel: '#unitSeg', title: ['2. Jūsu vienība', '2. Ваша бригада', '2. Your unit'], text: ['Uzspiediet uz saviem vārdiem. Izvēle tiek atcerēta.', 'Нажмите на свои имена. Выбор запоминается.', 'Tap your names. The choice is remembered.'] },
     { sel: '#todayList .u-row', title: ['3. Objekti', '3. Объекты', '3. Properties'], text: ['Pieskarieties objektam — redzēsiet piekļuves kodus, karti, kontrolsarakstu, bildes un komentāru.', 'Нажмите на объект — увидите коды доступа, карту, чек-лист, фото и комментарий.', 'Tap a property to see access codes, the map, checklist, photos and comment.'] },
