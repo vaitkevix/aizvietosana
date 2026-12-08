@@ -1491,11 +1491,13 @@ function rowBadge(j) {
   }
   return j.sakts ? st4Badge(j) : `<span class="u-badge info">${esc(brigs(j).join(', '))}</span>`;
 }
+/** Vadītāja krāsas punkts — atsevišķs elements (ne ::before), lai apv.js kapsula «Apvienots» to neizstiepj */
+const mdot = (c) => c ? `<i class="mdot" style="background:${esc(c)}" aria-hidden="true"></i>` : '';
 function rowV2(j, o = {}) {
   const mc = jobColor(j), p = [jobSub(j)];
   if (o.brig && j.brigade) p.push(brigs(j).join(', '));
   if (o.mgr && j.vaditajs) p.push(j.vaditajs);
-  return `<button type="button" class="u-row r2" data-pj="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}"><span class="u-t"><b>${esc(j.adrese)}</b><small>${esc(p.join(' · '))}</small></span>${o.badge ? o.badge(j) : rowBadge(j)}</button>`;
+  return `<button type="button" class="u-row r2" data-pj="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}"><span class="u-t"><b>${mdot(mc)}<span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(p.join(' · '))}</small></span>${o.badge ? o.badge(j) : rowBadge(j)}</button>`;
 }
 $('planMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (b) { S.planMode = b.dataset.m; ls.set('darbi_planmode2', S.planMode); renderPlan(); } });
 
@@ -1654,7 +1656,7 @@ function renderCrews() {
       <div class="c2h"><h4>${esc(u.name)}</h4>${L.length ? `<span class="u-badge info">${done} ${tr('no', 'из', 'of')} ${L.length}</span>` : `<span class="u-badge">${tr('Nav darbu', 'Нет работ', 'No jobs')}</span>`}</div>
       <div class="c2p">${IC2.user}<span>${u.persons.length ? esc(u.persons.join(', ')) : tr('Cilvēki nav norādīti', 'Люди не указаны', 'No people set')}</span>${nMine ? `<span class="cj-me">${nMine} ${tr('jūsu', 'ваших', 'yours')}</span>` : ''}</div>
       ${L.map(j => { const mine = me && j.vaditajs === me, mc = jobColor(j);
-        return `<div class="c2r${mine ? ' mine' : ''}" style="${mc ? '--mc:' + esc(mc) : ''}"><div class="t"><b>${esc(j.adrese)}</b><small>${esc(jobSub(j, adm ? undefined : me))}</small></div>${st4Badge(j)}</div>`; }).join('')}
+        return `<div class="c2r${mine ? ' mine' : ''}" style="${mc ? '--mc:' + esc(mc) : ''}"><div class="t"><b>${mdot(mc)}<span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(jobSub(j, adm ? undefined : me))}</small></div>${st4Badge(j)}</div>`; }).join('')}
     </div>`;
   }).join('');
   const empty = emptyBox(tr('Vienību vēl nav', 'Бригад пока нет', 'No units yet'), adm ? tr(`Izveidojiet vienības ${day.toLowerCase()} — vai nokopējiet no iepriekšējās dienas.`, `Создайте бригады (${day.toLowerCase()}) — или скопируйте с предыдущего дня.`, `Create units (${day.toLowerCase()}) — or copy from the previous day.`) : tr(`Administrators vēl nav salicis vienības ${day.toLowerCase()}.`, `Администратор ещё не собрал бригады (${day.toLowerCase()}).`, `The administrator has not built units yet (${day.toLowerCase()}).`), IC.crew);
@@ -1680,7 +1682,7 @@ function openUnitJobs(name) {
   const L = (adm ? S.jobs : (S.unitJobs || S.jobs)).filter(j => brigs(j).includes(name)).sort(urgSort);
   openSheet(`<h3 class="h28">${esc(name)}</h3><p class="lead">${esc([u.persons.map(p => p.split(' ')[0]).join(', '), longDate(S.date)].filter(Boolean).join(' · '))}</p>
     ${L.length ? `<div class="u-card uj">${L.map((j, i) => { const done = j.statuss === 'izpildīts';
-      return `<button type="button" class="u-row" data-ujid="${esc(j.id)}"><span class="u-num${done ? ' done' : ''}">${done ? IC2.check : i + 1}</span><span class="u-t"><b>${esc(j.adrese)}</b><small>${esc(jobSub(j, me))}</small></span>${done ? '' : st4Badge(j)}</button>`; }).join('')}</div>`
+      return `<button type="button" class="u-row" data-ujid="${esc(j.id)}"><span class="u-num${done ? ' done' : ''}">${done ? IC2.check : i + 1}</span><span class="u-t"><b><span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(jobSub(j, me))}</small></span>${done ? '' : st4Badge(j)}</button>`; }).join('')}</div>`
       : `<p class="lead">${tr('Šai vienībai darbu nav.', 'У этой бригады работ нет.', 'This unit has no jobs.')}</p>`}
     ${adm ? `<div class="u-btns" style="margin-top:16px"><button type="button" class="u-btn line" id="ujLink">${IC2.link}${tr('Kopēt saiti', 'Копировать ссылку', 'Copy link')}</button><button type="button" class="u-btn" id="ujEdit">${IC2.edit}${tr('Mainīt', 'Изменить', 'Change')}</button></div>` : ''}`);
   if (adm) {
@@ -2945,7 +2947,7 @@ function renderTeam() {
   const cur = left.find(j => j.sakts), next = left.find(j => !j.sakts);
   const row = (j, i) => { const done = j.statuss === 'izpildīts', cant = j.statuss === 'nevar izpildīt', mc = jobColor(j);
     const badge = cant ? `<span class="u-badge bad">${tr('Problēma', 'Проблема', 'Problem')}</span>` : j.parbaude === 'atgriezts' && !done ? `<span class="u-badge bad">${tr('Atgriezts', 'Возвращено', 'Returned')}</span>` : !done && j.sakts ? `<span class="u-badge info">${tr('Tagad', 'Сейчас', 'Now')}</span>` : !done && j.steidzami ? `<span class="u-badge warn">${tr('Steidzami', 'Срочно', 'Urgent')}</span>` : done ? '' : IC2.chev;
-    return `<button type="button" class="u-row" data-tid="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}"><span class="u-num${done ? ' done' : ''}">${done ? IC2.check : i + 1}</span><span class="u-t"><b>${esc(j.adrese)}</b><small>${esc(jobSub(j))}</small></span>${badge}</button>`; };
+    return `<button type="button" class="u-row" data-tid="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}"><span class="u-num${done ? ' done' : ''}">${done ? IC2.check : i + 1}</span><span class="u-t"><b><span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(jobSub(j))}</small></span>${badge}</button>`; };
   $('todayList').innerHTML = off + (js.length ? `<div class="u-card tl">${js.map(row).join('')}</div>
        ${cur || next ? `<div class="u-foot"><button type="button" class="u-btn${cur ? ' green' : ''}" id="tlMain" data-j="${esc((cur || next).id)}">${cur ? IC2.check : IC2.play}<span class="tl-main">${cur ? tr('Atzīmēt: ', 'Отметить: ', 'Mark: ') : tr('Sākt: ', 'Начать: ', 'Start: ')}${esc((cur || next).adrese)}</span></button></div>` : `<div class="u-note ok">${IC2.check}${tr('Visi objekti atzīmēti', 'Все объекты отмечены', 'All properties marked')}</div>`}`
     : emptyBox(tr('Darbu nav', 'Работ нет', 'No jobs'), tr('Jūsu vienībai šajā dienā darbi nav piešķirti.', 'На этот день вашей бригаде работ не назначено.', 'No jobs are assigned to your unit on this day.'), IC.plan)

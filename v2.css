@@ -86,7 +86,6 @@ html[data-sh] .empty{padding:28px 20px}
 .u-row.r2 .u-t small,.u-card.tl .u-t small{font:500 14px/1.35 var(--u-font);margin-top:2px}
 .u-row .u-t b,.u-row .u-t small{overflow:hidden;text-overflow:ellipsis}
 .u-row.r2 .u-t small{white-space:nowrap}
-.u-row.r2[style*="--mc"] .u-t b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mc);margin:0 8px 2px 0;vertical-align:middle}
 .u-row:focus-visible{outline:2px solid var(--u-brand);outline-offset:2px;border-radius:8px}
 .u-num svg{width:18px;height:18px}
 .u-btn svg,.u-btn .i{width:22px;height:22px}
@@ -167,7 +166,6 @@ html[data-sh] .bc-n{border-radius:8px}
 .crew2 .c2r small{display:block;margin-top:2px;font:500 13px/1.35 var(--u-font);color:var(--u-ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crew2 .c2r.mine b{color:var(--u-ink)}
 .crew2 .c2r:not(.mine) b{font-weight:700}
-.crew2 .c2r[style*="--mc"] b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mc);margin:0 8px 2px 0;vertical-align:middle}
 html[data-sh] .cj-me{flex:none;padding:2px 8px;border-radius:8px;background:var(--u-ok-bg);color:var(--u-ok);font:800 12px/16px var(--u-font)}
 html[data-sh] #crewList{display:flex;flex-direction:column;gap:14px}
 @media(min-width:900px){html[data-sh] #crewList{display:grid;grid-template-columns:1fr 1fr;align-items:start}html[data-sh] #crewList>.u-foot,html[data-sh] #crewList>.empty{grid-column:1/-1}}
@@ -283,3 +281,9 @@ html[data-sh] .time-lbl input{width:130px;min-height:52px}
 html[data-sh] .ptiles{gap:8px}
 html[data-sh] .ptile{border-radius:12px;border:1px solid var(--u-line);background:var(--u-surf);box-shadow:none}
 html[data-sh] .ptile.on{border-color:var(--u-dark);box-shadow:0 0 0 1px var(--u-dark)}
+
+/* Vadītāja punkts + adrese: punkts vienmēr 8×8 aplis, adrese vienmēr redzama (ellipsis); «Apvienots» kapsula (apv.js) tikai pie .adr */
+.u-row.r2 .u-t b,.crew2 .c2r b,.u-card .u-row .u-t b{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+.mdot{display:block;flex:0 0 8px;width:8px;height:8px;min-width:8px;max-width:8px;min-height:8px;max-height:8px;padding:0;margin:0 8px 0 0;border-radius:50%;font-style:normal}
+.u-t b .adr,.c2r b .adr{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adr[data-sh-apv]::before{margin-right:6px}
