@@ -700,6 +700,52 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
 </style>
 
 <!--SH-THEME--><link rel="stylesheet" href="https://vaitkevix.cloud/sh/ui/sh-ui.css?v=2"><link rel="stylesheet" href="v2.css?v=1c20460f"><script>/*SH tēma: kopīga ar portālu (sh_theme), mainās uzreiz*/(function(d){d.setAttribute("data-sh","aizv");function a(t){d.setAttribute("data-theme",t==="dark"?"dark":"light")}try{a(localStorage.getItem("sh_theme"))}catch(e){}addEventListener("storage",function(e){if(e.key==="sh_theme")a(e.newValue)});addEventListener("message",function(e){var m=e.data;if(e.origin===location.origin&&m&&m.sh==="theme")a(m.t)})})(document.documentElement)</script><!--/SH-THEME-->
+<style id="aizv-koncepts">
+/* Jaunais koncepts: režīma pārslēgs, lomu flīzes, darba veida saraksts, apjoms (stils kā Izvešanas «Ko jāizved?») */
+.ti{--s:40px;flex:none;display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:24%;background:var(--tbg);color:var(--tfg)}
+.ti svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.tc0{--tbg:#dff1ee;--tfg:#0f6b5c}.tc1{--tbg:#f6ead3;--tfg:#8a5a12}.tc2{--tbg:#e3eefb;--tfg:#1d5fa8}.tc3{--tbg:#ece6f8;--tfg:#5b3d99}.tc4{--tbg:#f9e3e6;--tfg:#9c2f45}.tc5{--tbg:#e5f1d8;--tfg:#3c6e1c}.tcX{--tbg:#e8edf3;--tfg:#475569}
+html[data-theme=dark] .tc0{--tbg:#17352f;--tfg:#7fd1c2}html[data-theme=dark] .tc1{--tbg:#3a2e17;--tfg:#e8b867}html[data-theme=dark] .tc2{--tbg:#172a40;--tfg:#8ebcf0}html[data-theme=dark] .tc3{--tbg:#2a2140;--tfg:#bba6ee}html[data-theme=dark] .tc4{--tbg:#40202a;--tfg:#f09db0}html[data-theme=dark] .tc5{--tbg:#243517;--tfg:#a9d57f}html[data-theme=dark] .tcX{--tbg:#26302c;--tfg:#b3bdc8}
+.task-top>.ti{margin-top:1px}
+.u-row.r2 .u-t small{white-space:normal;overflow:visible;text-overflow:clip}
+.modeseg{min-height:56px}.modeseg button{font:700 16px/1.2 var(--u-font);min-height:48px}
+.jrow[data-mode=cits] .fRolesF,.jrow[data-mode=cits] .vacwrap,.jrow[data-mode=cits] .fPeriod,.jrow[data-mode=aizv] .fWork,.jrow[data-mode=aizv] .fMeasure{display:none!important}
+.fOnceWrap,.mcnt[hidden],.fMDate[hidden],.tsel-l[hidden]{display:none!important}
+.fRolesF .label{display:block!important}
+.rt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:118px;padding:14px;border-radius:14px;border:2px solid var(--u-line);background:var(--u-surf);color:var(--u-ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background-color .15s}
+.rt b{font:500 17px/1.2 var(--u-font);color:inherit}.rt small{font:400 13px/1.25 var(--u-font);color:var(--u-ink-3);margin-top:-6px}
+.rt-ok{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#4f8a2b;color:#fff;transform:scale(0);transition:transform .15s}
+.rt-ok svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.rt[aria-checked=true]{border-color:#4f8a2b;background:#eaf3df}.rt[aria-checked=true] .rt-ok{transform:scale(1)}
+html[data-theme=dark] .rt[aria-checked=true]{border-color:#6fae45;background:#1f3016}html[data-theme=dark] .rt-ok{background:#6fae45;color:#0b120f}
+.rt:active{transform:scale(.98)}.rt:focus-visible,.tsel-b:focus-visible,.cbtn:focus-visible,.tsel-o:focus-visible{outline:2px solid var(--u-brand);outline-offset:2px}
+.tsel{position:relative}
+.tsel-b{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px 10px 10px;border-radius:14px;border:2px solid var(--u-line);background:var(--u-surf);color:var(--u-ink);font:inherit;text-align:left;cursor:pointer}
+.tsel-n{flex:1;min-width:0;font:500 17px/1.25 var(--u-font)}.tsel-n.ph{color:var(--u-ink-3)}
+.tsel-c{flex:none;width:22px;height:22px;fill:none;stroke:var(--u-ink-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.tsel-b[aria-expanded=true]{border-color:#4f8a2b}.tsel-b[aria-expanded=true] .tsel-c{transform:rotate(180deg)}
+.tsel-l{margin-top:8px;max-height:340px;overflow:auto;border-radius:14px;border:2px solid var(--u-line);background:var(--u-surf);padding:4px;-webkit-overflow-scrolling:touch}
+.tsel-o{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--u-ink);font:500 16px/1.25 var(--u-font);text-align:left;cursor:pointer}
+.tsel-o:active,.tsel-o:hover{background:var(--u-field)}
+.mseg{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px}
+.mseg button{min-height:52px;padding:6px 8px;border-radius:12px;border:2px solid var(--u-line);background:var(--u-surf);color:var(--u-ink);font:600 15px/1.2 var(--u-font);cursor:pointer}
+.mseg button[aria-checked=true]{border-color:#4f8a2b;background:#eaf3df;color:#2f5d17}
+html[data-theme=dark] .mseg button[aria-checked=true]{border-color:#6fae45;background:#1f3016;color:#bfe39d}
+.mcnt{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:12px}
+.cbtn{width:48px;height:48px;border-radius:50%;border:2px solid var(--u-line);background:var(--u-surf);color:var(--u-ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.cbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.cbtn:active{transform:scale(.94)}
+.cval{min-width:64px;text-align:center;font:800 34px/1 var(--u-font);color:var(--u-ink)}
+.fMDate{margin-top:12px}
+.gsum{margin-top:12px;padding:12px 14px;border-radius:12px;background:#eaf3df;color:#2f5d17;font:700 16px/1.3 var(--u-font)}
+.gsum:empty{display:none}
+html[data-theme=dark] .gsum{background:#1f3016;color:#bfe39d}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pgrid label{display:flex;flex-direction:column;gap:6px;min-width:0}.pgrid label>span{font:700 14px/1.2 var(--u-font);color:var(--u-ink-2)}
+.pgrid .input{width:100%;min-width:0;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.rt,.rt-ok,.tsel-c{transition:none}}
+</style>
 </head>
 <body>
 <div class="app no-tabs" id="app">
@@ -782,6 +828,7 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
       <form class="card panel" id="jobForm" novalidate>
         <button type="button" class="ai-btn" id="aiFormBtn"><span class="ai-spark"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2L12 3.5Z"/><path d="M19 3v3M17.5 4.5h3M5 17v3M3.5 18.5h3"/></svg></span><span><b data-t="aiB">Pieteikt ar mākslīgo intelektu jeb AI</b><small data-t="aiS">Ielīmējiet vai nodiktējiet ziņu — forma aizpildīsies pati</small></span></button>
         <div class="ai-note ok" id="aiFormNote" hidden></div>
+        <div class="u-seg modeseg" id="modeSeg" role="group" aria-label="Pieteikuma veids"><button type="button" data-mode="cits" aria-pressed="false">Cits darbs</button><button type="button" data-mode="aizv" aria-pressed="true">Aizvietot personālu</button></div>
         <div id="jRows"></div>
         <details class="fmore" id="formMore"><summary id="formMoreS">Vairāk</summary>
         <div class="field" id="mgrField" hidden>
@@ -1172,6 +1219,7 @@ const st4Badge = (j) => { const [c, t] = st4(j); return `<span class="u-badge ${
 /** Rindas apakšteksts: darbs · prombūtne · termiņš · izpildes laiks · (vadītājs) */
 function jobSub(j, me) {
   const p = [capT(j.tips)];
+  if (j.apjoms) p.push(apjText(j.apjoms));
   if (j.prombutne) p.push(trPromb(j.prombutne).toLowerCase() + (j.lidz ? tr(' līdz ', ' до ', ' until ') + shortDate(j.lidz) : ''));
   else if (j.lidz) p.push(tr('līdz ', 'до ', 'until ') + shortDate(j.lidz));
   if (j.statuss === 'izpildīts' && j.izpildits) p.push(tr('izpildīts ', 'выполнено ', 'done ') + j.izpildits.slice(11, 16));
@@ -1244,9 +1292,9 @@ function card(j, o = {}) {
   if (o.tools) tools.push(`<button class="chip-link soft" data-act="repeat"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg> ${tr('Atkārtot', 'Повторить', 'Repeat')}</button>${obj ? `<button class="chip-link soft" data-act="hist"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7.5V12l3 2"/></svg> ${tr('Vēsture', 'История', 'History')}</button>` : ''}`);
   if (o.onlyTools) return tools.length ? `<div class="task bare" data-id="${esc(j.id)}"><div class="links">${tools.join('')}</div></div>` : '';
   return `<article class="card task${cls}" data-id="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}">
-    <div class="task-top"><div>
+    <div class="task-top">${tileHtml(j.tips, 40)}<div>
       <h3 class="addr">${esc(j.adrese)}</h3>
-      <div class="sub">${esc(typeText(j))}${o.hideMgr ? '' : ` · <b>${esc(j.vaditajs)}</b>`}</div>
+      <div class="sub">${esc(groupOfType(j.tips) === 'Aizvietošana' ? typeText(j) : capT(j.tips) + (j.apjoms ? ' · ' + apjText(j.apjoms) : ''))}${o.hideMgr ? '' : ` · <b>${esc(j.vaditajs)}</b>`}</div>
     </div>${o.noPill || (o.donePill && j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt') ? '' : o.assign && j.brigade && !j.statuss && j.parbaude !== 'atgriezts' ? `<span class="pill u-badge info">${esc(brigs(j).join(', '))}</span>` : statusPill(j)}</div>
     ${chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}
     ${j.apraksts ? `<div class="note">${esc(j.apraksts)}</div>` : ''}
@@ -1452,7 +1500,7 @@ function rowV2(j, o = {}) {
   const mc = jobColor(j), p = [jobSub(j)];
   if (o.brig && j.brigade) p.push(brigs(j).join(', '));
   if (o.mgr && j.vaditajs) p.push(j.vaditajs);
-  return `<button type="button" class="u-row r2" data-pj="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}"><span class="u-t"><b>${mdot(mc)}<span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(p.join(' · '))}</small></span>${o.badge ? o.badge(j) : rowBadge(j)}</button>`;
+  return `<button type="button" class="u-row r2" data-pj="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}">${tileHtml(j.tips, 40)}<span class="u-t"><b>${mdot(mc)}<span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(p.join(' · '))}</small></span>${o.badge ? o.badge(j) : rowBadge(j)}</button>`;
 }
 $('planMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (b) { S.planMode = b.dataset.m; ls.set('darbi_planmode3', S.planMode); renderPlan(); } });
 
@@ -1466,11 +1514,12 @@ function bDot(j) {
 /** Dēļa rinda (kā Sniega maršruta adrese): punkts · adrese · darbs · birka. Turiet un velciet; pieskaroties — piešķiršana. */
 function bJob(j, from) {
   const mc = jobColor(j), sub = [capT(j.tips)];
+  if (j.apjoms) sub.push(apjText(j.apjoms));
   if (j.prombutne) sub.push(trPromb(j.prombutne).toLowerCase());
   if (j.laiks && j.statuss !== 'izpildīts') sub.push(tr('līdz ', 'до ', 'by ') + j.laiks);
   if (!from && j.vaditajs) sub.push(j.vaditajs);
   const badge = from ? st4Badge(j) : j.steidzami ? `<span class="u-badge warn">${tr('Steidzami', 'Срочно', 'Urgent')}</span>` : '';
-  return `<div class="bj${j.steidzami && j.statuss !== 'izpildīts' ? ' urg' : ''}" data-bid="${esc(j.id)}" data-from="${esc(from)}" role="button" tabindex="0">${mdot(mc)}<span class="bt"><b><span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(sub.join(' · '))}</small></span>${badge}</div>`;
+  return `<div class="bj${j.steidzami && j.statuss !== 'izpildīts' ? ' urg' : ''}" data-bid="${esc(j.id)}" data-from="${esc(from)}" role="button" tabindex="0">${mdot(mc)}${tileHtml(j.tips, 32)}<span class="bt"><b><span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(sub.join(' · '))}</small></span>${badge}</div>`;
 }
 function crewOf(b) { return S.crews[b]?.length ? S.crews[b].join(', ') : ''; }
 function renderBoard() {
@@ -1940,25 +1989,123 @@ const NOTE_RU = { 'Atslēgas pie dežuranta': 'Ключи у дежурного'
 const NOTE_EN = { 'Atslēgas pie dežuranta': 'Keys at the concierge', 'Ieeja no pagalma': 'Entrance from the yard', 'Zvanīt pirms': 'Call first' };
 /* Figma 11.2: Objekts · darba veids (segmenti) · Cik ilgi? · Steidzami (slēdzis) · Piezīme · «Vairāk» (laiks, bildes, ātrās frāzes).
    Slēptie lauki (.fType, .fWeekAll, .fOnce, .fLidz, .fUrg) paliek kā datu avots — serverim sūtītais formāts nemainās. */
-const TY_SEG = [['Sētnieks', ['Sētnieks', 'Дворник', 'Caretaker']], ['Uzkopēja', ['Uzkopēja', 'Уборщица', 'Cleaner']], ['Abi', ['Abi', 'Оба', 'Both']], ['', ['Papild.', 'Доп.', 'Extra']]];
-const tySegOf = (t) => !t ? null : TY_SEG.some(x => x[0] === t) ? t : groupOfType(t) === 'Papilddarbs' ? '' : t;
-function tySegHtml(t) { const cur = tySegOf(t);
-  return `<div class="u-seg fTySeg">${TY_SEG.map(([v, l]) => `<button type="button" data-ty="${esc(v)}" aria-pressed="${cur === v}">${tr(l[0], l[1], l[2])}</button>`).join('')}</div>`; }
+/* Ikonas (viewBox 24, līniju stils) uz pasteļflīzītes; krāsa pa kārtai no 6 pasteļiem */
+const IP = {
+  stairs: '<path d="M3.5 20.5h4v-4h4v-4h4v-4h5"/><path d="M3.5 20.5h17"/>',
+  tree: '<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21"/><path d="M12 12l-2.5-2"/><path d="M8 21h8"/>',
+  dots: '<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>',
+  win: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M12 3.5v17M4 12h16"/>',
+  house: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+  bin: '<path d="M5 7h14"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/>',
+  drop: '<path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5Z"/>',
+  snow: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>',
+  lift: '<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="m9 10 3-3 3 3M9 14l3 3 3-3"/>',
+  park: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16.5V8h3a2.6 2.6 0 0 1 0 5.2h-3"/>',
+  pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+  smile: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2a4 4 0 0 0 7 0"/><path d="M9 9.6h.01M15 9.6h.01"/>',
+  pile: '<path d="M3.5 19c2.5-7 5-8 8.5-8s6 1 8.5 8h-17Z"/><path d="M12 7V4"/>',
+  bucket: '<path d="M5 8h14l-1.5 12h-11L5 8Z"/><path d="M8 8a4 4 0 0 1 8 0"/>'
+};
+const vec = (h) => h.replace(/<(path|circle|rect)/g, '<$1 vector-effect="non-scaling-stroke"');
+const IP_BOTH = `<g transform="translate(-2.5 5) scale(.58)">${vec(IP.stairs)}</g><g transform="translate(10.5 5) scale(.58)">${vec(IP.tree)}</g>`;
+function typeMeta(n) {
+  const s = String(n || '').toLowerCase(), i = jobTypes().findIndex(t => t.name === n);
+  const ci = 'tc' + (i < 0 ? 5 : i % 6);
+  if (n === 'Uzkopēja') return { ic: IP.stairs, c: 'tc0' };
+  if (n === 'Sētnieks') return { ic: IP.tree, c: 'tc1' };
+  if (n === 'Abi') return { ic: IP_BOTH, c: 'tc2' };
+  const R = [[/logu|logi/, 'win'], [/kāpņu|kapnu/, 'stairs'], [/lift/, 'lift'], [/stāvviet|stavviet/, 'park'], [/pagrab|bēniņ|beniņ|benin/, 'house'], [/atkrit|tvert/, 'bin'], [/dezinf/, 'drop'], [/sniega|sniegs/, 'snow'],
+    [/lapu|teritor|zāl|zal|dārz|darz|koku/, 'tree'], [/grafiti|sludinājum/, 'pen'], [/rotaļ|rotal/, 'smile'], [/kaisī|smilts|sāls/, 'pile'], [/uzkop|sakop|tīrīš|mazgā|ģenerāl|notek/, 'bucket']];
+  const m = R.find(r => r[0].test(s));
+  if (m) return { ic: IP[m[1]], c: ci };
+  return { ic: IP.dots, c: 'tcX' };
+}
+const tileHtml = (n, px) => { const m = typeMeta(n); return `<span class="ti ${m.c}" style="--s:${px}px"><svg viewBox="0 0 24 24" aria-hidden="true">${m.ic}</svg></span>`; };
+const ROLES = [['Uzkopēja', 'Uzkopējs', 'iekštelpas', 'tc0'], ['Sētnieks', 'Sētnieks', 'teritorija', 'tc1'], ['Abi', 'Abi', 'iekštelpas un teritorija', 'tc2'], ['', 'Citi darbi', 'atsevišķi darbi', 'tcX']];
+const roleIcon = (v) => v === 'Uzkopēja' ? IP.stairs : v === 'Sētnieks' ? IP.tree : v === 'Abi' ? IP_BOTH : IP.dots;
+const OKSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+function rolesHtml(t) {
+  return `<div class="rt-grid fRoles" role="radiogroup" aria-label="Kas jāaizvieto">${ROLES.map(([v, n, d, c]) => `<button type="button" class="rt" role="radio" data-rt="${esc(v)}" aria-checked="${!!v && t === v}"><span class="ti ${c}" style="--s:48px"><svg viewBox="0 0 24 24" aria-hidden="true">${roleIcon(v)}</svg></span><b>${n}</b><small>${d}</small><i class="rt-ok">${OKSVG}</i></button>`).join('')}</div>`;
+}
+/* Cita darba apjoms: «reizes:5» / «dienas:5» / «datums:2026-12-15» */
+const LVMON = ['janvārī', 'februārī', 'martā', 'aprīlī', 'maijā', 'jūnijā', 'jūlijā', 'augustā', 'septembrī', 'oktobrī', 'novembrī', 'decembrī'];
+const lvN = (n, one, many) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? one : many);
+function parseApj(v) { const m = /^(reizes|dienas):(\d+)$/.exec(String(v || '')); if (m) return { k: m[1], n: Math.max(1, +m[2]), d: '' }; const d = /^datums:(\d{4}-\d\d-\d\d)$/.exec(String(v || '')); return d ? { k: 'datums', n: 1, d: d[1] } : { k: '', n: 1, d: '' }; }
+function apjText(v) { const a = parseApj(v); if (a.k === 'reizes') return lvN(a.n, 'reize', 'reizes'); if (a.k === 'dienas') return lvN(a.n, 'diena', 'dienas'); if (a.k === 'datums') { const x = a.d.split('-'); return +x[2] + '. ' + LVMON[+x[1] - 1]; } return ''; }
+const sd = (iso) => { const x = iso.split('-'); return +x[2] + '.' + +x[1] + '.'; };
+function periodText(a, b, prom) {
+  if (!a) return '';
+  if (!b) return STAND_PROMB.includes(prom) ? 'Aizvieto no ' + sd(a) + ' · līdz atslēgšanai' : '';
+  if (b < a) return '';
+  const n = Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5) + 1;
+  if (n === 1) return 'Aizvieto ' + sd(a) + ' · 1 diena';
+  const x = a.split('-'), y = b.split('-');
+  return 'Aizvieto ' + (x[1] === y[1] && x[0] === y[0] ? +x[2] + '.–' + sd(b) : sd(a) + '–' + sd(b)) + ' · ' + lvN(n, 'diena', 'dienas');
+}
+/* Darba veida izkrītošais saraksts ar ikonām (cits darbs) */
+const citsTypes = () => jobTypes().filter(t => t.group !== 'Aizvietošana');
+function tselHtml(val) {
+  return `<div class="tsel"><button type="button" class="tsel-b" aria-haspopup="listbox" aria-expanded="false"></button><div class="tsel-l" role="listbox" hidden>${citsTypes().map(t => `<button type="button" class="tsel-o" role="option" data-tv="${esc(t.name)}">${tileHtml(t.name, 40)}<span>${esc(capT(t.name))}</span></button>`).join('')}</div></div>`;
+}
+function drawTsel(row) {
+  const b = row.querySelector('.tsel-b'); if (!b) return;
+  const v = row.querySelector('.fType').value, ok = v && groupOfType(v) !== 'Aizvietošana';
+  b.innerHTML = (ok ? tileHtml(v, 40) : '<span class="ti tcX" style="--s:40px"><svg viewBox="0 0 24 24" aria-hidden="true">' + IP.dots + '</svg></span>') + `<span class="tsel-n${ok ? '' : ' ph'}">${ok ? esc(capT(v)) : 'Izvēlieties darbu'}</span><svg class="tsel-c" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+}
+const SVG_MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>', SVG_PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>';
+function measureHtml() {
+  return `<div class="field fMeasure"><span class="label">Kā mēra darbu</span>
+    <div class="mseg" role="radiogroup" aria-label="Kā mēra darbu">${[['reizes', 'Reizes'], ['dienas', 'Dienas'], ['datums', 'Konkrēts datums']].map(([k, l]) => `<button type="button" role="radio" data-mk="${k}" aria-checked="false">${l}</button>`).join('')}</div>
+    <div class="mcnt"><button type="button" class="cbtn" data-cn="-1" aria-label="Mazāk">${SVG_MINUS}</button><output class="cval" aria-live="polite">1</output><button type="button" class="cbtn" data-cn="1" aria-label="Vairāk">${SVG_PLUS}</button></div>
+    <input type="date" class="input fMDate" aria-label="Datums">
+    <div class="gsum gM" aria-live="polite"></div></div>`;
+}
+function drawMeasure(row) {
+  const k = row.dataset.ak || '';
+  row.querySelectorAll('.mseg [data-mk]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mk === k)));
+  const cnt = row.querySelector('.mcnt'), dt = row.querySelector('.fMDate'); if (!cnt) return;
+  cnt.hidden = !(k === 'reizes' || k === 'dienas'); dt.hidden = k !== 'datums';
+  row.querySelector('.cval').textContent = row.dataset.an || '1'; if (k === 'datums') dt.value = row.dataset.ad || '';
+  row.querySelector('.gM').textContent = k === 'datums' ? (row.dataset.ad ? apjText('datums:' + row.dataset.ad) : '') : k ? apjText(k + ':' + (row.dataset.an || 1)) : '';
+}
+const rowApj = (r) => { if (r.dataset.mode !== 'cits') return ''; const k = r.dataset.ak; return k === 'datums' ? (r.dataset.ad ? 'datums:' + r.dataset.ad : '') : k ? k + ':' + (+r.dataset.an || 1) : ''; };
+/** Rindas režīms: cits darbs / aizvietošana — rāda attiecīgos laukus, sinhronizē lomu flīzes, saraksta pogu, apjomu */
+function syncRow(row) {
+  const t = row.querySelector('.fType').value;
+  row.querySelectorAll('.fRoles [data-rt]').forEach(b => b.setAttribute('aria-checked', String(!!b.dataset.rt && b.dataset.rt === t)));
+  drawTsel(row); drawMeasure(row);
+}
+function setRowMode(row, mode) {
+  if (row.dataset.mode === mode) return;
+  row.dataset.mode = mode;
+  const sel = row.querySelector('.fType'), g = sel.value ? groupOfType(sel.value) : '';
+  if (sel.value && (g === 'Aizvietošana') !== (mode === 'aizv')) sel.value = '';
+  const w = row.querySelector('.vacwrap'); if (w && mode === 'cits') { w.dataset.prom = ''; w.querySelectorAll('.ptile').forEach(x => x.classList.remove('on')); }
+  if (mode === 'cits' && !row.dataset.ak && !row.closest('#eRow')) { row.dataset.ak = 'reizes'; row.dataset.an = '1'; }
+  updateVac(row);
+}
+let formMode = 'aizv';
+function drawModeSeg() { document.querySelectorAll('#modeSeg [data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === formMode))); }
+function setFormMode(m) { formMode = m; drawModeSeg(); document.querySelectorAll('#jRows .jrow').forEach(r => setRowMode(r, m)); }
 function rowHtml(j = {}, single) {
   const dur = j.lidz ? 'lidz' : STAND_PROMB.includes(j.prombutne) && !single ? 'stand' : 'today';
-  return `<div class="jrow" data-dur="${dur}">
+  const mode = j.tips ? (groupOfType(j.tips) === 'Aizvietošana' ? 'aizv' : 'cits') : formMode, ap = parseApj(j.apjoms), ak = ap.k || (j.id ? '' : 'reizes');
+  return `<div class="jrow" data-dur="${dur}" data-mode="${mode}" data-ak="${ak}" data-an="${ap.n}" data-ad="${esc(ap.d)}">
     ${single ? '' : `<div class="jrow-h"><b><i class="jnum"></i><span>${tr('Objekts', 'Объект', 'Property')}</span></b><button type="button" class="jdel">${tr('Noņemt', 'Убрать', 'Remove')}</button></div>`}
     <div class="field"><span class="label">${tr('Objekts / adrese', 'Объект / адрес', 'Property / address')}</span>${comboHtml(j.adrese)}</div>
-    <div class="field ftype"><span class="label">${tr('Darbs', 'Работа', 'Job')}</span>${tySegHtml(j.tips)}<div class="fTypeWrap">${typeSelect(j.tips)}</div></div>
+    <div class="field ftype fRolesF"><span class="label">Ko aizvieto?</span>${rolesHtml(j.tips)}<div class="fTypeWrap" hidden>${typeSelect(j.tips)}</div></div>
+    <div class="field fWork"><span class="label">Darba veids</span>${tselHtml(j.tips)}</div>
+    ${measureHtml()}
     <div class="field vacwrap" hidden data-prom="${esc(j.prombutne || '')}">
       <span class="label">${tr('Kāpēc jāaizvieto?', 'Почему нужна замена?', 'Why is a substitute needed?')}</span>
       <div class="ptiles">${PROMB.map(([v, ic, sub, col]) => `<button type="button" class="ptile ${j.prombutne === v ? 'on' : ''}" data-prom="${v}"><span class="pi ${col}">${ic.replace('width="1em"', 'width="22"').replace('height="1em"', 'height="22"')}</span><b>${esc(trPromb(v))}</b><small>${tr(sub[0], sub[1], sub[2])}</small></button>`).join('')}</div></div>
-    ${single ? '' : `<div class="field fDurF"><span class="label">${tr('Cik ilgi?', 'Как долго?', 'How long?')}</span><div class="u-chips fDur"></div>
+    ${single ? '' : `<div class="field fDurF fPeriod"><span class="label">Periods, kuru aizvieto</span><div class="u-chips fDur" hidden></div>
       <div class="vacbox" hidden>
-        <span class="label">${tr('Aizvietot līdz (ieskaitot)', 'Замещать по (включительно)', 'Substitute until (inclusive)')} <span class="opt lidz-opt">${OPT()}</span></span>
-        <input type="date" class="input fLidz" value="${esc(j.lidz || '')}">
+        <div class="pgrid"><label><span>No</span><input type="date" class="input fFrom" value="${esc(formDate)}"></label>
+        <label><span>Līdz <span class="opt lidz-opt">${OPT()}</span></span><input type="date" class="input fLidz" value="${esc(j.lidz || '')}"></label></div>
         <label class="chk"><input type="checkbox" class="fWeek"> ${tr('Arī sestdienās un svētdienās', 'И в субботу, и в воскресенье', 'Also on Saturdays and Sundays')}</label>
-        <label class="chk fOnceWrap" hidden><input type="checkbox" class="fOnce"${dur === 'today' && j.prombutne ? ' checked' : ''}> ${tr('Tikai šai vienai dienai', 'Только на этот один день', 'Only for this one day')}</label>
+        <label class="chk fOnceWrap" hidden><input type="checkbox" class="fOnce"></label>
+        <div class="gsum gA" aria-live="polite"></div>
       </div>
       <div class="vacinfo"></div>
       <div hidden><label class="switch-row"><small class="weekinfo"></small><input type="checkbox" class="fWeekAll"></label></div></div>`}
@@ -1977,16 +2124,12 @@ function rowHtml(j = {}, single) {
     </details>
   </div>`;
 }
-/** «Cik ilgi?» čipi → slēptie lauki (fWeekAll / fOnce / fLidz) */
+/** Periods (no–līdz) nosaka sēriju: ar «līdz» — periods, DNL/Vakance bez «līdz» — līdz atslēgšanai (čipu vairs nav) */
 function drawDur(row) {
-  const box = row.querySelector('.fDur'); if (!box) return;
-  const t = row.querySelector('.fType').value, isRepl = !!t && groupOfType(t) === 'Aizvietošana', prom = (row.querySelector('.vacwrap') || {}).dataset?.prom || '';
-  const rel = formDate === today() ? tr('Tikai šodien', 'Только сегодня', 'Today only') : formDate === addDays(today(), 1) ? tr('Tikai rīt', 'Только завтра', 'Tomorrow only') : tr('Tikai ', 'Только ', 'Only ') + shortDate(formDate);
-  const opts = [['today', rel], ['week', tr('Visu nedēļu', 'Всю неделю', 'All week')]];
-  if (isRepl && prom) opts.push(['lidz', tr('Līdz datumam', 'До даты', 'Until a date')]);
-  if (isRepl && STAND_PROMB.includes(prom)) opts.push(['stand', tr('Līdz atslēgšanai', 'До отмены', 'Until stopped')]);
-  if (!opts.some(o => o[0] === row.dataset.dur)) { row.dataset.dur = 'today'; applyDur(row, true); }
-  box.innerHTML = opts.map(([k, l]) => `<button type="button" class="u-chip" data-dur="${k}" aria-pressed="${row.dataset.dur === k}">${l}</button>`).join('');
+  const lf = row.querySelector('.fLidz'); if (!lf) return;
+  const prom = (row.querySelector('.vacwrap') || {}).dataset?.prom || '';
+  row.dataset.dur = lf.value ? 'lidz' : STAND_PROMB.includes(prom) ? 'stand' : 'today';
+  const wk = row.querySelector('.fWeekAll'), once = row.querySelector('.fOnce'); if (wk) wk.checked = false; if (once) once.checked = false;
 }
 function applyDur(row, quiet) {
   const d = row.dataset.dur, wk = row.querySelector('.fWeekAll'), once = row.querySelector('.fOnce'), lf = row.querySelector('.fLidz');
@@ -2015,10 +2158,12 @@ function updateVac(row) {
   }
   const wrap = row.querySelector('.vacwrap'); if (!wrap) return;
   const t = row.querySelector('.fType').value, isRepl = !!t && groupOfType(t) === 'Aizvietošana';
-  wrap.hidden = !isRepl; syncTySeg(row);
+  wrap.hidden = !isRepl; syncRow(row);
   const box = row.querySelector('.vacbox'); if (!box) return;
   const on = isRepl && !!wrap.dataset.prom;
-  box.hidden = !on;
+  box.hidden = !isRepl;
+  { const pf = row.querySelector('.fPeriod'); if (pf) pf.hidden = !isRepl; }
+  const ff = row.querySelector('.fFrom'); if (ff && ff.value !== formDate) ff.value = formDate;
   const must = wrap.dataset.prom === 'Atvaļinājums';
   const opt = box.querySelector('.lidz-opt');
   const stand = STAND_PROMB.includes(wrap.dataset.prom);
@@ -2037,13 +2182,9 @@ function updateVac(row) {
   else { const n = seriesDates(formDate, lidz, row.querySelector('.fWeek').checked).length; info.classList.remove('bad');
     info.textContent = tr(`Tiks izveidoti ${n} darbi`, `Будет создано: ${PLN(n, [], ['работа', 'работы', 'работ'], [])}`, `${n} jobs will be created`) + `: ${shortDate(formDate)}–${shortDate(lidz)}${n === 62 ? tr(' (maks.)', ' (макс.)', ' (max)') : ''}`; }
   if (wk && wk.checked) info.textContent = row.querySelector('.weekinfo').textContent;
-  syncTySeg(row); drawDur(row);
+  drawDur(row);
+  { const g = row.querySelector('.gA'), lv = row.querySelector('.fLidz').value; if (g) g.textContent = isRepl ? periodText(formDate, lv, wrap.dataset.prom) : ''; }
   updateSubmit();
-}
-function syncTySeg(row) {
-  const t = row.querySelector('.fType').value, cur = tySegOf(t);
-  row.querySelectorAll('.fTySeg [data-ty]').forEach(b => b.setAttribute('aria-pressed', String(cur === b.dataset.ty)));
-  row.querySelector('.fTypeWrap').hidden = !(cur === '' || (cur && !TY_SEG.some(x => x[0] === cur)));   // papilddarbam — izvēlas konkrēto darbu
 }
 /* «Grupa: X» → pa darbam katrā grupas mājā; visiem viena atzīme «X · id», lai redz progresu kopā */
 function expandGroups(items) {
@@ -2066,7 +2207,7 @@ function collectRows() {
       : groupOfType(r.querySelector('.fType').value) === 'Aizvietošana' && r.querySelector('.vacwrap')?.dataset.prom ? (r.querySelector('.fLidz')?.value || '') : '',
     brivdienas: r.querySelector('.fWeekAll')?.checked ? false : !!r.querySelector('.fWeek')?.checked,
     vienaDiena: !!r.querySelector('.fOnce')?.checked || (r.querySelector('.fLidz')?.value || '') === formDate,
-    steidzami: !!r.querySelector('.fUrg')?.classList.contains('on'), laiks: r.querySelector('.fTime')?.value || '',
+    steidzami: !!r.querySelector('.fUrg')?.classList.contains('on'), laiks: r.querySelector('.fTime')?.value || '', apjoms: rowApj(r),
     photos: r._photos || []
   }));
 }
@@ -2102,10 +2243,11 @@ function initForm(prefill) {
   if (!formReady || prefill) {
     formDate = prefill?.datums || formDate || addDays(today(), 1);
     const rows = prefill?.rows?.length ? prefill.rows : [{}];
+    { const t0 = (rows.find(r => r.tips) || {}).tips; if (t0) formMode = groupOfType(t0) === 'Aizvietošana' ? 'aizv' : 'cits'; }
     $('jRows').innerHTML = rows.map(r => rowHtml(r)).join('');
     formReady = true;
   }
-  drawFormDays(); numberRows();
+  drawModeSeg(); drawFormDays(); numberRows();
   document.querySelectorAll('#jRows .jrow').forEach(updateVac);
   mgrHints();
 }
@@ -2135,17 +2277,37 @@ $('jRows').addEventListener('change', async (e) => {
   updateVac(row);
 });
 $('jRows').addEventListener('input', (e) => { if (e.target.classList.contains('fAddr')) { updateSubmit(); mgrHints(); } });
-/* Darba veida segmenti un «Steidzami» slēdzis — gan formā, gan labošanas logā */
+/* Lomu flīzes, darba veida saraksts, apjoma izvēle, režīma pārslēgs */
 document.addEventListener('click', (e) => {
-  const ty = e.target.closest('.fTySeg [data-ty]'); if (!ty) return;
-  const row = ty.closest('.jrow'), sel = row.querySelector('.fType');
-  if (ty.dataset.ty) sel.value = ty.dataset.ty;
-  else { const ex = jobTypes().filter(x => x.group === 'Papilddarbs').map(x => x.name); sel.value = ex.includes(sel.value) ? sel.value : (ex.includes('Papilddarbs') ? 'Papilddarbs' : ex[0] || ''); }
-  sel.dispatchEvent(new Event('change', { bubbles: true })); syncTySeg(row);
+  const rt = e.target.closest('.rt[data-rt]');
+  if (rt) { const row = rt.closest('.jrow'), sel = row.querySelector('.fType');
+    if (!rt.dataset.rt) { if (row.closest('#eRow')) setRowMode(row, 'cits'); else setFormMode('cits'); return; }
+    sel.value = rt.dataset.rt; sel.dispatchEvent(new Event('change', { bubbles: true })); return; }
+  const mb = e.target.closest('#modeSeg [data-mode]'); if (mb) { setFormMode(mb.dataset.mode); return; }
+  const tb = e.target.closest('.tsel-b');
+  if (tb) { const l = tb.nextElementSibling, open = l.hidden; document.querySelectorAll('.tsel-l').forEach(x => { x.hidden = true; x.previousElementSibling.setAttribute('aria-expanded', 'false'); }); l.hidden = !open; tb.setAttribute('aria-expanded', String(open));
+    if (open) setTimeout(() => l.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30); return; }
+  const to = e.target.closest('.tsel-o');
+  if (to) { const row = to.closest('.jrow'), sel = row.querySelector('.fType'); sel.value = to.dataset.tv; to.parentElement.hidden = true; to.parentElement.previousElementSibling.setAttribute('aria-expanded', 'false'); sel.dispatchEvent(new Event('change', { bubbles: true })); return; }
+  if (!e.target.closest('.tsel')) document.querySelectorAll('.tsel-l').forEach(x => { x.hidden = true; x.previousElementSibling.setAttribute('aria-expanded', 'false'); });
+  const mk = e.target.closest('.mseg [data-mk]');
+  if (mk) { const row = mk.closest('.jrow'); row.dataset.ak = mk.dataset.mk; if (!row.dataset.an) row.dataset.an = '1'; if (mk.dataset.mk === 'datums' && !row.dataset.ad) row.dataset.ad = formDate; applyMDate(row); drawMeasure(row); return; }
+  const cb = e.target.closest('.cbtn[data-cn]');
+  if (cb) { const row = cb.closest('.jrow'); row.dataset.an = String(Math.min(99, Math.max(1, (+row.dataset.an || 1) + +cb.dataset.cn))); drawMeasure(row); }
 });
+/** «Konkrēts datums» = arī darba diena: formā maina pieteikuma datumu, labošanā — datuma lauku */
+function applyMDate(row) {
+  if (row.dataset.ak !== 'datums' || !row.dataset.ad) return;
+  if (row.closest('#eRow')) { const e = $('eDate'); if (e) e.value = row.dataset.ad; return; }
+  if (formDate !== row.dataset.ad) { formDate = row.dataset.ad; drawFormDays(); }
+}
+document.addEventListener('change', (e) => {
+  if (e.target.classList.contains('fMDate')) { const row = e.target.closest('.jrow'); row.dataset.ad = e.target.value; applyMDate(row); drawMeasure(row); }
+  if (e.target.classList.contains('fFrom') && e.target.value) { formDate = e.target.value; drawFormDays(); }
+}, true);   // uztveršanas fāze: pirms updateVac pārraksta laukus
 document.addEventListener('change', (e) => {
   if (e.target.classList.contains('fUrgSw')) { const u = e.target.closest('.jrow').querySelector('.fUrg'); u.classList.toggle('on', e.target.checked); u.classList.toggle('plus', !e.target.checked); }
-  if (e.target.classList.contains('fType')) syncTySeg(e.target.closest('.jrow'));
+  if (e.target.classList.contains('fType')) syncRow(e.target.closest('.jrow'));
 });
 document.addEventListener('click', (e) => {
   const u = e.target.closest('[data-urg]'); if (!u) return;
@@ -2182,14 +2344,17 @@ $('jobForm').onsubmit = async (e) => {
     return toast(tr(`${noP + 1}. adresei norādiet, kāpēc jāaizvieto: atvaļinājums, DNL vai vakance`, `Для адреса ${noP + 1} укажите причину замены: отпуск, больничный или вакансия`, `For address ${noP + 1} say why a substitute is needed: leave, sick leave or vacancy`), 'err'); }
   const noL = items.findIndex(x => x.prombutne === 'Atvaļinājums' && !x.lidz && !x.vienaDiena);
   if (noL !== -1) { const f = document.querySelectorAll('#jRows .jrow')[noL]?.querySelector('.fLidz'); f?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => f?.focus(), 300);
-    return toast(tr(`${noL + 1}. adresei norādiet, līdz kuram datumam ilgst atvaļinājums, vai atzīmējiet «Tikai šai vienai dienai»`, `Для адреса ${noL + 1} укажите, до какой даты отпуск, или отметьте «Только на этот один день»`, `For address ${noL + 1} enter when the leave ends, or tick “Only for this one day”`), 'err'); }
+    return toast(tr(`${noL + 1}. adresei norādiet, līdz kuram datumam ilgst atvaļinājums (vienai dienai — tas pats datums)`, `Для адреса ${noL + 1} укажите, до какой даты отпуск`, `For address ${noL + 1} enter when the leave ends`), 'err'); }
+  { const nm = rowsEl.findIndex(r => r.dataset.mode === 'cits' && r.dataset.ak === 'datums' && !r.dataset.ad);
+    if (nm !== -1) { rowsEl[nm].querySelector('.fMDate')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(`${nm + 1}. darbam norādiet datumu`, 'err'); } }
   const badV = items.findIndex(x => x.lidz && x.lidz < formDate);
   if (badV !== -1) return toast(tr(`${badV + 1}. adresei „līdz” datums nevar būt pirms sākuma datuma`, `Для адреса ${badV + 1} дата «по» не может быть раньше даты начала`, `For address ${badV + 1} the “until” date cannot be before the start date`), 'err');
   const total = items.reduce((n, x) => n + seriesDates(formDate, x.lidz, x.brivdienas).length, 0);
   const b = $('submitBtn'); b.disabled = true;
   b.innerHTML = '<span class="spinner"></span>' + (items.some(x => x.photos.length) ? tr('Augšupielādē bildes…', 'Загрузка фото…', 'Uploading photos…') : tr('Sūta…', 'Отправка…', 'Sending…'));
   try {
-    const r = await api('saveJobs', { date: formDate, vaditajs: formMgr, jobs: items });
+    const byD = {}; items.forEach(x => { const d = /^datums:(\d{4}-\d\d-\d\d)$/.exec(x.apjoms || ''); (byD[d ? d[1] : formDate] = byD[d ? d[1] : formDate] || []).push(x); });
+    let r = {}; for (const d of Object.keys(byD)) r = await api('saveJobs', { date: d, vaditajs: formMgr, jobs: byD[d] });
     if (r.objects) S.meta.objects = r.objects;
     toast(total > 1 ? tr(`Pieteikti ${total} darbi`, `Подано: ${PLN(total, [], ['работа', 'работы', 'работ'], [])}`, `${total} jobs requested`) : tr('Pieteikts', 'Подано', 'Requested'), 'ok');
     S.date = formDate; formReady = false; $('aiFormNote').hidden = true;
@@ -2238,7 +2403,7 @@ function openEdit(job) {
     const r = $('eRow');
     const p = { id: job.id, datums: $('eDate').value, adrese: r.querySelector('.fAddr').value.trim(), jaunsObj: isNewObj(r.querySelector('.fAddr')), tips: r.querySelector('.fType').value, apraksts: r.querySelector('.fNote').value.trim(), vaditajs: $('eMgr') ? $('eMgr').value : '',
       prombutne: groupOfType(r.querySelector('.fType').value) === 'Aizvietošana' ? (r.querySelector('.vacwrap').dataset.prom || '') : '',
-      steidzami: r.querySelector('.fUrg').classList.contains('on'), laiks: r.querySelector('.fTime').value || '' };
+      steidzami: r.querySelector('.fUrg').classList.contains('on'), laiks: r.querySelector('.fTime').value || '', apjoms: rowApj(r.querySelector('.jrow')) };
     if (groupOfType(p.tips) === 'Aizvietošana' && !p.prombutne) return toast(tr('Norādiet, kāpēc jāaizvieto', 'Укажите, почему нужна замена', 'Say why a substitute is needed'), 'err');
     if (!p.adrese || !p.tips) return toast(tr('Norādiet adresi un darbu', 'Укажите адрес и работу', 'Enter the address and job'), 'err');
     $('eSave').disabled = true;
@@ -2287,7 +2452,7 @@ function returnJob(job) {
 function repeatJob(job) {
   switchView('new');
   initForm({ datums: addDays(today(), 1), vaditajs: S.user.role === 'admin' ? job.vaditajs : '',
-    rows: [{ adrese: job.adrese, tips: job.tips, apraksts: job.apraksts, prombutne: job.prombutne, steidzami: job.steidzami, laiks: job.laiks }] });
+    rows: [{ adrese: job.adrese, tips: job.tips, apraksts: job.apraksts, prombutne: job.prombutne, steidzami: job.steidzami, laiks: job.laiks, apjoms: /^datums/.test(job.apjoms || '') ? '' : (job.apjoms || '') }] });
   $('aiFormNote').hidden = false; $('aiFormNote').innerHTML = '<svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg> ' + tr('Nokopēts no ', 'Скопировано с ', 'Copied from ') + shortDate(job.datums) + tr('. Izvēlieties datumu un spiediet „Pieteikt”.', '. Выберите дату и нажмите «Подать».', '. Choose a date and tap “Request”.');
 }
 async function openHistory(adrese) {
@@ -2956,10 +3121,10 @@ const TOURS = {
     { view: 'new', sel: '#aiFormBtn', title: ['1. Ātrākais veids — AI', '1. Самый быстрый способ — ИИ', '1. The fastest way — AI'], text: ['Ielīmējiet WhatsApp ziņu vai nodiktējiet, un forma aizpildīsies pati. Pēc tam tikai pārbaudiet.', 'Вставьте сообщение WhatsApp или надиктуйте, и форма заполнится сама. Потом только проверьте.', 'Paste a WhatsApp message or dictate it, and the form fills itself. Then just check it.'] },
     { view: 'new', sel: '#formDaySeg', title: ['2. Datums', '2. Дата', '2. Date'], text: ['Pēc noklusējuma — rīt. Var izvēlēties jebkuru citu dienu.', 'По умолчанию — завтра. Можно выбрать любой другой день.', 'Tomorrow by default. You can choose any other day.'] },
     { view: 'new', sel: '#jRows .combo, #jRows .fAddr', title: ['3. Adrese', '3. Адрес', '3. Address'], text: ['Sāciet rakstīt — augšā būs jūsu objekti. Piekļuves kodi brigādei parādīsies paši.', 'Начните вводить — вверху будут ваши объекты. Коды доступа для бригады появятся сами.', 'Start typing — your properties come first. Access codes for the unit appear by themselves.'] },
-    { view: 'new', sel: '#jRows .fType', title: ['4. Darbs', '4. Работа', '4. Job'], text: ['Aizvietošana (sētnieks, uzkopēja, abi) vai papilddarbs.', 'Замещение (дворник, уборщица, оба) или доп. работа.', 'Substitution (caretaker, cleaner, both) or an extra job.'] },
+    { view: 'new', sel: '#modeSeg', title: ['4. Darbs', '4. Работа', '4. Job'], text: ['Aizvietošana (sētnieks, uzkopēja, abi) vai papilddarbs.', 'Замещение (дворник, уборщица, оба) или доп. работа.', 'Substitution (caretaker, cleaner, both) or an extra job.'] },
     { view: 'new', sel: '#jRows .switch-row', title: ['5. Visu šo nedēļu', '5. Всю эту неделю', '5. All this week'], text: ['Ieslēdziet, ja darbs vajadzīgs katru darba dienu līdz piektdienai.', 'Включите, если работа нужна каждый рабочий день до пятницы.', 'Switch on if the job is needed every working day until Friday.'] },
     { view: 'new', sel: '#jRows .urgline', title: ['6. Steidzami', '6. Срочно', '6. Urgent'], text: ['Atzīmējiet, ja darbs steidzams, un vajadzības gadījumā norādiet laiku „līdz plkst.”.', 'Отметьте, если работа срочная, и при необходимости укажите время «до».', 'Tick if the job is urgent and, if needed, set the “by” time.'] },
-    { view: 'new', sel: '#jRows .fType', title: ['7. Kāpēc jāaizvieto?', '7. Почему нужна замена?', '7. Why a substitute?'], text: ['Aizvietošanai izvēlieties iemeslu. Atvaļinājumam obligāti datums „līdz”. DNL un vakance bez datuma būs plānā katru dienu, kamēr pats atslēgsiet ar „Beigt”.', 'Для замещения выберите причину. Для отпуска обязательна дата «по». Больничный и вакансия без даты будут в плане каждый день, пока сами не отключите кнопкой «Завершить».', 'For a substitution choose the reason. Leave needs an “until” date. Sick leave and vacancy without a date stay in the plan every day until you stop them with “Stop”.'] },
+    { view: 'new', sel: '#jRows .jrow', title: ['7. Kāpēc jāaizvieto?', '7. Почему нужна замена?', '7. Why a substitute?'], text: ['Aizvietošanai izvēlieties iemeslu. Atvaļinājumam obligāti datums „līdz”. DNL un vakance bez datuma būs plānā katru dienu, kamēr pats atslēgsiet ar „Beigt”.', 'Для замещения выберите причину. Для отпуска обязательна дата «по». Больничный и вакансия без даты будут в плане каждый день, пока сами не отключите кнопкой «Завершить».', 'For a substitution choose the reason. Leave needs an “until” date. Sick leave and vacancy without a date stay in the plan every day until you stop them with “Stop”.'] },
     { view: 'new', sel: '#addRowBtn', title: ['8. Vairākas adreses', '8. Несколько адресов', '8. Several addresses'], text: ['Vienā reizē var pieteikt vairākas adreses.', 'За один раз можно подать несколько адресов.', 'You can request several addresses at once.'] },
     { view: 'new', sel: '#submitBtn', title: ['9. Pieteikt', '9. Подать', '9. Request'], text: ['Ja ir datums „līdz”, pogā redzams, cik dienu darbs būs plānā.', 'Если есть дата «по», на кнопке видно, сколько дней работа будет в плане.', 'If there is an “until” date, the button shows how many days the job will be in the plan.'] },
     { view: 'mine', sel: '#mineList', title: ['10. Mani darbi', '10. Мои работы', '10. My jobs'], text: ['Redzat, kurai vienībai darbs piešķirts un vai tas izdarīts. Izpildītu darbu pieņemiet vai atgrieziet ar komentāru.', 'Видно, какой бригаде назначена работа и сделана ли она. Выполненную работу примите или верните с комментарием.', 'See which unit a job is assigned to and whether it is done. Accept a finished job or return it with a comment.'] },
