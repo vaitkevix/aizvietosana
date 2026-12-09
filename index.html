@@ -1527,10 +1527,11 @@ function openBoardJob(job) {
     st.drag = true; st.el.classList.add('src'); $('board').classList.add('dragging');
     const g = st.el.cloneNode(true); g.classList.add('bghost'); g.classList.remove('src'); document.body.appendChild(g); st.ghost = g; place();
     if (navigator.vibrate) navigator.vibrate(15);
-    const scroll = () => { if (!st) return; const h = innerHeight, y = st.y; if (y < 90) scrollBy(0, -Math.ceil((90 - y) / 6)); else if (y > h - 110) scrollBy(0, Math.ceil((y - h + 110) / 6)); hit(); st.raf = requestAnimationFrame(scroll); };
+    const scroll = () => { if (!st) return; const h = innerHeight, y = st.y - eo().y; if (y < 90) scrollBy(0, -Math.ceil((90 - y) / 6)); else if (y > h - 110) scrollBy(0, Math.ceil((y - h + 110) / 6)); hit(); st.raf = requestAnimationFrame(scroll); };
     st.raf = requestAnimationFrame(scroll);
   };
-  const place = () => { st.ghost.style.left = st.x + 'px'; st.ghost.style.top = st.y + 'px'; };
+  const eo = () => { const o = window.SHEMBED ? SHEMBED.rect() : null; return o ? { x: o.left, y: o.top } : { x: 0, y: 0 }; };   // portālā bez iframe fixed ir attiecībā pret rāmi
+  const place = () => { const o = eo(); st.ghost.style.left = (st.x - o.x) + 'px'; st.ghost.style.top = (st.y - o.y) + 'px'; };
   const hit = () => {
     const t = document.elementFromPoint(st.x, st.y)?.closest('#board [data-drop]');
     if (t !== st.over) { if (st.over) st.over.classList.remove('over'); st.over = t || null; if (t && t.dataset.drop !== st.from) t.classList.add('over'); }
@@ -3056,7 +3057,7 @@ async function tourGo(i, dir = 1) {
   const W = innerWidth, H = innerHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
   if (!el) { hole.classList.add('none'); tip.style.left = (W - tw) / 2 + 'px'; tip.style.top = Math.max(12, (H - th) / 2) + 'px'; return; }
   hole.classList.remove('none');
-  const r = el.getBoundingClientRect(), pad = 6;
+  const r0 = el.getBoundingClientRect(), eo = window.SHEMBED ? SHEMBED.rect() : null, r = eo ? { top: r0.top - eo.top, left: r0.left - eo.left, width: r0.width, height: r0.height } : r0, pad = 6;   // SHEMBED: portālā bez iframe — fixed attiecībā pret rāmi
   const top = Math.max(4, r.top - pad), h = Math.min(r.height + pad * 2, H - 8);
   Object.assign(hole.style, { top: top + 'px', left: Math.max(4, r.left - pad) + 'px', width: Math.min(r.width + pad * 2, W - 8) + 'px', height: h + 'px' });
   let ty = top + h + 12;
@@ -3095,7 +3096,7 @@ function relang() {
 if (window.SHI) SHI.on(relang);
 
 /* ---------- Starts ---------- */
-if (!self.DEMO_API && 'serviceWorker' in navigator) {
+if (!self.DEMO_API && !window.SHEMBED && 'serviceWorker' in navigator) {   // SHEMBED: portālā bez iframe SW un atjaunināšanu uztur portāls
   // Automātiska atjaunināšana: kad GitHub ir jauna versija, lietotne pati pārlādējas
   let reloading = false;
   const hadController = !!navigator.serviceWorker.controller;
