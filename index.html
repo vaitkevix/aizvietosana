@@ -1627,13 +1627,14 @@ function renderCrews() {
   const prev = (LG() === 'lv' ? ({ 'Šodien': 'šodienas', 'Vakar': 'vakardienas', 'Rīt': 'rītdienas' })[relDay(addDays(S.date, -1))] : relDay(addDays(S.date, -1)).toLowerCase()) || shortDate(addDays(S.date, -1));
   S.prevLabel = prev;
   $('crewList').innerHTML = `${cards || empty}
-    <div class="u-foot"><button class="u-btn" data-unit="">${IC2.plus}${tr('Jauna vienība', 'Новая бригада', 'New unit')}</button></div>`;
+    <div class="u-foot"><div class="u-btns"><button class="u-btn line" data-copyprev="1"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>${tr('Kopēt no ' + prev, 'Копировать с ' + prev, 'Copy from ' + prev)}</button><button class="u-btn" data-unit="">${IC2.plus}${tr('Jauna vienība', 'Новая бригада', 'New unit')}</button></div></div>`;
 }
 async function copyUnitsPrev() {
   try { const r = await api('copyUnits', { date: S.date, from: addDays(S.date, -1) }); S.units = r.units; S.crews = r.crews; render(); toast(tr(`Nokopētas ${r.copied} vienības`, `Скопировано бригад: ${r.copied}`, `Copied ${r.copied} units`), 'ok'); }
   catch (err) { toast(err.message, 'err'); }
 }
 $('crewList').addEventListener('click', (e) => {
+  if (e.target.closest('[data-copyprev]') && S.user?.role === 'admin') return copyUnitsPrev();
   const b = e.target.closest('[data-unit]'); if (b && S.user?.role === 'admin') return openCrew(b.dataset.unit);
   const c = e.target.closest('[data-uj]'); if (c) openUnitJobs(c.dataset.uj);
 });
