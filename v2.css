@@ -339,3 +339,5 @@ html[data-sh] main{padding-bottom:calc(28px + var(--safe-b))!important}
 .ptile small{font:500 12px/1.2 var(--u-font)!important;color:var(--u-ink-3)!important}
 .ptile.on{background:var(--u-dark)!important;border-color:var(--u-dark)!important;color:var(--u-on-dark)!important}
 .ptile.on small{color:var(--u-on-dark)!important;opacity:.7}
+
+html[data-sh] a.u-row{text-decoration:none;color:inherit}
