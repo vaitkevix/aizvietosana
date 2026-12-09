@@ -968,7 +968,8 @@ const RU = {
   mon: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
 };
 const ruPl = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
-const trType = (t) => tr(t, RU.types[t] || t, EN.types[t] || t);
+const dispT = (t) => t === 'Uzkopēja' ? 'Apkopēja' : t;   // saglabātā vērtība paliek «Uzkopēja», rāda «Apkopēja»
+const trType = (t) => tr(dispT(t), RU.types[t] || dispT(t), EN.types[t] || dispT(t));
 const trPromb = (p) => tr(p, RU.promb[p] || p, EN.promb[p] || p);
 const trReason = (r) => { if (LG() === 'lv' || !r) return r; const D = LG() === 'ru' ? RU.reasons : EN.reasons, k = Object.keys(D).find(x => r === x || r.startsWith(x + ':')); return k ? D[k] + r.slice(k.length) : r; };
 const urgSort = (a, b) => (b.steidzami ? 1 : 0) - (a.steidzami ? 1 : 0) || (a.laiks || '99').localeCompare(b.laiks || '99');
@@ -1184,8 +1185,8 @@ function render() {
 function jobTypes() { return S.meta.jobTypes?.length ? S.meta.jobTypes : DEFAULT_TYPES; }
 function groupOfType(n) { const t = jobTypes().find(x => x.name === n); return t ? t.group : (n === 'Papilddarbs' ? 'Papilddarbs' : 'Aizvietošana'); }
 function typeText(j) {
-  if (groupOfType(j.tips) === 'Aizvietošana') return tr('Aizvietot: ' + j.tips.toLowerCase(), 'Замена: ' + (RU.types[j.tips] || j.tips.toLowerCase()), 'Substitute: ' + (EN.types[j.tips] || j.tips.toLowerCase()));
-  return j.tips === 'Papilddarbs' ? tr('Papilddarbs', 'Доп. работа', 'Extra job') : tr('Papilddarbs: ' + j.tips.toLowerCase(), 'Доп. работа: ' + (RU.types[j.tips] || j.tips.toLowerCase()), 'Extra job: ' + (EN.types[j.tips] || j.tips.toLowerCase()));
+  if (groupOfType(j.tips) === 'Aizvietošana') return tr('Aizvietot: ' + dispT(j.tips).toLowerCase(), 'Замена: ' + (RU.types[j.tips] || j.tips.toLowerCase()), 'Substitute: ' + (EN.types[j.tips] || j.tips.toLowerCase()));
+  return j.tips === 'Papilddarbs' ? tr('Papilddarbs', 'Доп. работа', 'Extra job') : tr('Papilddarbs: ' + dispT(j.tips).toLowerCase(), 'Доп. работа: ' + (RU.types[j.tips] || j.tips.toLowerCase()), 'Extra job: ' + (EN.types[j.tips] || j.tips.toLowerCase()));
 }
 /* Vārdu salīdzina elastīgi: lielie/mazie burti, garumzīmes, «Vārds Uzvārds» = «Vārds U.» */
 const nmKey = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
@@ -2016,19 +2017,19 @@ const IP_BOTH = `<g transform="translate(-2.5 5) scale(.58)">${vec(IP.stairs)}</
 function typeMeta(n) {
   const s = String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), i = jobTypes().findIndex(t => t.name === n);
   const ci = 'tc' + (i < 0 ? 5 : i % 6);
-  if (n === 'Uzkopēja') return { ic: IP.stairs, c: 'tc0' };
+  if (n === 'Uzkopēja' || n === 'Apkopēja') return { ic: IP.stairs, c: 'tc0' };
   if (n === 'Sētnieks') return { ic: IP.tree, c: 'tc1' };
   if (n === 'Abi') return { ic: IP_BOTH, c: 'tc2' };
   const R = [[/krum|dzivzog|apgries/, 'shrub', 'tc5'], [/puk|dobj|rave/, 'flower', 'tc1'], [/laisti|slut/, 'water', 'tc2'], [/rotajum|eglit/, 'bauble', 'tc4'],
     [/logu|logi/, 'win'], [/kapnu/, 'stairs'], [/lift/, 'lift'], [/stavviet/, 'park'], [/pagrab|benin/, 'house'], [/atkrit|tvert/, 'bin'], [/dezinf/, 'drop'], [/sniega|sniegs/, 'snow'],
-    [/lapu|teritor|zal|darz|koku/, 'tree'], [/grafiti|sludinajum/, 'pen'], [/rotal/, 'smile'], [/kaisi|smilts|sals/, 'pile'], [/uzkop|sakop|tiris|mazga|general|notek/, 'bucket']];
+    [/lapu|teritor|zal|darz|koku/, 'tree'], [/grafiti|sludinajum/, 'pen'], [/rotal/, 'smile'], [/kaisi|smilts|sals/, 'pile'], [/uzkop|apkop|sakop|tiris|mazga|general|notek/, 'bucket']];
   const m = R.find(r => r[0].test(s));
   if (m) return { ic: IP[m[1]], c: m[2] || ci, big: !!m[2] };
   return { ic: IP.dots, c: 'tcX' };
 }
 const tileHtml = (n, px) => { const m = typeMeta(n); return `<span class="ti ${m.c}${m.big ? ' big' : ''}" style="--s:${px}px"><svg viewBox="0 0 24 24" aria-hidden="true">${m.ic}</svg></span>`; };
-const ROLES = [['Uzkopēja', 'Uzkopējs', 'iekštelpas', 'tc0'], ['Sētnieks', 'Sētnieks', 'teritorija', 'tc1'], ['Abi', 'Abi', 'iekštelpas un teritorija', 'tc2'], ['', 'Citi darbi', 'atsevišķi darbi', 'tcX']];
-const roleIcon = (v) => v === 'Uzkopēja' ? IP.stairs : v === 'Sētnieks' ? IP.tree : v === 'Abi' ? IP_BOTH : IP.dots;
+const ROLES = [['Uzkopēja', 'Apkopējs', 'iekštelpas', 'tc0'], ['Sētnieks', 'Sētnieks', 'teritorija', 'tc1'], ['Abi', 'Abi', 'iekštelpas un teritorija', 'tc2'], ['', 'Citi darbi', 'atsevišķi darbi', 'tcX']];
+const roleIcon = (v) => v === 'Uzkopēja' || v === 'Apkopēja' ? IP.stairs : v === 'Sētnieks' ? IP.tree : v === 'Abi' ? IP_BOTH : IP.dots;
 const OKSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 function rolesHtml(t) {
   return `<div class="rt-grid fRoles" role="radiogroup" aria-label="Kas jāaizvieto">${ROLES.map(([v, n, d, c]) => `<button type="button" class="rt" role="radio" data-rt="${esc(v)}" aria-checked="${!!v && t === v}"><span class="ti ${c}" style="--s:48px"><svg viewBox="0 0 24 24" aria-hidden="true">${roleIcon(v)}</svg></span><b>${n}</b><small>${d}</small><i class="rt-ok">${OKSVG}</i></button>`).join('')}</div>`;
@@ -3127,7 +3128,7 @@ const TOURS = {
     { view: 'new', sel: '#aiFormBtn', title: ['1. Ātrākais veids — AI', '1. Самый быстрый способ — ИИ', '1. The fastest way — AI'], text: ['Ielīmējiet WhatsApp ziņu vai nodiktējiet, un forma aizpildīsies pati. Pēc tam tikai pārbaudiet.', 'Вставьте сообщение WhatsApp или надиктуйте, и форма заполнится сама. Потом только проверьте.', 'Paste a WhatsApp message or dictate it, and the form fills itself. Then just check it.'] },
     { view: 'new', sel: '#formDaySeg', title: ['2. Datums', '2. Дата', '2. Date'], text: ['Pēc noklusējuma — rīt. Var izvēlēties jebkuru citu dienu.', 'По умолчанию — завтра. Можно выбрать любой другой день.', 'Tomorrow by default. You can choose any other day.'] },
     { view: 'new', sel: '#jRows .combo, #jRows .fAddr', title: ['3. Adrese', '3. Адрес', '3. Address'], text: ['Sāciet rakstīt — augšā būs jūsu objekti. Piekļuves kodi brigādei parādīsies paši.', 'Начните вводить — вверху будут ваши объекты. Коды доступа для бригады появятся сами.', 'Start typing — your properties come first. Access codes for the unit appear by themselves.'] },
-    { view: 'new', sel: '#modeSeg', title: ['4. Darbs', '4. Работа', '4. Job'], text: ['Aizvietošana (sētnieks, uzkopēja, abi) vai papilddarbs.', 'Замещение (дворник, уборщица, оба) или доп. работа.', 'Substitution (caretaker, cleaner, both) or an extra job.'] },
+    { view: 'new', sel: '#modeSeg', title: ['4. Darbs', '4. Работа', '4. Job'], text: ['Aizvietošana (sētnieks, apkopēja, abi) vai papilddarbs.', 'Замещение (дворник, уборщица, оба) или доп. работа.', 'Substitution (caretaker, cleaner, both) or an extra job.'] },
     { view: 'new', sel: '#jRows .switch-row', title: ['5. Visu šo nedēļu', '5. Всю эту неделю', '5. All this week'], text: ['Ieslēdziet, ja darbs vajadzīgs katru darba dienu līdz piektdienai.', 'Включите, если работа нужна каждый рабочий день до пятницы.', 'Switch on if the job is needed every working day until Friday.'] },
     { view: 'new', sel: '#jRows .urgline', title: ['6. Steidzami', '6. Срочно', '6. Urgent'], text: ['Atzīmējiet, ja darbs steidzams, un vajadzības gadījumā norādiet laiku „līdz plkst.”.', 'Отметьте, если работа срочная, и при необходимости укажите время «до».', 'Tick if the job is urgent and, if needed, set the “by” time.'] },
     { view: 'new', sel: '#jRows .jrow', title: ['7. Kāpēc jāaizvieto?', '7. Почему нужна замена?', '7. Why a substitute?'], text: ['Aizvietošanai izvēlieties iemeslu. Atvaļinājumam obligāti datums „līdz”. DNL un vakance bez datuma būs plānā katru dienu, kamēr pats atslēgsiet ar „Beigt”.', 'Для замещения выберите причину. Для отпуска обязательна дата «по». Больничный и вакансия без даты будут в плане каждый день, пока сами не отключите кнопкой «Завершить».', 'For a substitution choose the reason. Leave needs an “until” date. Sick leave and vacancy without a date stay in the plan every day until you stop them with “Stop”.'] },
