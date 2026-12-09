@@ -706,6 +706,7 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
 .ti svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .tc0{--tbg:#dff1ee;--tfg:#0f6b5c}.tc1{--tbg:#f6ead3;--tfg:#8a5a12}.tc2{--tbg:#e3eefb;--tfg:#1d5fa8}.tc3{--tbg:#ece6f8;--tfg:#5b3d99}.tc4{--tbg:#f9e3e6;--tfg:#9c2f45}.tc5{--tbg:#e5f1d8;--tfg:#3c6e1c}.tcX{--tbg:#e8edf3;--tfg:#475569}
 html[data-theme=dark] .tc0{--tbg:#17352f;--tfg:#7fd1c2}html[data-theme=dark] .tc1{--tbg:#3a2e17;--tfg:#e8b867}html[data-theme=dark] .tc2{--tbg:#172a40;--tfg:#8ebcf0}html[data-theme=dark] .tc3{--tbg:#2a2140;--tfg:#bba6ee}html[data-theme=dark] .tc4{--tbg:#40202a;--tfg:#f09db0}html[data-theme=dark] .tc5{--tbg:#243517;--tfg:#a9d57f}html[data-theme=dark] .tcX{--tbg:#26302c;--tfg:#b3bdc8}
+.ti.big svg{width:74%;height:74%}
 .task-top>.ti{margin-top:1px}
 .u-row.r2 .u-t small{white-space:normal;overflow:visible;text-overflow:clip}
 .modeseg{min-height:56px}.modeseg button{font:700 16px/1.2 var(--u-font);min-height:48px}
@@ -2004,23 +2005,28 @@ const IP = {
   pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
   smile: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2a4 4 0 0 0 7 0"/><path d="M9 9.6h.01M15 9.6h.01"/>',
   pile: '<path d="M3.5 19c2.5-7 5-8 8.5-8s6 1 8.5 8h-17Z"/><path d="M12 7V4"/>',
-  bucket: '<path d="M5 8h14l-1.5 12h-11L5 8Z"/><path d="M8 8a4 4 0 0 1 8 0"/>'
+  bucket: '<path d="M5 8h14l-1.5 12h-11L5 8Z"/><path d="M8 8a4 4 0 0 1 8 0"/>',
+  shrub: '<path d="M3 17.5v-3a3.5 3.5 0 0 1 3-3.4A4 4 0 0 1 13 9a3.5 3.5 0 0 1 3.5 3.5v5Z"/><path d="M9.5 17.5V21"/><path d="M18 3l3 8M21 3l-3 8"/><circle cx="17.6" cy="13" r="1.3"/><circle cx="21.4" cy="13" r="1.3"/>',
+  flower: '<circle cx="8" cy="7" r="1.8"/><path d="M8 5.2V3M8 8.8V11M6.2 7H4M9.8 7H12"/><path d="M8 11v9"/><path d="M8 17c-2.5 0-3.5-1.5-3.5-3 2 0 3.5 1 3.5 3"/><path d="M3 20.5h11"/><path d="M17 13.5c2 0 3.5 1.5 3.5 3.5l-3.5 3.5c-2 0-3.5-1.5-3.5-3.5Z"/><path d="M17 13.5V10"/>',
+  water: '<circle cx="7" cy="5.5" r="2"/><path d="M7 8v6M7 14l-2 6M7 14l2 6M7 10l5-1.5"/><path d="M12 8.5l2.5-1.2v3.2Z"/><path d="M18 7.5h.01M20.5 9.5h.01M18 11.5h.01M20.5 13.5h.01"/>',
+  bauble: '<circle cx="12" cy="14" r="6.5"/><path d="M10 7.8h4V5.6h-4Z"/><path d="M10.5 5.6a1.5 1.5 0 0 1 3 0"/><path d="M6 12.8c3.8 2 8.2 2 12 0"/><path d="M12 16.5v.01"/>'
 };
 const vec = (h) => h.replace(/<(path|circle|rect)/g, '<$1 vector-effect="non-scaling-stroke"');
 const IP_BOTH = `<g transform="translate(-2.5 5) scale(.58)">${vec(IP.stairs)}</g><g transform="translate(10.5 5) scale(.58)">${vec(IP.tree)}</g>`;
 function typeMeta(n) {
-  const s = String(n || '').toLowerCase(), i = jobTypes().findIndex(t => t.name === n);
+  const s = String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), i = jobTypes().findIndex(t => t.name === n);
   const ci = 'tc' + (i < 0 ? 5 : i % 6);
   if (n === 'Uzkopēja') return { ic: IP.stairs, c: 'tc0' };
   if (n === 'Sētnieks') return { ic: IP.tree, c: 'tc1' };
   if (n === 'Abi') return { ic: IP_BOTH, c: 'tc2' };
-  const R = [[/logu|logi/, 'win'], [/kāpņu|kapnu/, 'stairs'], [/lift/, 'lift'], [/stāvviet|stavviet/, 'park'], [/pagrab|bēniņ|beniņ|benin/, 'house'], [/atkrit|tvert/, 'bin'], [/dezinf/, 'drop'], [/sniega|sniegs/, 'snow'],
-    [/lapu|teritor|zāl|zal|dārz|darz|koku/, 'tree'], [/grafiti|sludinājum/, 'pen'], [/rotaļ|rotal/, 'smile'], [/kaisī|smilts|sāls/, 'pile'], [/uzkop|sakop|tīrīš|mazgā|ģenerāl|notek/, 'bucket']];
+  const R = [[/krum|dzivzog|apgries/, 'shrub', 'tc5'], [/puk|dobj|rave/, 'flower', 'tc1'], [/laisti|slut/, 'water', 'tc2'], [/rotajum|eglit/, 'bauble', 'tc4'],
+    [/logu|logi/, 'win'], [/kapnu/, 'stairs'], [/lift/, 'lift'], [/stavviet/, 'park'], [/pagrab|benin/, 'house'], [/atkrit|tvert/, 'bin'], [/dezinf/, 'drop'], [/sniega|sniegs/, 'snow'],
+    [/lapu|teritor|zal|darz|koku/, 'tree'], [/grafiti|sludinajum/, 'pen'], [/rotal/, 'smile'], [/kaisi|smilts|sals/, 'pile'], [/uzkop|sakop|tiris|mazga|general|notek/, 'bucket']];
   const m = R.find(r => r[0].test(s));
-  if (m) return { ic: IP[m[1]], c: ci };
+  if (m) return { ic: IP[m[1]], c: m[2] || ci, big: !!m[2] };
   return { ic: IP.dots, c: 'tcX' };
 }
-const tileHtml = (n, px) => { const m = typeMeta(n); return `<span class="ti ${m.c}" style="--s:${px}px"><svg viewBox="0 0 24 24" aria-hidden="true">${m.ic}</svg></span>`; };
+const tileHtml = (n, px) => { const m = typeMeta(n); return `<span class="ti ${m.c}${m.big ? ' big' : ''}" style="--s:${px}px"><svg viewBox="0 0 24 24" aria-hidden="true">${m.ic}</svg></span>`; };
 const ROLES = [['Uzkopēja', 'Uzkopējs', 'iekštelpas', 'tc0'], ['Sētnieks', 'Sētnieks', 'teritorija', 'tc1'], ['Abi', 'Abi', 'iekštelpas un teritorija', 'tc2'], ['', 'Citi darbi', 'atsevišķi darbi', 'tcX']];
 const roleIcon = (v) => v === 'Uzkopēja' ? IP.stairs : v === 'Sētnieks' ? IP.tree : v === 'Abi' ? IP_BOTH : IP.dots;
 const OKSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
