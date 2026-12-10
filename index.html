@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <script>/*SH viena saite: lietotne strādā tikai portālā vaitkevix.cloud/sh. © VAITKEVIX*/(function(){try{if(window.top!==window)return}catch(e){return}var km=location.search.match(/[?&]k=([\w-]{8,64})/);if(km){try{localStorage.setItem('sh_brig_k',km[1])}catch(e){}return}/*brigādes saite — atceras*/try{var sk=localStorage.getItem('sh_brig_k');if(sk&&(navigator.standalone||matchMedia('(display-mode: standalone)').matches)){location.replace(location.pathname+'?k='+sk);return}}catch(e){}var h=location.hash.slice(1);location.replace('https://vaitkevix.cloud/sh/#aizv'+(h?'/'+h:''))})()</script>
 <!-- Darbu sadale — aizvietošana un papilddarbi. © VAITKEVIX. Visas tiesības aizsargātas. -->
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* Android: lietotne nezīmējas zem sistēmas joslām (augšējās un apakšējās pogām), tāpēc bez viewport-fit=cover */
-if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1');</script>
+if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=viewport]').setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no');</script>
 <script>/* Android rezerves variants: ja lapa tomēr aizņem visu ekrānu (zem joslām), bet telefons atstarpes nepasaka — pieliek tās pats */
 (function () {
   if (!/android/i.test(navigator.userAgent)) return;
@@ -108,6 +108,8 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
   .ubar-b{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#0f6b5c;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{touch-action:manipulation}
+  input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:max(16px,1em)}
   html,body{margin:0;min-height:100%}
   body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
   body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:
@@ -499,6 +501,19 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
   .lang-seg button{min-height:40px;padding:6px 14px;flex:0 0 auto}
   a.btn{text-decoration:none}
   .offline{margin:0 0 12px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:13.5px}
+  #cnt-probl{background:#E24B4A!important;color:#fff!important}
+  .tab #cnt-probl{left:auto;right:2px;top:1px}
+  .pc{padding:14px;margin-bottom:10px;border-radius:var(--radius-sm);background:var(--surface-solid);border:1px solid var(--line-2)}
+  .pc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .pc-h b{font-size:16px;font-weight:500;min-width:0;overflow-wrap:anywhere}
+  .pc-h time{flex:none;font-size:12px;color:var(--ink-3)}
+  .pc small{display:block;margin:2px 0 6px;font-size:13px;color:var(--ink-2)}
+  .pc p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+  .pc-th{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .pc-th img{width:56px;height:56px;border-radius:10px;object-fit:cover;display:block}
+  .pc-ok{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:12px;background:#e4f1dc;color:#2f5d14;font:inherit;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}
+  :root[data-theme="dark"] .pc-ok{background:rgba(79,138,43,.25);color:#b9e29a}
+  .pc-done{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--green)}
   .prob{padding:12px 14px;margin-bottom:10px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--g-brd-2)}
   .prob b{display:block;font-size:15px}
   .prob small{display:block;color:var(--ink-3);font-weight:700;font-size:12px;margin:2px 0 6px}
@@ -891,6 +906,13 @@ html[data-theme=dark] .gsum{background:#1f3016;color:#bfe39d}
       <div id="todayList"></div>
     </section>
 
+    <!-- PROBLĒMAS -->
+    <section id="v-probl" class="view">
+      <div class="view-head"><h2 id="problH">Problēmas objektos</h2><p id="problSub">Ko vienības ziņojušas no objektiem</p></div>
+      <div class="seg" id="problSeg" style="margin-bottom:14px"></div>
+      <div id="problList"></div>
+    </section>
+
     <!-- STATISTIKA -->
     <section id="v-stats" class="view">
       <div class="view-head"><h2 data-t="statsH">Statistika</h2><p id="statsSub">Pārskats par izvēlēto periodu.</p></div>
@@ -1088,8 +1110,8 @@ async function tryLogin(pin) {
 
 /* ---------- Lietotne ---------- */
 const ROLE_TABS = {
-  admin: [['plan', ['Plāns', 'План', 'Plan'], IC.plan], ['new', ['Jauns', 'Новая', 'New'], IC.plus], ['crews', ['Vienības', 'Бригады', 'Units'], IC.crew], ['stats', ['Statistika', 'Статистика', 'Statistics'], IC.stats]],
-  vaditajs: [['new', ['Jauns', 'Новая', 'New'], IC.plus], ['mine', ['Mani darbi', 'Мои работы', 'My jobs'], IC.list], ['crews', ['Vienības', 'Бригады', 'Units'], IC.crew], ['stats', ['Statistika', 'Статистика', 'Statistics'], IC.stats]]
+  admin: [['plan', ['Plāns', 'План', 'Plan'], IC.plan], ['new', ['Jauns', 'Новая', 'New'], IC.plus], ['crews', ['Vienības', 'Бригады', 'Units'], IC.crew], ['probl', ['Problēmas', 'Проблемы', 'Problems'], IC.plan], ['stats', ['Statistika', 'Статистика', 'Statistics'], IC.stats]],
+  vaditajs: [['new', ['Jauns', 'Новая', 'New'], IC.plus], ['mine', ['Mani darbi', 'Мои работы', 'My jobs'], IC.list], ['crews', ['Vienības', 'Бригады', 'Units'], IC.crew], ['probl', ['Problēmas', 'Проблемы', 'Problems'], IC.plan], ['stats', ['Statistika', 'Статистика', 'Statistics'], IC.stats]]
 };
 /** Galvas apakšvirsraksts: loma (Figma 11.1), vārds aiz tās */
 function roleSub(role) { return (role === 'admin' ? tr('Administrators', 'Администратор', 'Administrator') : role === 'vaditajs' ? tr('Vadītājs', 'Руководитель', 'Manager') : tr('Pieteicējs', 'Заявитель', 'Requester')) + (S.user && S.user.name ? ' · ' + S.user.name : ''); }
@@ -1109,6 +1131,7 @@ function startApp() {
   placeTabs(); drawBack();
   S.date = S.user.role === 'vaditajs' ? today() : addDays(today(), 1);   // vadītājs sāk ar šodienas darbiem (redz izpildītos); admins plāno rītdienu
   switchView(tabs[0][0]);
+  api('problems').then(r => { S.problems = r.problems || []; drawProblCnt(); }).catch(() => {});
   maybeTour();
 }
 
@@ -1120,6 +1143,7 @@ function switchView(v) {
   $('daySeg').hidden = !['plan', 'mine', 'crews'].includes(v);
   if (v === 'new') { initForm(); refreshMeta(); }
   if (v === 'stats') loadStats(); else load();
+  if (v === 'probl') loadProblDone();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function moveInd() {
@@ -1199,6 +1223,7 @@ function render() {
   if (S.view === 'mine') renderMine();
   if (S.view === 'crews') renderCrews();
   if (S.view === 'today') renderToday();
+  drawProblCnt(); if (S.view === 'probl') renderProbl();
   const c = $('cnt-plan'); if (c) c.textContent = S.jobs.filter(j => !j.brigade).length || '';
 }
 
@@ -2503,6 +2528,39 @@ async function openHistory(adrese) {
       ${probs}${rows || `<p class="lead">${tr('Šajā adresē darbu vēl nav bijis.', 'На этом адресе работ ещё не было.', 'There have been no jobs at this address yet.')}</p>`}`;
   } catch (err) { closeSheet(); toast(err.message, 'err'); }
 }
+/* ---------- Cilne «Problēmas» ---------- */
+const CK = '<svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function drawProblCnt() { const c = $('cnt-probl'); if (c) c.textContent = (S.problems || []).length || ''; }
+async function loadProblDone() {
+  try { const r = await api('problemsDone'); S.probDone = r.done || []; } catch (e) { /* Worker vēl nepazīst — rādām tikai šajā sesijā atrisinātās */ }
+  if (S.view === 'probl') renderProbl();
+}
+function renderProbl() {
+  const open = S.problems || [], seen = new Set((S.probDone || []).map(p => p.id));
+  const done = (S.probDone || []).concat((S.probLocal || []).filter(p => !seen.has(p.id))).sort((a, b) => String(b.atrisinats).localeCompare(String(a.atrisinats)));
+  const f = S.probF === 'done' ? 'done' : 'open';
+  $('problSeg').innerHTML = `<button type="button" class="${f === 'open' ? 'on' : ''}" data-pf="open">${tr('Atvērtās', 'Открытые', 'Open')} ${open.length}</button><button type="button" class="${f === 'done' ? 'on' : ''}" data-pf="done">${tr('Atrisinātās', 'Решённые', 'Solved')} ${done.length}</button>`;
+  const list = f === 'open' ? open : done;
+  const lt = (p) => String(p.laiks || '').slice(0, 16);
+  $('problList').innerHTML = list.length ? list.map(p => {
+    const ph = photoIds(p), av = String(p.atrisinats || ''), who = av.slice(17), dt = av.slice(0, 10);
+    return `<div class="pc"><div class="pc-h"><b>${esc(p.adrese)}</b><time>${esc(lt(p))}</time></div><small>${esc(p.vieniba || tr('brigāde', 'бригада', 'unit'))}${S.user.role === 'admin' && p.vaditajs ? ' · ' + esc(p.vaditajs) : ''}</small><p>${esc(p.apraksts)}</p>`
+      + (ph.length ? `<div class="pc-th">${ph.map(id => `<a href="${photoLink(id)}" target="_blank" rel="noopener"><img src="${thumb(id)}" alt="${tr('Bilde', 'Фото', 'Photo')}" loading="lazy"></a>`).join('')}</div>` : '')
+      + (f === 'open' ? `<button type="button" class="pc-ok" data-pd="${esc(p.id)}">${CK}${tr('Atzīmēt kā atrisinātu', 'Отметить как решённое', 'Mark as solved')}</button>`
+        : `<div class="pc-done">${CK}<span>${tr('Atrisināja', 'Решил(а)', 'Solved by')} ${esc(who)}${dt ? ' ' + esc(shortDate(dt)) : ''}</span></div>`) + '</div>';
+  }).join('') : `<p class="lead">${f === 'open' ? tr('Nav neatrisinātu problēmu', 'Нерешённых проблем нет', 'No unsolved problems') : tr('Atrisināto problēmu vēl nav', 'Решённых проблем пока нет', 'No solved problems yet')}</p>`;
+}
+$('problSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-pf]'); if (b) { S.probF = b.dataset.pf; renderProbl(); } });
+$('problList').addEventListener('click', async (e) => {
+  const d = e.target.closest('[data-pd]'); if (!d) return;
+  d.disabled = true;
+  try {
+    const p = (S.problems || []).find(x => x.id === d.dataset.pd);
+    const r = await api('problemDone', { id: d.dataset.pd }); S.problems = r.problems;
+    if (p) (S.probLocal = S.probLocal || []).push(Object.assign({}, p, { statuss: 'atrisināts', atrisinats: iso(new Date()) + ' ' + String(new Date().toTimeString()).slice(0, 5) + ' ' + S.user.name }));
+    render(); toast(tr('Atzīmēts kā atrisināts', 'Отмечено как решённое', 'Marked as solved'), 'ok');
+  } catch (err) { toast(err.message, 'err'); d.disabled = false; }
+});
 function openProblems() {
   const draw = () => {
     const ps = S.problems || [];
@@ -3321,6 +3379,9 @@ if (!self.DEMO_API && !window.SHEMBED && 'serviceWorker' in navigator) {   // SH
     setInterval(() => reg.update().catch(() => {}), 10 * 60 * 1000);
   }).catch(() => {});
 }
+/* Bez pietuvināšanas (iOS Safari ignorē user-scalable) */
+['gesturestart', 'gesturechange', 'gestureend'].forEach(n => document.addEventListener(n, (e) => e.preventDefault()));
+document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 window.addEventListener('DOMContentLoaded', () => {
   const saved = ls.get('darbi_pin');
   if (saved) tryLogin(saved); else startTeamView();
