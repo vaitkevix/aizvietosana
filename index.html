@@ -729,6 +729,7 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
     main{padding-bottom:calc(88px + var(--safe-b,0px))!important}
   }
   :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.fmore-open{margin:12px 0 16px;display:grid;gap:14px}.rmore-open{display:grid;gap:14px}
 </style>
 
 <style>
@@ -875,7 +876,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1&&!ok(e))
         <div class="ai-note ok" id="aiFormNote" hidden></div>
         <div class="u-seg modeseg" id="modeSeg" role="group" aria-label="Pieteikuma veids"><button type="button" data-mode="cits" aria-pressed="false">Cits darbs</button><button type="button" data-mode="aizv" aria-pressed="true">Aizvietot personālu</button></div>
         <div id="jRows"></div>
-        <details class="fmore" id="formMore"><summary id="formMoreS">Vairāk</summary>
+        <div class="fmore-open" id="formMore">
         <div class="field" id="mgrField" hidden>
           <span class="label"><span data-t="mgrL">Darbu vadītājs</span> <span class="opt" id="mgrNote">· tiek ņemts no adreses</span></span>
           <div class="shortcuts" id="mgrChips" style="margin:0"></div>
@@ -887,7 +888,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1&&!ok(e))
         <button type="button" class="more-btn" id="addRowBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-t="addRow">Vēl viena adrese</span>
         </button>
-        </details>
+        </div>
         <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Pieteikt</button>
       </form>
     </section>
@@ -2178,14 +2179,14 @@ function rowHtml(j = {}, single) {
     <div class="field"><span class="label">${tr('Piezīme', 'Примечание', 'Note')} <span class="opt">${OPT()}</span></span>
       ${aiField(`<textarea class="textarea fNote" rows="2" placeholder="${tr('Piemēram: atslēga pie mājas vecākā', 'Например: ключ у старшего по дому', 'For example: key with the house elder')}">${esc(j.apraksts || '')}</textarea>`, 'note')}
     </div>
-    <details class="rmore"${j.laiks ? ' open' : ''}><summary>${tr('Vairāk: laiks, bildes, ātrās piezīmes', 'Ещё: время, фото, быстрые заметки', 'More: time, photos, quick notes')}</summary>
+    <div class="rmore-open">
       <div class="field"><label class="time-lbl">${IC.clock} ${tr('Izpildīt līdz plkst.', 'Выполнить до', 'Finish by')} <input type="time" class="input fTime" value="${esc(j.laiks || '')}"></label></div>
       ${single ? '' : `<div class="field"><span class="label">${tr('Bildes', 'Фото', 'Photos')} <span class="opt">${OPT()}</span></span>
       <div class="photos-edit jphotos"></div>
       <label class="drop-empty"><span class="ic">${IC.cam}</span><span><b>${tr('Pievienot bildes', 'Добавить фото', 'Add photos')}</b><small>${tr('Līdz 4 bildēm — uzņemiet vai izvēlieties no galerijas', 'До 4 фото — снимите или выберите из галереи', 'Up to 4 photos — take or choose from gallery')}</small></span>
         <input type="file" class="fPhotos" accept="image/*" multiple hidden></label></div>`}
       <div class="field"><span class="label">${tr('Ātrās piezīmes', 'Быстрые заметки', 'Quick notes')}</span><div class="shortcuts">${NOTE_SC.map(s => tr(s, NOTE_RU[s], NOTE_EN[s])).map(s => `<button type="button" class="sc plus" data-sc="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
-    </details>
+    </div>
   </div>`;
 }
 /** Periods (no–līdz) nosaka sēriju: ar «līdz» — periods, DNL/Vakance bez «līdz» — līdz atslēgšanai (čipu vairs nav) */
@@ -2394,7 +2395,7 @@ $('jobForm').onsubmit = async (e) => {
   const items = expandGroups(collectRows().filter(x => x.adrese || x.tips || x.apraksts));
   if (!items.length) return toast(tr('Pievienojiet adresi', 'Добавьте адрес', 'Add an address'), 'err');
   if (items.badGroup) return toast(tr('Nezināma grupa: ', 'Неизвестная группа: ', 'Unknown group: ') + items.badGroup, 'err');
-  if (S.user.role === 'admin' && !formMgr && items.some(x => objOf(x.adrese) && !objOf(x.adrese).vaditajs)) { $('formMore').open = true; $('mgrField').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(tr('Kādai adresei nav vadītāja — izvēlieties, kam to pierakstīt', 'У какого-то адреса нет руководителя — выберите, на кого записать', 'Some address has no manager — choose whom to assign it to'), 'err'); }
+  if (S.user.role === 'admin' && !formMgr && items.some(x => objOf(x.adrese) && !objOf(x.adrese).vaditajs)) { $('mgrField').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(tr('Kādai adresei nav vadītāja — izvēlieties, kam to pierakstīt', 'У какого-то адреса нет руководителя — выберите, на кого записать', 'Some address has no manager — choose whom to assign it to'), 'err'); }
   const rowsEl = [...document.querySelectorAll('#jRows .jrow')], unk = rowsEl.findIndex(r => !rowOk(r.querySelector('.fAddr')));
   if (unk !== -1 && canNewObj()) {   // nezināma adrese → piedāvā vienreizēju objektu (saglabājas tikai šajā darbā, ne objektos / izvešanā)
     const bad = rowsEl.map(r => r.querySelector('.fAddr')).filter(i => !rowOk(i) && i.value.trim().length >= 4);
