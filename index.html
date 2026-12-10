@@ -85,6 +85,27 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
     --g-well:inset 0 1px 2px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.05);
     --surface-2:rgba(255,255,255,.055); --surface-solid:rgba(255,255,255,.1);
   }
+  /* Brigādes saite: vienības izvēle (A) un josla (B) */
+  .up{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);padding:calc(var(--safe-t) + 22px) 16px calc(var(--safe-b) + 24px)}
+  .up-in{max-width:560px;margin:0 auto}
+  .up h2{margin:0 0 4px;font-size:24px;font-weight:700;color:var(--ink)}
+  .up p.up-sub{margin:0 0 18px;font-size:14px;color:var(--ink-2)}
+  .up-list{display:grid;gap:10px}
+  .up-t{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border-radius:var(--radius-sm);border:2px solid var(--line-2);background:var(--surface-solid);color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+  .up-t.on{border-color:#4f8a2b;background:#eaf3df}
+  :root[data-theme="dark"] .up-t.on{background:rgba(79,138,43,.22);border-color:#6bb23c}
+  .up-n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:700;background:var(--nb);color:var(--nc)}
+  .up-x{flex:1;min-width:0}
+  .up-x b{display:block;font-size:17px;font-weight:500;line-height:1.25}
+  .up-x small{display:block;margin-top:2px;font-size:13px;color:var(--ink-2);line-height:1.3;overflow-wrap:anywhere}
+  .up-t.on .up-x,.up-t.on .up-x small{color:#1f3a10}
+  :root[data-theme="dark"] .up-t.on .up-x{color:var(--ink)}
+  :root[data-theme="dark"] .up-t.on .up-x small{color:var(--ink-2)}
+  .up-ck{flex:none;width:26px;height:26px;color:#4f8a2b}
+  .up-close{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 4px;border:0;background:none;color:var(--brand);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+  .ubar{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 10px 10px 12px;border-radius:var(--radius-sm);border:1px solid var(--line-2);background:var(--surface-solid)}
+  .ubar .up-x b{font-size:16px;font-weight:600}
+  .ubar-b{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#0f6b5c;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html,body{margin:0;min-height:100%}
@@ -1075,7 +1096,7 @@ function roleSub(role) { return (role === 'admin' ? tr('Administrators', 'Адм
 /** «‹ Lietotnes» tikai ārpus portāla rāmja (portāls rāda savu joslu) un ne brigādes saitē */
 function drawBack() { let top = false; try { top = window.top === window; } catch (e) {} $('backBtn').hidden = !top || !!UV; }
 function startApp() {
-  UV = null; $('langSeg').hidden = true; $('todayH').textContent = tr('Mani objekti', 'Мои объекты', 'My properties'); $('loginBtnTop').hidden = true; $('app').classList.remove('team');
+  UV = null; if ($('unitPick')) $('unitPick').remove(); $('langSeg').hidden = true; $('todayH').textContent = tr('Mani objekti', 'Мои объекты', 'My properties'); $('loginBtnTop').hidden = true; $('app').classList.remove('team');
   $('login').classList.remove('active'); $('login').hidden = true; $('appViews').hidden = false;
   const role = S.user.role;
   $('brandSub').textContent = roleSub(role);
@@ -2888,7 +2909,7 @@ function openMore() {
   $('sheetBody').onclick = (e) => {
     const l = e.target.closest('#mLang [data-l]'); if (l) { ls.set('darbi_lang', l.dataset.l); closeSheet(); if (window.SHI) SHI.set(l.dataset.l); else { LANG = l.dataset.l; relang(); } return; }
     const d = e.target.closest('#mDay [data-d]'); if (d) { closeSheet(); S.date = d.dataset.d; load(); return; }
-    const tu = e.target.closest('#mUnit [data-tu]'); if (tu) { closeSheet(); S.teamUnit = tu.dataset.tu; const u = S.units.find(x => x.name === S.teamUnit); ls.set('darbi_team', JSON.stringify(u ? u.persons : [])); ls.set('darbi_team_name', S.teamUnit); renderTeam(); return; }
+    const tu = e.target.closest('#mUnit [data-tu]'); if (tu) { closeSheet(); S.teamUnit = tu.dataset.tu; S.teamPick = false; const u = S.units.find(x => x.name === S.teamUnit); ls.set('darbi_team', JSON.stringify(u ? u.persons : [])); ls.set('darbi_team_name', S.teamUnit); renderTeam(); return; }
     const m = e.target.closest('[data-mi]'); if (!m) return; const k = m.dataset.mi;
     if (k === 'tools') { closeSheet(); S.planTools = !S.planTools; if (S.planTools) { S.planMode = 'list'; ls.set('darbi_planmode3', 'list'); } else { S.planFilter = 'all'; $('planSearch').value = ''; } renderPlan(); return; }
     if (k === 'stand') return openStanding();
@@ -2958,7 +2979,9 @@ async function loadTeam() {
     let saved = []; try { saved = JSON.parse(ls.get('darbi_team') || '[]'); } catch (e) {}
     const score = (u) => u.persons.filter(p => saved.includes(p)).length * 10 + (u.name === ls.get('darbi_team_name') ? 1 : 0);
     const best = S.units.slice().sort((a, b) => score(b) - score(a))[0];
-    S.teamUnit = S.units.some(u => u.name === S.teamUnit) && S.teamUnitDate === date ? S.teamUnit : (best && score(best) > 0 ? best.name : '');
+    const second = S.units.slice().sort((a, b) => score(b) - score(a))[1];
+    const safe = best && score(best) > 0 && (!second || score(second) < score(best));
+    S.teamUnit = S.units.some(u => u.name === S.teamUnit) && S.teamUnitDate === date ? S.teamUnit : (safe ? best.name : '');
     S.teamUnitDate = date;
     renderTeam();
   } catch (err) {
@@ -3045,14 +3068,32 @@ $('loginBtnTop').onclick = () => {
     }
   };
 };
+const UNIT_COL = [['#dff1ee', '#0f6b5c'], ['#f6ead3', '#8a5a12'], ['#e3eefb', '#1d5fa8'], ['#f6e0ea', '#a02b5c']];
+const unitNum = (u) => Math.max(1, S.units.indexOf(u) + 1);
+const unitPeople = (u) => u.persons.length ? u.persons.join(', ') : '';
+const unitBadge = (u) => { const c = UNIT_COL[(unitNum(u) - 1) % 4]; return `<span class="up-n" style="--nb:${c[0]};--nc:${c[1]}">${unitNum(u)}</span>`; };
+function drawUnitPick() {
+  let el = $('unitPick');
+  if (!(UV && S.units.length && (S.teamPick || !S.units.some(x => x.name === S.teamUnit)))) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'unitPick'; el.className = 'up'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el); }
+  const ck = '<svg class="up-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const has = S.units.some(x => x.name === S.teamUnit);
+  el.innerHTML = `<div class="up-in"><h2>${tr('Kura jūsu vienība?', 'Какая ваша бригада?', 'Which is your unit?')}</h2><p class="up-sub">${tr('Izvēlieties vienreiz, telefons to atcerēsies', 'Выберите один раз, телефон запомнит', 'Choose once, the phone will remember')}</p><div class="up-list">${S.units.map(u => `<button type="button" class="up-t${u.name === S.teamUnit ? ' on' : ''}" data-up="${esc(u.name)}" aria-pressed="${u.name === S.teamUnit}">${unitBadge(u)}<span class="up-x"><b>${tr('Vienība', 'Бригада', 'Unit')} ${unitNum(u)}</b>${unitPeople(u) ? `<small>${esc(unitPeople(u))}</small>` : ''}</span>${u.name === S.teamUnit ? ck : ''}</button>`).join('')}</div>${has ? `<button type="button" class="up-close" data-upx="1">${tr('Atpakaļ', 'Назад', 'Back')}</button>` : ''}</div>`;
+}
+document.addEventListener('click', (e) => {
+  if (!UV) return;
+  const t = e.target.closest('[data-up]');
+  if (t) { S.teamUnit = t.dataset.up; S.teamPick = false; const u = S.units.find(x => x.name === S.teamUnit); ls.set('darbi_team', JSON.stringify(u ? u.persons : [])); ls.set('darbi_team_name', S.teamUnit); renderTeam(); return; }
+  if (e.target.closest('[data-upx]')) { S.teamPick = false; renderTeam(); return; }
+  if (e.target.closest('#ubarChange')) { S.teamPick = true; drawUnitPick(); }
+});
 function renderTeam() {
   const day = relDay(S.date) || shortDate(S.date);
   $('todayH').textContent = tr('Mani objekti', 'Мои объекты', 'My properties');
   const off = S.offline ? `<div class="offline"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2-1.4M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8a15 15 0 0 0-11-3.7M12 20h.01"/></svg> ${esc(S.offline)}</div>` : '';
-  $('unitSeg').innerHTML = S.units.length ? S.units.map(u => `<button type="button" class="sc ${u.name === S.teamUnit ? 'on' : ''}" data-tu="${esc(u.name)}">${esc(unitLabel(u))}</button>`).join('')
-    : '';
+  $('unitSeg').innerHTML = ''; $('unitSeg').hidden = true;
   const u = S.units.find(x => x.name === S.teamUnit);
-  $('unitSeg').hidden = !!u; if (!u) $('brandSub').textContent = tr('Brigāžu darbi', 'Работы бригад', 'Unit jobs');
+  drawUnitPick(); if (!u) $('brandSub').textContent = tr('Brigāžu darbi', 'Работы бригад', 'Unit jobs');
   $('heroDate').textContent = longDate(S.date);
   $('heroGreeting').textContent = greeting();
   if (!S.units.length) {
@@ -3063,7 +3104,7 @@ function renderTeam() {
   }
   if (!u) {
     $('heroPending').className = 'pending-line'; $('heroPending').innerHTML = `<i></i><span>${tr('Izvēlieties savu vienību', 'Выберите свою бригаду', 'Choose your unit')}</span>`;
-    $('todaySub').textContent = tr('Uzspiediet uz saviem vārdiem augšā.', 'Нажмите на свои имена вверху.', 'Tap your names at the top.');
+    $('todaySub').textContent = tr('Izvēlieties vienību sarakstā.', 'Выберите бригаду в списке.', 'Pick a unit from the list.');
     $('todayList').innerHTML = off;
     return;
   }
@@ -3082,7 +3123,8 @@ function renderTeam() {
   const row = (j, i) => { const done = j.statuss === 'izpildīts', cant = j.statuss === 'nevar izpildīt', mc = jobColor(j);
     const badge = cant ? `<span class="u-badge bad">${tr('Problēma', 'Проблема', 'Problem')}</span>` : j.parbaude === 'atgriezts' && !done ? `<span class="u-badge bad">${tr('Atgriezts', 'Возвращено', 'Returned')}</span>` : !done && j.sakts ? `<span class="u-badge info">${tr('Tagad', 'Сейчас', 'Now')}</span>` : !done && j.steidzami ? `<span class="u-badge warn">${tr('Steidzami', 'Срочно', 'Urgent')}</span>` : done ? '' : IC2.chev;
     return `<button type="button" class="u-row" data-tid="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}"><span class="u-num${done ? ' done' : ''}">${done ? IC2.check : i + 1}</span><span class="u-t"><b><span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(jobSub(j))}</small></span>${badge}</button>`; };
-  $('todayList').innerHTML = off + (js.length ? `<div class="u-card tl">${js.map(row).join('')}</div>
+  const ubar = `<div class="ubar" id="unitBar">${unitBadge(u)}<span class="up-x"><b>${tr('Vienība', 'Бригада', 'Unit')} ${unitNum(u)}</b>${unitPeople(u) ? `<small>${esc(unitPeople(u))}</small>` : ''}</span><button type="button" class="ubar-b" id="ubarChange">${tr('Mainīt', 'Сменить', 'Change')}</button></div>`;
+  $('todayList').innerHTML = ubar + off + (js.length ? `<div class="u-card tl">${js.map(row).join('')}</div>
        ${cur || next ? `<div class="u-foot"><button type="button" class="u-btn${cur ? ' green' : ''}" id="tlMain" data-j="${esc((cur || next).id)}">${cur ? IC2.check : IC2.play}<span class="tl-main">${cur ? tr('Atzīmēt: ', 'Отметить: ', 'Mark: ') : tr('Sākt: ', 'Начать: ', 'Start: ')}${esc((cur || next).adrese)}</span></button></div>` : `<div class="u-note ok">${IC2.check}${tr('Visi objekti atzīmēti', 'Все объекты отмечены', 'All properties marked')}</div>`}`
     : emptyBox(tr('Darbu nav', 'Работ нет', 'No jobs'), tr('Jūsu vienībai šajā dienā darbi nav piešķirti.', 'На этот день вашей бригаде работ не назначено.', 'No jobs are assigned to your unit on this day.'), IC.plan)
       + `<button type="button" class="more-btn" id="probTeam"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg> ${tr('Ziņot par problēmu objektā', 'Сообщить о проблеме на объекте', 'Report a problem at a property')}</button>`);
@@ -3141,7 +3183,7 @@ const TOURS = {
     { title: ['Sveiki! Īsa pamācība', 'Привет! Короткая инструкция', 'Hi! A short guide'], text: ['Parādīšu, kā redzēt savus darbus un tos atzīmēt.', 'Покажу, как смотреть свои работы и отмечать их.', 'I will show you how to see your jobs and mark them.'] },
     { sel: '#moreBtn', title: ['Izvēlne «⋯»', 'Меню «⋯»', 'The “⋯” menu'], text: ['Diena, jūsu vienība, maršruts un ziņošana par problēmu.', 'Язык (LV / RU / EN), день, ваша бригада, маршрут и сообщение о проблеме.', 'Language (LV / RU / EN), day, your unit, route and reporting a problem.'] },
 
-    { sel: '#unitSeg', title: ['2. Jūsu vienība', '2. Ваша бригада', '2. Your unit'], text: ['Uzspiediet uz saviem vārdiem. Izvēle tiek atcerēta.', 'Нажмите на свои имена. Выбор запоминается.', 'Tap your names. The choice is remembered.'] },
+    { sel: '#unitBar', title: ['2. Jūsu vienība', '2. Ваша бригада', '2. Your unit'], text: ['Pogā «Mainīt» var izvēlēties citu vienību. Izvēle tiek atcerēta.', 'Нажмите на свои имена. Выбор запоминается.', 'Tap your names. The choice is remembered.'] },
     { sel: '#todayList .u-row', title: ['3. Objekti', '3. Объекты', '3. Properties'], text: ['Pieskarieties objektam — redzēsiet piekļuves kodus, karti, kontrolsarakstu, bildes un komentāru.', 'Нажмите на объект — увидите коды доступа, карту, чек-лист, фото и комментарий.', 'Tap a property to see access codes, the map, checklist, photos and comment.'] },
     { sel: '#tlMain', title: ['4. Galvenā poga', '4. Главная кнопка', '4. Main button'], text: ['«Sākt» — sāc nākamo objektu, «Atzīmēt» — kad izdarīts. Ja nevar — «Nevar izpildīt» ar iemeslu.', '«Начать» — следующий объект, «Отметить» — когда сделано. Если нельзя — «Невозможно выполнить» с причиной.', '“Start” the next property, “Mark” when done. If it cannot be done — “Cannot be done” with a reason.'] },
 
