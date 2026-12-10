@@ -3408,7 +3408,7 @@ document.addEventListener('click', function (e) {
   i.focus();
 }, true);
 </script>
-<script>/* Vilkt uz leju = atjaunot (pull-to-refresh) */
+<script>/* Vilkt uz leju = atjaunot (pull-to-refresh); data-ptr liek kopīgajam apv.js PTR neslēgt dubulti */document.documentElement.dataset.ptr='1';
 (function(){
   var ind=document.createElement('div');
   ind.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--surface,#fff);box-shadow:0 4px 16px rgba(16,32,26,.25);display:grid;place-items:center;z-index:90;opacity:0;pointer-events:none;transform:translateY(-60px)';
