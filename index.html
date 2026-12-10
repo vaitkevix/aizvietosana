@@ -503,6 +503,7 @@ if (/android/i.test(navigator.userAgent)) document.querySelector('meta[name=view
   .offline{margin:0 0 12px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:13.5px}
   #cnt-probl{background:#E24B4A!important;color:#fff!important}
   .tab #cnt-probl{left:auto;right:2px;top:1px}
+  .prob-out{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:12px;padding:0 16px;border:2px solid var(--amber);border-radius:var(--radius-sm);background:transparent;color:var(--amber);font:inherit;font-size:16px;font-weight:600;cursor:pointer;touch-action:manipulation}
   .pc{padding:14px;margin-bottom:10px;border-radius:var(--radius-sm);background:var(--surface-solid);border:1px solid var(--line-2)}
   .pc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
   .pc-h b{font-size:16px;font-weight:500;min-width:0;overflow-wrap:anywhere}
@@ -1259,7 +1260,6 @@ function statusPill(j) {
 function st4(j) {
   if (j.statuss === 'izpildīts') return ['ok', j.parbaude === 'pieņemts' ? tr('Pieņemts', 'Принято', 'Accepted') : tr('Izpildīts', 'Выполнено', 'Done')];
   if (j.statuss === 'nevar izpildīt' || j.parbaude === 'atgriezts') return ['bad', tr('Problēma', 'Проблема', 'Problem')];
-  if (j.sakts) return ['info', tr('Sākts', 'Начато', 'Started')];
   if ((j.datums || S.date) > today()) return ['', tr('Piešķirts', 'Назначено', 'Assigned')];
   return ['warn', tr('Neizpildīts', 'Не выполнено', 'Not done')];
 }
@@ -1270,7 +1270,7 @@ function jobSub(j, me) {
   if (j.apjoms) p.push(apjText(j.apjoms));
   if (j.prombutne) p.push(trPromb(j.prombutne).toLowerCase() + (j.lidz ? tr(' līdz ', ' до ', ' until ') + shortDate(j.lidz) : ''));
   else if (j.lidz) p.push(tr('līdz ', 'до ', 'until ') + shortDate(j.lidz));
-  if (j.statuss === 'izpildīts' && j.izpildits) p.push(tr('izpildīts ', 'выполнено ', 'done ') + j.izpildits.slice(11, 16));
+  if (j.statuss === 'izpildīts' && j.izpildits) p.push(tr('izpildīts', 'выполнено', 'done'));
   else if (j.statuss === 'nevar izpildīt') p.push(tr('nevar izpildīt', 'невозможно', 'cannot be done'));
   else if (j.laiks) p.push(tr('līdz ', 'до ', 'by ') + j.laiks);
   if (j.steidzami && j.statuss !== 'izpildīts') p.push(tr('steidzami', 'срочно', 'urgent'));
@@ -1319,7 +1319,6 @@ function card(j, o = {}) {
   const chips = [];
   if (j.steidzami) chips.push(`<span class="chip urg"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.8 3 4.8 5.3 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.1.9-3.6 2-4.6.1 1.8.9 2.8 2 3.1-.3-3.2-.4-5.6.8-8.5Z"/></svg> ${tr('Steidzami', 'Срочно', 'Urgent')}</span>`);
   if (j.laiks) chips.push(`<span class="chip tm"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ${tr('līdz plkst.', 'до', 'by')} ${esc(j.laiks)}</span>`);
-  if (j.sakts && j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt') chips.push(`<span class="chip tm">▶ ${tr('Sākts', 'Начато', 'Started')} ${esc(j.sakts.slice(11))}</span>`);
   { const lm = lateMin(j); if (lm) chips.push(`<span class="chip urg">${tr('Kavē', 'Опоздание', 'Late')} ${esc(fmtMin(lm))}</span>`); }
   { const mh = moveHist(j); if (mh.length && !UV) chips.push(`<span class="chip vac" title="${esc(mh.map(x => x.no + ' → ' + x.uz + ': ' + x.iemesls + ' (' + x.kas + ')').join('\n'))}">↷ ${tr('Pārcelts no', 'Перенесено с', 'Moved from')} ${esc(shortDate(mh[mh.length - 1].no))}</span>`); }
   if (o.shared) { const oth = brigs(j).filter(b => b !== o.shared); if (oth.length) chips.push(`<span class="chip crew"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-.8A5.2 5.2 0 0 1 8.2 14h1.6a5.2 5.2 0 0 1 5.2 5.2v.8"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a4.5 4.5 0 0 1 4.5 4.5v.5"/></svg> ${tr('Kopā ar', 'Вместе с', 'Together with')}: ${esc(oth.map(b => { const u = S.units.find(x => x.name === b); return u && u.persons.length ? u.persons.join(' + ') : b; }).join(', '))}</span>`); }
@@ -1353,7 +1352,6 @@ function card(j, o = {}) {
           : `<span style="color:var(--ink-3);font-size:13.5px;font-weight:600">${tr('Vispirms izveidojiet vienības cilnē „Vienības”', 'Сначала создайте бригады во вкладке «Бригады»', 'First create units in the “Units” tab')}</span>`}</div></div>` : ''}
     ${o.links ? `<div class="links">
         <a class="chip-link map" href="${mapUrl}" target="_blank" rel="noopener">${IC.pin}${tr('Kartē', 'На карте', 'Map')}</a>
-        ${o.mark && !j.sakts && j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt' && j.brigade ? `<button class="chip-link" data-act="start">▶ ${tr('Sākt', 'Начать', 'Start')}</button>` : ''}
         ${o.mark ? `<button class="chip-link solid" data-act="mark">${j.statuss === 'izpildīts' || j.statuss === 'nevar izpildīt' ? tr('Mainīt atzīmi', 'Изменить', 'Change mark') : IC.check + tr('Atzīmēt', 'Отметить', 'Mark')}</button>` : ''}
       </div>` : ''}
   </article>`;
@@ -1540,7 +1538,7 @@ function rowBadge(j) {
     if (!j.brigade && !j.statuss) return j.steidzami ? `<span class="u-badge warn">${tr('Steidzami', 'Срочно', 'Urgent')}</span>` : `<span class="u-badge warn">${tr('Nepiešķirts', 'Не назначено', 'Not assigned')}</span>`;
     return st4Badge(j);
   }
-  return j.sakts ? st4Badge(j) : `<span class="u-badge info">${esc(brigs(j).join(', '))}</span>`;
+  return `<span class="u-badge info">${esc(brigs(j).join(', '))}</span>`;
 }
 /** Vadītāja krāsas punkts — atsevišķs elements (ne ::before), lai apv.js kapsula «Apvienots» to neizstiepj */
 const mdot = (c) => c ? `<i class="mdot" style="background:${esc(c)}" aria-hidden="true"></i>` : '';
@@ -1834,7 +1832,6 @@ document.addEventListener('click', async (e) => {
   const c = e.target.closest('.task'); if (!c || e.target.closest('select, a, [data-assign]')) return;
   const job = S.jobs.find(j => j.id === c.dataset.id); if (!job) return;
   const act = e.target.closest('[data-act]')?.dataset.act;
-  if (act === 'start') return startJob(job);
   if (!UV && act === 'hist') return openHistory(job.adrese);
   if (!UV && act === 'repeat') return repeatJob(job);
   if (!UV && act === 'accept') return reviewJob(job, { ok: true });
@@ -2603,7 +2600,7 @@ async function openReport(job) {
   const info = `<div class="rep-info">${rObj && rObj.piekluve ? `<span class="chip key" data-key><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg> <span class="ktxt">${keyHtml(rObj.piekluve)}</span></span>` : ''}
     ${rOth.length ? `<span class="chip crew">${tr('Kopā ar', 'Вместе с', 'Together with')}: ${esc(rOth.map(b => { const x = S.units.find(y => y.name === b); return x && x.persons.length ? x.persons.join(' + ') : b; }).join(', '))}</span>` : ''}
     <a class="chip-link map" href="https://maps.apple.com/?q=${encodeURIComponent(job.adrese)}" target="_blank" rel="noopener">${IC.pin}${tr('Kartē', 'На карте', 'Map')}</a>
-    ${!marked && !job.sakts && job.brigade ? `<button type="button" class="chip-link" id="rStart">${IC2.play}${tr('Sākt', 'Начать', 'Start')}</button>` : job.sakts && !marked ? `<span class="chip tm">${tr('Sākts', 'Начато', 'Started')} ${esc(job.sakts.slice(11, 16))}</span>` : ''}</div>`;
+    ${''}</div>`;
   $('sheetBody').dataset.adrese = job.adrese; $('sheetBody').dataset.tips = job.tips;
   if (marked) {
     openSheet(head + info + `<div class="card task${job.statuss === 'izpildīts' ? ' is-done' : ''}" style="--mc:${job.statuss === 'izpildīts' ? 'var(--green)' : 'var(--red)'};margin-bottom:14px;animation:none">
@@ -2634,7 +2631,6 @@ async function openReport(job) {
       <div class="field">${UV && LG() !== 'lv' ? `<textarea class="textarea" id="rWhy" placeholder="${tr('', 'Опишите подробнее', 'Describe in more detail')}"></textarea>` : aiField(`<textarea class="textarea" id="rWhy" placeholder="${tr('Aprakstiet sīkāk', 'Опишите подробнее', 'Describe in more detail')}"></textarea>`, 'cant')}</div>
       <button class="btn btn-danger btn-block" id="rSendCant">${tr('Nosūtīt adminam un vadītājam', 'Отправить админу и руководителю', 'Send to admin and manager')}</button>
     </div>`);
-  if ($('rStart')) $('rStart').onclick = async () => { $('rStart').disabled = true; if (await startJob(job)) $('rStart').outerHTML = `<span class="chip tm">${tr('Sākts', 'Начато', 'Started')}</span>`; else $('rStart').disabled = false; };
   const draw = () => { $('rThumbs').innerHTML = photos.map((p, i) => `<span><img src="${p}" alt=""><button type="button" data-i="${i}" aria-label="${tr('Noņemt', 'Убрать', 'Remove')}">×</button></span>`).join(''); };
   $('rFile').onchange = async (e) => {
     const files = [...e.target.files].slice(0, 4 - photos.length);
@@ -2723,7 +2719,7 @@ function statsPrint() {
 /* Plānotais pret faktisko: laikā / kavēti (pret «līdz plkst.»), vidējā kavēšanās, darba ilgums Sākt → Izpildīts, pārcelti */
 function punctCard(js) {
   const withT = js.filter(j => j.laiks && j.statuss === 'izpildīts' && j.izpildits), late = withT.filter(j => lateMin(j) > 0);
-  const dur = js.filter(j => j.sakts && j.izpildits && j.statuss === 'izpildīts').map(j => tMin(j.izpildits) - tMin(j.sakts)).filter(x => x >= 0 && x < 24 * 60);
+  const dur = [];
   const moved = js.filter(j => +j.parcelts).length;
   if (!withT.length && !dur.length && !moved) return '';
   const avgL = late.length ? Math.round(late.reduce((a, j) => a + lateMin(j), 0) / late.length) : 0, avgD = dur.length ? Math.round(dur.reduce((a, b) => a + b, 0) / dur.length) : 0;
@@ -3177,19 +3173,18 @@ function renderTeam() {
   if (js.length && done === js.length) { $('heroPending').className = 'pending-line ok'; $('heroPending').innerHTML = `<i></i><span>${esc(unitLabel(u))} · ${tr('visi objekti atzīmēti ✓', 'все объекты отмечены ✓', 'all properties marked ✓')}</span>`; }
   const left = js.filter(j => j.statuss !== 'izpildīts' && j.statuss !== 'nevar izpildīt'), route = routeUrl(left);
   /* Figma 11.5: numurētas rindas vienā kartītē; galvenā poga apakšā — «Sākt: <nākamā adrese>» */
-  const cur = left.find(j => j.sakts), next = left.find(j => !j.sakts);
+  const cur = left[0], next = null;
   const row = (j, i) => { const done = j.statuss === 'izpildīts', cant = j.statuss === 'nevar izpildīt', mc = jobColor(j);
-    const badge = cant ? `<span class="u-badge bad">${tr('Problēma', 'Проблема', 'Problem')}</span>` : j.parbaude === 'atgriezts' && !done ? `<span class="u-badge bad">${tr('Atgriezts', 'Возвращено', 'Returned')}</span>` : !done && j.sakts ? `<span class="u-badge info">${tr('Tagad', 'Сейчас', 'Now')}</span>` : !done && j.steidzami ? `<span class="u-badge warn">${tr('Steidzami', 'Срочно', 'Urgent')}</span>` : done ? '' : IC2.chev;
+    const badge = cant ? `<span class="u-badge bad">${tr('Problēma', 'Проблема', 'Problem')}</span>` : j.parbaude === 'atgriezts' && !done ? `<span class="u-badge bad">${tr('Atgriezts', 'Возвращено', 'Returned')}</span>` : !done && j.steidzami ? `<span class="u-badge warn">${tr('Steidzami', 'Срочно', 'Urgent')}</span>` : done ? '' : IC2.chev;
     return `<button type="button" class="u-row" data-tid="${esc(j.id)}" style="${mc ? '--mc:' + esc(mc) : ''}"><span class="u-num${done ? ' done' : ''}">${done ? IC2.check : i + 1}</span><span class="u-t"><b><span class="adr">${esc(j.adrese || '—')}</span></b><small>${esc(jobSub(j))}</small></span>${badge}</button>`; };
   const ubar = `<div class="ubar" id="unitBar">${unitBadge(u)}<span class="up-x"><b>${tr('Vienība', 'Бригада', 'Unit')} ${unitNum(u)}</b>${unitPeople(u) ? `<small>${esc(unitPeople(u))}</small>` : ''}</span><button type="button" class="ubar-b" id="ubarChange">${tr('Mainīt', 'Сменить', 'Change')}</button></div>`;
+  const probBtn = `<button type="button" class="prob-out" id="probTeam"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg> ${tr('Ziņot par problēmu objektā', 'Сообщить о проблеме на объекте', 'Report a problem at a property')}</button>`;
   $('todayList').innerHTML = ubar + off + (js.length ? `<div class="u-card tl">${js.map(row).join('')}</div>
-       ${cur || next ? `<div class="u-foot"><button type="button" class="u-btn${cur ? ' green' : ''}" id="tlMain" data-j="${esc((cur || next).id)}">${cur ? IC2.check : IC2.play}<span class="tl-main">${cur ? tr('Atzīmēt: ', 'Отметить: ', 'Mark: ') : tr('Sākt: ', 'Начать: ', 'Start: ')}${esc((cur || next).adrese)}</span></button></div>` : `<div class="u-note ok">${IC2.check}${tr('Visi objekti atzīmēti', 'Все объекты отмечены', 'All properties marked')}</div>`}`
-    : emptyBox(tr('Darbu nav', 'Работ нет', 'No jobs'), tr('Jūsu vienībai šajā dienā darbi nav piešķirti.', 'На этот день вашей бригаде работ не назначено.', 'No jobs are assigned to your unit on this day.'), IC.plan)
-      + `<button type="button" class="more-btn" id="probTeam"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg> ${tr('Ziņot par problēmu objektā', 'Сообщить о проблеме на объекте', 'Report a problem at a property')}</button>`);
+       ${cur || next ? `<div class="u-foot"><button type="button" class="u-btn green" id="tlMain" data-j="${esc((cur || next).id)}">${IC2.check}<span class="tl-main">${tr('Atzīmēt: ', 'Отметить: ', 'Mark: ')}${esc((cur || next).adrese)}</span></button></div>` : `<div class="u-note ok">${IC2.check}${tr('Visi objekti atzīmēti', 'Все объекты отмечены', 'All properties marked')}</div>`}`
+    : emptyBox(tr('Darbu nav', 'Работ нет', 'No jobs'), tr('Jūsu vienībai šajā dienā darbi nav piešķirti.', 'На этот день вашей бригаде работ не назначено.', 'No jobs are assigned to your unit on this day.'), IC.plan)) + probBtn;
   if ($('probTeam')) $('probTeam').onclick = () => openProblem(js, u);
   if ($('tlMain')) $('tlMain').onclick = async () => {
     const j = js.find(x => x.id === $('tlMain').dataset.j); if (!j) return;
-    if (!j.sakts) { $('tlMain').disabled = true; const ok = await startJob(j); if (!ok) { if ($('tlMain')) $('tlMain').disabled = false; return; } }
     openReport(S.allJobs.find(x => x.id === j.id) || j);
   };
   if (!TOUR) maybeTour();
@@ -3243,7 +3238,7 @@ const TOURS = {
 
     { sel: '#unitBar', title: ['2. Jūsu vienība', '2. Ваша бригада', '2. Your unit'], text: ['Pogā «Mainīt» var izvēlēties citu vienību. Izvēle tiek atcerēta.', 'Нажмите на свои имена. Выбор запоминается.', 'Tap your names. The choice is remembered.'] },
     { sel: '#todayList .u-row', title: ['3. Objekti', '3. Объекты', '3. Properties'], text: ['Pieskarieties objektam — redzēsiet piekļuves kodus, karti, kontrolsarakstu, bildes un komentāru.', 'Нажмите на объект — увидите коды доступа, карту, чек-лист, фото и комментарий.', 'Tap a property to see access codes, the map, checklist, photos and comment.'] },
-    { sel: '#tlMain', title: ['4. Galvenā poga', '4. Главная кнопка', '4. Main button'], text: ['«Sākt» — sāc nākamo objektu, «Atzīmēt» — kad izdarīts. Ja nevar — «Nevar izpildīt» ar iemeslu.', '«Начать» — следующий объект, «Отметить» — когда сделано. Если нельзя — «Невозможно выполнить» с причиной.', '“Start” the next property, “Mark” when done. If it cannot be done — “Cannot be done” with a reason.'] },
+    { sel: '#tlMain', title: ['4. Galvenā poga', '4. Главная кнопка', '4. Main button'], text: ['«Atzīmēt» — kad objekts izdarīts. Ja nevar — «Nevar izpildīt» ar iemeslu.', '«Начать» — следующий объект, «Отметить» — когда сделано. Если нельзя — «Невозможно выполнить» с причиной.', '“Start” the next property, “Mark” when done. If it cannot be done — “Cannot be done” with a reason.'] },
 
     { sel: '#moreBtn', title: ['Gatavs!', 'Готово!', 'Done!'], text: ['Plāns atjaunojas pats, kad atverat lietotni. Plāns saglabājas telefonā arī bez interneta.', 'План обновляется сам, когда вы открываете приложение. План сохраняется в телефоне и без интернета.', 'The plan refreshes by itself when you open the app. The plan is saved on the phone even without internet.'] }
   ]
