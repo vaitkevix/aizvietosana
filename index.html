@@ -784,6 +784,11 @@ html[data-theme=dark] .gsum{background:#1f3016;color:#bfe39d}
 .pgrid .input{width:100%;min-width:0;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){.rt,.rt-ok,.tsel-c{transition:none}}
 </style>
+<!--SH-NOZOOM--><style>html{touch-action:manipulation}@media (max-width:820px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:16px!important}}</style>
+<script>/* Bez pietuvināšanas (iOS Safari ignorē user-scalable); kartes (.leaflet-container) un [data-zoomable] netiek aiztikti. © VAITKEVIX */
+(function(){if(window.__shNz)return;window.__shNz=1;function ok(e){var t=e.target;return t&&t.closest&&t.closest('.leaflet-container,[data-zoomable]')}
+['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){if(!ok(e))e.preventDefault()},{passive:false})});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1&&!ok(e))e.preventDefault()},{passive:false})})();</script><!--/SH-NOZOOM-->
 </head>
 <body>
 <div class="app no-tabs" id="app">
