@@ -1960,8 +1960,15 @@ function bindCombo(root) {
   root.addEventListener('focusout', (e) => { if (e.target.classList.contains('fAddr')) setTimeout(() => { const c = e.target.closest('.combo'), l = c?.querySelector('.combo-list'); if (l) l.hidden = true;
     if (c) { const v = e.target.value.trim(), f = !rowOk(e.target) && myObjects().filter(o => o.adrese.toLowerCase().includes(v.toLowerCase())); if (f && f.length === 1) { e.target.value = f[0].adrese; c.classList.add('picked'); mgrHints(); } c.classList.toggle('bad', !rowOk(e.target)); } }, 160); });
   root.addEventListener('input', (e) => { if (e.target.classList.contains('fAddr')) e.target.closest('.combo')?.classList.remove('bad'); });
-  root.addEventListener('pointerdown', (e) => {
-    const b = e.target.closest('.combo-opt'); if (!b) return;
+  /* izvēle tikai uz «pirksts pacelts bez kustības» — citādi ritinot sarakstu izvēlas pirmo zem pirksta */
+  let tap = null;
+  root.addEventListener('mousedown', (e) => { if (e.target.closest('.combo-list')) e.preventDefault(); });   // lauks paliek fokusā, saraksts neaizveras
+  root.addEventListener('pointerdown', (e) => { const b = e.target.closest('.combo-opt'); tap = b ? { b, x: e.clientX, y: e.clientY } : null; });
+  root.addEventListener('pointercancel', () => { tap = null; });
+  root.addEventListener('pointerup', (e) => {
+    if (!tap) return; const t = tap; tap = null;
+    if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10) return;
+    const b = t.b; if (!b.isConnected) return;
     e.preventDefault();
     const combo = b.closest('.combo'), inp = combo.querySelector('.fAddr');
     inp.value = b.dataset.a; inp.dataset.newv = b.dataset.new ? inp.value : ''; combo.classList.add('picked'); combo.querySelector('.combo-clear').hidden = false;
