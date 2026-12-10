@@ -2626,6 +2626,7 @@ async function openReport(job) {
       ${UV && LG() !== 'lv' ? `<textarea class="textarea" id="rNote" placeholder="${tr('', 'Напр. всё в порядке, ключи отданы', 'E.g. all fine, keys returned')}"></textarea>` : aiField(`<textarea class="textarea" id="rNote" placeholder="${tr('Piem. viss kārtībā, atslēgas atdotas', 'Напр. всё в порядке, ключи отданы', 'E.g. all fine, keys returned')}"></textarea>`, 'done')}</div>
     <button class="btn btn-primary btn-block" id="rDone">${IC.check}${tr('Atzīmēt kā izpildītu', 'Отметить как выполнено', 'Mark as done')}</button>
     <button class="btn btn-ghost-red btn-block" id="rCant" style="margin-top:10px">${tr('Nevar izpildīt', 'Невозможно выполнить', 'Cannot be done')}</button>
+    ${UV ? `<button type="button" class="prob-out" id="rProb"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4M12 17h.01"/></svg>${tr('Pieteikt problēmu', 'Сообщить о проблеме', 'Report a problem')}</button>` : ''}
     <div id="rCantBox" hidden style="margin-top:16px">
       <div class="field"><span class="label">${tr('Iemesls', 'Причина', 'Reason')}</span><div class="shortcuts" id="rReasons">${REASONS.map(r => `<button type="button" class="sc" data-r="${esc(r)}">${esc(trReason(r))}</button>`).join('')}</div></div>
       <div class="field">${UV && LG() !== 'lv' ? `<textarea class="textarea" id="rWhy" placeholder="${tr('', 'Опишите подробнее', 'Describe in more detail')}"></textarea>` : aiField(`<textarea class="textarea" id="rWhy" placeholder="${tr('Aprakstiet sīkāk', 'Опишите подробнее', 'Describe in more detail')}"></textarea>`, 'cant')}</div>
@@ -2646,6 +2647,7 @@ async function openReport(job) {
     try { const r = await api(UV ? 'teamDone' : 'done', { id: job.id, done: true, komentars: $('rNote').value, photos, checks: azChkGet() }); if (navigator.vibrate) navigator.vibrate(15); closeSheet(); updateJob(r.job); toast(tr('Izpildīts', 'Выполнено', 'Done'), 'ok'); }
     catch (err) { toast(netMsg(err), 'err'); b.disabled = false; b.innerHTML = IC.check + tr('Atzīmēt kā izpildītu', 'Отметить как выполнено', 'Mark as done'); }
   };
+  if ($('rProb')) $('rProb').onclick = () => openProblem([job], S.units.find(x => x.name === S.teamUnit));
   $('rCant').onclick = () => { $('rCant').hidden = true; $('rCantBox').hidden = false; $('rCantBox').scrollIntoView({ behavior: 'smooth', block: 'end' }); };
   let reason = '';
   $('rReasons').onclick = (e) => { const c = e.target.closest('[data-r]'); if (!c) return; reason = reason === c.dataset.r ? '' : c.dataset.r;
