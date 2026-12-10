@@ -752,7 +752,15 @@ html[data-theme=dark] .tc0{--tbg:#17352f;--tfg:#7fd1c2}html[data-theme=dark] .tc
 .fUrgCard.on{border-color:#d32f2f;background:#fde8e8;box-shadow:0 0 0 3px rgba(211,47,47,.15)}.fUrgCard.on .urg-ic{background:#d32f2f;color:#fff}
 html[data-theme=dark] .fUrgCard{border-color:#5a2626;background:#2a1717}html[data-theme=dark] .fUrgCard .urg-ic{background:#4a1f1f;color:#ff9a9a}html[data-theme=dark] .fUrgCard .u-switch b{color:#ff9a9a}
 html[data-theme=dark] .fUrgCard.on{border-color:#e05555;background:#3a1a1a}html[data-theme=dark] .fUrgCard.on .urg-ic{background:#d32f2f;color:#fff}
-.modeseg{margin:0 0 20px;min-height:56px;border:1.5px solid var(--u-line)}.modeseg button{font:700 16px/1.2 var(--u-font);min-height:48px;color:var(--u-ink-2)}.modeseg button[aria-pressed=true]{background:var(--u-dark);color:var(--u-on-dark);box-shadow:0 2px 6px rgba(16,32,26,.18)}
+.modeseg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.modeseg button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 14px 14px 46px;min-height:72px;border:1.5px solid var(--u-line);border-radius:16px;background:#fff;color:var(--u-ink);font-family:var(--u-font);cursor:pointer}
+.modeseg button b{font:700 16px/1.2 var(--u-font)}
+.modeseg button small{font:500 13px/1.3 var(--u-font);color:var(--u-ink-2)}
+.modeseg button::before{content:"";position:absolute;left:14px;top:16px;width:20px;height:20px;border-radius:50%;border:2px solid var(--u-line);background:#fff}
+.modeseg button[aria-pressed=true]{border-color:var(--u-dark);background:var(--u-dark);color:var(--u-on-dark)}
+.modeseg button[aria-pressed=true] small{color:inherit;opacity:.8}
+.modeseg button[aria-pressed=true]::before{border-color:var(--u-on-dark);background:radial-gradient(circle,var(--u-on-dark) 0 4px,transparent 5px)}
+@media(max-width:420px){.modeseg button{padding:12px 10px 12px 40px}.modeseg button::before{left:10px;top:14px}}
 .jrow[data-mode=cits] .fRolesF,.jrow[data-mode=cits] .vacwrap,.jrow[data-mode=cits] .fPeriod,.jrow[data-mode=aizv] .fWork,.jrow[data-mode=aizv] .fMeasure{display:none!important}
 .fOnceWrap,.mcnt[hidden],.fMDate[hidden],.tsel-l[hidden]{display:none!important}
 .fRolesF .label{display:block!important}
@@ -879,7 +887,7 @@ document.addEventListener('touchmove',function(e){if(e.touches.length>1&&!ok(e))
       <form class="card panel" id="jobForm" novalidate>
         <button type="button" class="ai-btn" id="aiFormBtn"><span class="ai-spark"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13l-5.6-2 5.6-2L12 3.5Z"/><path d="M19 3v3M17.5 4.5h3M5 17v3M3.5 18.5h3"/></svg></span><span><b data-t="aiB">Pieteikt ar mākslīgo intelektu jeb AI</b><small data-t="aiS">Ielīmējiet vai nodiktējiet ziņu — forma aizpildīsies pati</small></span></button>
         <div class="ai-note ok" id="aiFormNote" hidden></div>
-        <div class="u-seg modeseg" id="modeSeg" role="group" aria-label="Pieteikuma veids"><button type="button" data-mode="cits" aria-pressed="false">Cits darbs</button><button type="button" data-mode="aizv" aria-pressed="true">Aizvietot personālu</button></div>
+        <div class="modeseg" id="modeSeg" role="group" aria-label="Kas jāpiesaka"><button type="button" data-mode="aizv" aria-pressed="true"><b>Aizvietot personālu</b><small>Sētnieks vai apkopēja nav</small></button><button type="button" data-mode="cits" aria-pressed="false"><b>Cits darbs</b><small>Papilddarbs objektā</small></button></div>
         <div id="jRows"></div>
         <div class="fmore-open" id="formMore">
         <div class="field" id="mgrField" hidden>
