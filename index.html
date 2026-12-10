@@ -2170,8 +2170,8 @@ function rowHtml(j = {}, single) {
   const mode = j.tips ? (groupOfType(j.tips) === 'Aizvietošana' ? 'aizv' : 'cits') : formMode, ap = parseApj(j.apjoms), ak = ap.k || (j.id ? '' : 'reizes');
   return `<div class="jrow" data-dur="${dur}" data-mode="${mode}" data-ak="${ak}" data-an="${ap.n}" data-ad="${esc(ap.d)}">
     ${single ? '' : `<div class="jrow-h"><b><i class="jnum"></i><span>${tr('Objekts', 'Объект', 'Property')}</span></b><button type="button" class="jdel">${tr('Noņemt', 'Убрать', 'Remove')}</button></div>`}
-    <div class="field"><span class="label">${tr('Objekts / adrese', 'Объект / адрес', 'Property / address')}</span>${comboHtml(j.adrese)}</div>
     <div class="field ftype fRolesF"><span class="label">Ko aizvieto?</span>${rolesHtml(j.tips)}<div class="fTypeWrap" hidden>${typeSelect(j.tips)}</div></div>
+    <div class="field"><span class="label">${tr('Objekts / adrese', 'Объект / адрес', 'Property / address')}</span>${comboHtml(j.adrese)}</div>
     <div class="field fWork"><span class="label">Darba veids</span>${tselHtml(j.tips)}</div>
     ${measureHtml()}
     <div class="field vacwrap" hidden data-prom="${esc(j.prombutne || '')}">
