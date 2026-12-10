@@ -747,7 +747,12 @@ html[data-theme=dark] .tc0{--tbg:#17352f;--tfg:#7fd1c2}html[data-theme=dark] .tc
 .ti.big svg{width:74%;height:74%}
 .task-top>.ti{margin-top:1px}
 .u-row.r2 .u-t small{white-space:normal;overflow:visible;text-overflow:clip}
-.modeseg{min-height:56px}.modeseg button{font:700 16px/1.2 var(--u-font);min-height:48px}
+.fUrgCard{border:2px solid #f3c4c4;background:#fff6f5}.fUrgCard .urg-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fde2e2;color:#c62828;font-size:22px}
+.fUrgCard .u-switch b{color:#b71c1c}.fUrgCard .u-switch input:checked{background:#d32f2f}
+.fUrgCard.on{border-color:#d32f2f;background:#fde8e8;box-shadow:0 0 0 3px rgba(211,47,47,.15)}.fUrgCard.on .urg-ic{background:#d32f2f;color:#fff}
+html[data-theme=dark] .fUrgCard{border-color:#5a2626;background:#2a1717}html[data-theme=dark] .fUrgCard .urg-ic{background:#4a1f1f;color:#ff9a9a}html[data-theme=dark] .fUrgCard .u-switch b{color:#ff9a9a}
+html[data-theme=dark] .fUrgCard.on{border-color:#e05555;background:#3a1a1a}html[data-theme=dark] .fUrgCard.on .urg-ic{background:#d32f2f;color:#fff}
+.modeseg{min-height:56px;border:1.5px solid var(--u-line)}.modeseg button{font:700 16px/1.2 var(--u-font);min-height:48px;color:var(--u-ink-2)}.modeseg button[aria-pressed=true]{background:var(--u-dark);color:var(--u-on-dark);box-shadow:0 2px 6px rgba(16,32,26,.18)}
 .jrow[data-mode=cits] .fRolesF,.jrow[data-mode=cits] .vacwrap,.jrow[data-mode=cits] .fPeriod,.jrow[data-mode=aizv] .fWork,.jrow[data-mode=aizv] .fMeasure{display:none!important}
 .fOnceWrap,.mcnt[hidden],.fMDate[hidden],.tsel-l[hidden]{display:none!important}
 .fRolesF .label{display:block!important}
@@ -2174,13 +2179,12 @@ function rowHtml(j = {}, single) {
       </div>
       <div class="vacinfo"></div>
       <div hidden><label class="switch-row"><small class="weekinfo"></small><input type="checkbox" class="fWeekAll"></label></div></div>`}
-    <div class="u-card fUrgCard"><label class="u-switch"><span class="u-t"><b>${tr('Steidzami', 'Срочно', 'Urgent')}</b></span><input type="checkbox" class="fUrgSw"${j.steidzami ? ' checked' : ''}></label></div>
+    <div class="u-card fUrgCard${j.steidzami ? ' on' : ''}"><label class="u-switch"><span class="urg-ic"><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.8 3 4.8 5.3 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.1.9-3.6 2-4.6.1 1.8.9 2.8 2 3.1-.3-3.2-.4-5.6.8-8.5Z"/></svg></span><span class="u-t"><b>${tr('Steidzami', 'Срочно', 'Urgent')}</b><small>Tikai neatliekamā situācijā. Komentārā uzrakstiet, kāpēc tas ir steidzami.</small></span><input type="checkbox" class="fUrgSw"${j.steidzami ? ' checked' : ''}></label></div>
     <button type="button" class="sc fUrg ${j.steidzami ? 'on' : 'plus'}" data-urg hidden><svg class="i" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.8 3 4.8 5.3 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.1.9-3.6 2-4.6.1 1.8.9 2.8 2 3.1-.3-3.2-.4-5.6.8-8.5Z"/></svg> ${tr('Steidzami', 'Срочно', 'Urgent')}</button>
-    <div class="field"><span class="label">${tr('Piezīme', 'Примечание', 'Note')} <span class="opt">${OPT()}</span></span>
+    <div class="field"><span class="label">${tr('Piezīme', 'Примечание', 'Note')} <span class="opt noteOpt">${j.steidzami ? '· obligāti — kāpēc steidzami' : OPT()}</span></span>
       ${aiField(`<textarea class="textarea fNote" rows="2" placeholder="${tr('Piemēram: atslēga pie mājas vecākā', 'Например: ключ у старшего по дому', 'For example: key with the house elder')}">${esc(j.apraksts || '')}</textarea>`, 'note')}
     </div>
     <div class="rmore-open">
-      <div class="field"><label class="time-lbl">${IC.clock} ${tr('Izpildīt līdz plkst.', 'Выполнить до', 'Finish by')} <input type="time" class="input fTime" value="${esc(j.laiks || '')}"></label></div>
       ${single ? '' : `<div class="field"><span class="label">${tr('Bildes', 'Фото', 'Photos')} <span class="opt">${OPT()}</span></span>
       <div class="photos-edit jphotos"></div>
       <label class="drop-empty"><span class="ic">${IC.cam}</span><span><b>${tr('Pievienot bildes', 'Добавить фото', 'Add photos')}</b><small>${tr('Līdz 4 bildēm — uzņemiet vai izvēlieties no galerijas', 'До 4 фото — снимите или выберите из галереи', 'Up to 4 photos — take or choose from gallery')}</small></span>
@@ -2263,6 +2267,13 @@ function expandGroups(items) {
     g.adreses.forEach((a, i) => out.push(Object.assign({}, it, { adrese: a, grupa: tag, photos: i ? [] : it.photos })));
   }
   return out;
+}
+/** Steidzami bez paskaidrojuma komentārā — neļauj (lai «Steidzami» neizmanto katram darbam) */
+function rowsUrgNoNote() {
+  const r = [...document.querySelectorAll('#jRows .jrow')].find(x => x.querySelector('.fUrg')?.classList.contains('on') && x.querySelector('.fNote').value.trim().length < 5);
+  if (!r) return null;
+  const n = r.querySelector('.fNote'); n.scrollIntoView({ behavior: 'smooth', block: 'center' }); n.focus();
+  toast('Steidzamam darbam komentārā uzrakstiet, kāpēc tas ir neatliekams', 'err'); return true;
 }
 function collectRows() {
   return [...document.querySelectorAll('#jRows .jrow')].map(r => ({
@@ -2371,7 +2382,7 @@ document.addEventListener('change', (e) => {
   if (e.target.classList.contains('fFrom') && e.target.value) { formDate = e.target.value; drawFormDays(); }
 }, true);   // uztveršanas fāze: pirms updateVac pārraksta laukus
 document.addEventListener('change', (e) => {
-  if (e.target.classList.contains('fUrgSw')) { const u = e.target.closest('.jrow').querySelector('.fUrg'); u.classList.toggle('on', e.target.checked); u.classList.toggle('plus', !e.target.checked); }
+  if (e.target.classList.contains('fUrgSw')) { e.target.closest('.fUrgCard')?.classList.toggle('on', e.target.checked); { const o = e.target.closest('.jrow')?.querySelector('.noteOpt'); if (o) o.textContent = e.target.checked ? '· obligāti — kāpēc steidzami' : OPT(); } const u = e.target.closest('.jrow').querySelector('.fUrg'); u.classList.toggle('on', e.target.checked); u.classList.toggle('plus', !e.target.checked); }
   if (e.target.classList.contains('fType')) syncRow(e.target.closest('.jrow'));
 });
 document.addEventListener('click', (e) => {
@@ -2394,6 +2405,7 @@ $('jobForm').onsubmit = async (e) => {
   e.preventDefault();
   const items = expandGroups(collectRows().filter(x => x.adrese || x.tips || x.apraksts));
   if (!items.length) return toast(tr('Pievienojiet adresi', 'Добавьте адрес', 'Add an address'), 'err');
+  if (rowsUrgNoNote()) return;
   if (items.badGroup) return toast(tr('Nezināma grupa: ', 'Неизвестная группа: ', 'Unknown group: ') + items.badGroup, 'err');
   if (S.user.role === 'admin' && !formMgr && items.some(x => objOf(x.adrese) && !objOf(x.adrese).vaditajs)) { $('mgrField').scrollIntoView({ behavior: 'smooth', block: 'center' }); return toast(tr('Kādai adresei nav vadītāja — izvēlieties, kam to pierakstīt', 'У какого-то адреса нет руководителя — выберите, на кого записать', 'Some address has no manager — choose whom to assign it to'), 'err'); }
   const rowsEl = [...document.querySelectorAll('#jRows .jrow')], unk = rowsEl.findIndex(r => !rowOk(r.querySelector('.fAddr')));
@@ -2468,7 +2480,8 @@ function openEdit(job) {
     const r = $('eRow');
     const p = { id: job.id, datums: $('eDate').value, adrese: r.querySelector('.fAddr').value.trim(), jaunsObj: isNewObj(r.querySelector('.fAddr')), tips: r.querySelector('.fType').value, apraksts: r.querySelector('.fNote').value.trim(), vaditajs: $('eMgr') ? $('eMgr').value : '',
       prombutne: groupOfType(r.querySelector('.fType').value) === 'Aizvietošana' ? (r.querySelector('.vacwrap').dataset.prom || '') : '',
-      steidzami: r.querySelector('.fUrg').classList.contains('on'), laiks: r.querySelector('.fTime').value || '', apjoms: rowApj(r.querySelector('.jrow')) };
+      steidzami: r.querySelector('.fUrg').classList.contains('on'), laiks: job.laiks || '', apjoms: rowApj(r.querySelector('.jrow')) };
+    if (p.steidzami && p.apraksts.length < 5) return toast('Steidzamam darbam komentārā uzrakstiet, kāpēc tas ir neatliekams', 'err');
     if (groupOfType(p.tips) === 'Aizvietošana' && !p.prombutne) return toast(tr('Norādiet, kāpēc jāaizvieto', 'Укажите, почему нужна замена', 'Say why a substitute is needed'), 'err');
     if (!p.adrese || !p.tips) return toast(tr('Norādiet adresi un darbu', 'Укажите адрес и работу', 'Enter the address and job'), 'err');
     $('eSave').disabled = true;
@@ -3242,7 +3255,7 @@ const TOURS = {
     { view: 'new', sel: '#jRows .combo, #jRows .fAddr', title: ['3. Adrese', '3. Адрес', '3. Address'], text: ['Sāciet rakstīt — augšā būs jūsu objekti. Piekļuves kodi brigādei parādīsies paši.', 'Начните вводить — вверху будут ваши объекты. Коды доступа для бригады появятся сами.', 'Start typing — your properties come first. Access codes for the unit appear by themselves.'] },
     { view: 'new', sel: '#modeSeg', title: ['4. Darbs', '4. Работа', '4. Job'], text: ['Aizvietošana (sētnieks, apkopēja, abi) vai papilddarbs.', 'Замещение (дворник, уборщица, оба) или доп. работа.', 'Substitution (caretaker, cleaner, both) or an extra job.'] },
     { view: 'new', sel: '#jRows .switch-row', title: ['5. Visu šo nedēļu', '5. Всю эту неделю', '5. All this week'], text: ['Ieslēdziet, ja darbs vajadzīgs katru darba dienu līdz piektdienai.', 'Включите, если работа нужна каждый рабочий день до пятницы.', 'Switch on if the job is needed every working day until Friday.'] },
-    { view: 'new', sel: '#jRows .urgline', title: ['6. Steidzami', '6. Срочно', '6. Urgent'], text: ['Atzīmējiet, ja darbs steidzams, un vajadzības gadījumā norādiet laiku „līdz plkst.”.', 'Отметьте, если работа срочная, и при необходимости укажите время «до».', 'Tick if the job is urgent and, if needed, set the “by” time.'] },
+    { view: 'new', sel: '#jRows .urgline', title: ['6. Steidzami', '6. Срочно', '6. Urgent'], text: ['Atzīmējiet, ja darbs steidzams. Ja vajag noteiktu laiku, ierakstiet to komentārā.', 'Отметьте, если работа срочная, и при необходимости укажите время «до».', 'Tick if the job is urgent and, if needed, set the “by” time.'] },
     { view: 'new', sel: '#jRows .jrow', title: ['7. Kāpēc jāaizvieto?', '7. Почему нужна замена?', '7. Why a substitute?'], text: ['Aizvietošanai izvēlieties iemeslu. Atvaļinājumam obligāti datums „līdz”. DNL un vakance bez datuma būs plānā katru dienu, kamēr pats atslēgsiet ar „Beigt”.', 'Для замещения выберите причину. Для отпуска обязательна дата «по». Больничный и вакансия без даты будут в плане каждый день, пока сами не отключите кнопкой «Завершить».', 'For a substitution choose the reason. Leave needs an “until” date. Sick leave and vacancy without a date stay in the plan every day until you stop them with “Stop”.'] },
     { view: 'new', sel: '#addRowBtn', title: ['8. Vairākas adreses', '8. Несколько адресов', '8. Several addresses'], text: ['Vienā reizē var pieteikt vairākas adreses.', 'За один раз можно подать несколько адресов.', 'You can request several addresses at once.'] },
     { view: 'new', sel: '#submitBtn', title: ['9. Pieteikt', '9. Подать', '9. Request'], text: ['Ja ir datums „līdz”, pogā redzams, cik dienu darbs būs plānā.', 'Если есть дата «по», на кнопке видно, сколько дней работа будет в плане.', 'If there is an “until” date, the button shows how many days the job will be in the plan.'] },
